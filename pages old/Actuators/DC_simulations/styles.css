@@ -1,0 +1,430 @@
+:root {
+  --navy: #173681;
+  --gold: #e1ac3d;
+  --red: #dc3545;
+  --bg: #eef1f7;
+  --card-border: #e6c98a;
+  --card-shadow: 0 6px 18px rgba(23, 54, 129, 0.10);
+}
+
+.svgOverlay{
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.lines {
+  stroke-width: 2;
+  stroke: var(--navy);
+  z-index: 2;
+}
+
+.svgLabels{
+  font-family: 'Poppins', sans-serif;
+  font-size: 14px;
+  font-weight: bold;
+  fill: var(--navy);
+}
+
+#app {
+  display: flex;
+  flex: 1; /* Take up remaining height */
+  min-height: 0;
+  overflow: hidden;
+  background: var(--bg);
+}
+
+#left-column {
+  box-sizing: border-box;
+  padding: 10px 0;
+  display: flex;
+  flex-direction: column;
+  margin: 0 25px;
+  margin-right: 0;
+  height: 100%;
+  justify-content: space-around;
+  align-items: center;
+  z-index: 1;
+}
+
+.powerSupply-box {
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  justify-content: space-around;
+  align-items: center;
+  padding: 14px;
+  border: 2px solid var(--gold);
+  border-radius: 16px;
+  box-shadow: var(--card-shadow);
+  height: 15%;
+  margin: 0 0 15px 0;
+  width: 165px;
+  z-index: 1;
+  box-sizing: border-box;
+  margin-top: 17px;
+}
+
+#speedControl {
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  align-items: center;
+  justify-content: space-around;
+  /* padding: 13%; */
+  padding: 6%;
+  border: 2px solid var(--gold);
+  border-radius: 16px;
+  box-shadow: var(--card-shadow);
+  height: 73%;
+  margin: 5px 0px;
+  width: 215px;
+  z-index: 1;
+  box-sizing: border-box;
+  margin-bottom: -18px;
+}
+
+.speedControlLabel {
+  font-size: 14px;
+  font-weight: bold;
+  color: var(--navy);
+  margin-top: 5px;
+}
+
+.percetangeBox{
+  border: 2px solid var(--gold);
+  padding: 10px;
+  border-radius: 8px;
+  width: 65px;
+  text-align: center;
+  background: #fff;
+  color: var(--navy);
+}
+
+#knobPercentage{
+  margin: 0;
+  color: var(--navy);
+  font-weight: bold;
+}
+
+.knob-img {
+  width: 105px;
+}
+
+#center-column div p{
+  text-align: center;
+  font-weight: bold;
+  color: var(--navy);
+}
+
+.toggle-img{
+  width: 40px;
+  rotate: -90deg;
+}
+
+.toggle1-img{
+  width: 40px;
+  rotate: 90deg;
+}
+
+#switchLabel{
+  font-size: 12px;
+  font-weight: bold;
+  width: 25%;
+  text-align: center;
+  color: var(--navy);
+}
+
+#switch-box{
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  background-color: #fff;
+  border: 2px solid var(--navy);
+  border-radius: 12px;
+  width: 195px;
+  height: 55px;
+  margin-top: 15px;
+  box-shadow: var(--card-shadow);
+}
+
+#direction-box{
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  background-color: #fff;
+  border: 2px solid var(--navy);
+  border-radius: 12px;
+  width: 195px;
+  height: 55px;
+  box-shadow: var(--card-shadow);
+}
+
+
+#switchCircuit-box{
+  background-color: #fff;
+  border: 2px solid var(--navy);
+  border-radius: 12px;
+  padding: 10px;
+  margin: 10px 0 0 0;
+  height: 50px;
+  z-index: 0;
+}
+
+#switchCircuitLabel {
+  font-size: 14px;
+  margin: 0;
+  color: var(--navy);
+}
+
+.bottom-row{
+  width: 100%;
+  gap: 50px;
+  display: flex;
+  flex: none;
+  height: 334px;
+}
+
+.circuit-container{
+  width: 70%;
+  position: relative;
+}
+
+#current-box {
+  position: absolute;
+  /* top: 10%; */
+  top: -3%;
+  /* left: 8%; */
+  left: 7%;
+  background-color: #fff;
+  border: 2px solid var(--navy);
+  border-radius: 10px;
+  padding: 10px;
+  margin: 22px 0;
+  color: var(--navy);
+  z-index: 1;
+  box-shadow: var(--card-shadow);
+}
+
+#currentLabel, #voltageLabel{
+  font-weight: bold;
+  margin: 0;
+  color: var(--navy);
+}
+
+#voltage-box {
+  position: absolute;
+  top: 19%;
+  left: 1%;
+  background-color: #fff;
+  border: 2px solid var(--navy);
+  border-radius: 10px;
+  padding: 10px;
+  margin: 20px 0;
+  color: var(--navy);
+  z-index: 1;
+  box-shadow: var(--card-shadow);
+}
+
+.motor-img{
+  position: absolute;
+  width: 98%;
+  bottom: 22px;
+  left: 0px;
+  /* width: 165px; */
+  /* margin: 0 0 10px 0; */
+  height: 309px;
+}
+
+.tire-img{
+  /* shrink to whatever space the box has left, so the RPM box below is never pushed out */
+  width: auto;
+  max-width: 85%;
+  flex: 1 1 0;
+  min-height: 0;
+  object-fit: contain;
+  margin: 8px 0 0 0;
+}
+
+#motor-box {
+  display: flex;
+  width: 30%;
+  height: 90%;
+  /* padding: 20px; */
+  flex-direction: column;
+  background-color: #fff;
+  border: 2px solid var(--gold);
+  border-radius: 16px;
+  box-shadow: var(--card-shadow);
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 12px;
+  box-sizing: border-box;
+}
+
+.motorLabel {
+  font-weight: bold;
+  margin-top: 10px;
+  margin-bottom: 5px;
+  color: var(--navy);
+}
+
+.rpm-container{
+  flex: none;
+  white-space: nowrap;
+  min-width: 80px;
+  width: auto;
+  border: 2px solid var(--gold);
+  padding: 10px;
+  border-radius: 8px;
+  text-align: center;
+  background: #fff;
+  color: var(--navy);
+}
+
+#rpm{
+  margin: 0;
+  color: var(--navy);
+  font-weight: bold;
+}
+
+@keyframes rotateTire {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.rotating {
+  animation: rotateTire 1s linear infinite;
+}
+
+#circuitMotor {
+  display: flex;
+  flex-direction: column;
+  background-color: #fff;
+  border: 2px solid var(--navy);
+  border-radius: 12px;
+  width: 205px;
+  height: 205px;
+  justify-content: center;
+  align-items: center;
+  z-index: 0;
+}
+
+
+
+#right-column {
+  box-sizing: border-box;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  margin: 0 10px 10px 0;
+  width: auto;
+  flex: 1 1 0;
+  min-width: 0;
+  gap: 15px;
+  justify-content: space-between;
+  align-items: end;
+  z-index: 1;
+}
+
+#powerButton {
+  font-size: 18px;
+  padding: 10px 20px;
+  background: #fff;
+  border: 2px solid var(--red);
+  color: var(--red);
+  border-radius: 8px;
+  box-shadow: var(--card-shadow);
+  font-family: 'Poppins', sans-serif;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+#chart-section {
+  display: flex;
+  background-color: #fff;
+  border: 2px solid var(--gold);
+  border-radius: 16px;
+  box-shadow: var(--card-shadow);
+  /* padding: 15px; */
+  width: 100%;
+  /* Fill the space left above the bottom row. min-height:0 + overflow:hidden stop the
+     chart canvases from pushing the section taller every time the window is resized. */
+  flex: 1 1 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+#graphSwitch{
+  position: absolute;
+  border: 0;
+  padding: 6px 14px;
+  background: var(--navy);
+  color: #fff;
+  border-radius: 20px;
+  margin-top: -5px;
+  cursor: pointer;
+  font-weight: bold;
+  box-shadow: var(--card-shadow);
+}
+
+.light-img {
+  width: 50px;
+  height: auto;
+  display: block;
+  margin: auto -5px;
+  rotate: 90deg;
+}
+
+#lightImgOn{
+  position: absolute;
+  opacity: 0;
+}
+
+.light {
+  display: flex;
+  background: #fff;
+  text-align: center;
+  width: 85px;
+  height: 85px;
+  border: 2px solid var(--navy);
+  color: var(--navy);
+  border-radius: 50%;
+}
+#pwm-chart-container1, #pwm-chart-container2, #pwm-chart-container3  {
+  display: none;
+}
+
+#voltage-chart-container, #current-chart-container, #power-chart-container, #pwm-chart-container1, #pwm-chart-container2, #pwm-chart-container3 {
+  width: 33%;
+  height: 100%;
+  flex: 2;
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+#load-section{
+  height: 360px;
+  width: 100%;
+  /* border: 2px solid #000; */
+  display: flex;
+  flex-direction: row;
+  justify-content: space-around;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.loads{
+  display: flex;
+  width: 35%;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 65px;
+}

@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap');
 
 :root {
     --primary-color:   #f8f9fa;
@@ -60,7 +60,9 @@ body, .content-wrapper, header, #toc-drawer, .comparison-table,
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
 
-html { scroll-behavior: smooth; font-size: 16px; }
+/* Fluid root size: 16px at ~1368px wide, grows gently on big screens, never below 15px on phones.
+   Every rem/em value (and clamp) below scales from this one number. */
+html { scroll-behavior: smooth; font-size: clamp(15px, calc(10.5px + 0.4vw), 22px); -webkit-text-size-adjust: 100%; }
 
 body {
     font-family: 'Poppins' ,sans-serif;
@@ -80,11 +82,8 @@ img { width: 100%; height: auto; display: block; }
 
 /* Wide - this is the "use complete space" change. 1100px -> 1400px. */
 .container {
-    max-width: 1400px;
-    /* margin: 0 auto; */
-    padding: 0 clamp(16px, 3vw, 32px) clamp(50px, 6vw, 80px);
     width: 100%;
-    overflow-x: hidden;
+    overflow-x: clip;   /* clip (not hidden) so the sticky header keeps working */
 }
 
 /* ── Header: exact match of index.html's .topbar - same navy
@@ -99,18 +98,20 @@ header {
     background: #173681;
     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
     padding: 0 var(--pad-x);
-    margin: 0 calc(-1 * var(--pad-x)) clamp(24px, 4vw, 36px);
-    width: 116%;
+    margin-bottom: clamp(24px, 4vw, 36px);
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: clamp(8px, 1.5vw, 20px);
 }
 
 .logo-container {
     display: flex;
     align-items: center;
-    /* gap: 11px; */
-    gap: 321px;
-    max-width: 1400px;
-    margin: 0 auto;
-    height: 62px;
+    gap: clamp(10px, 2vw, 28px);
+    flex: 1 1 auto;
+    min-width: 0;
+    min-height: 62px;
     text-decoration: none;
     font-weight: 800;
     font-size: 1.4rem;
@@ -121,7 +122,7 @@ header {
 
 .logo-container:hover { opacity: 0.85; }
 
-.logo-container img { height: 87px; width: auto; object-fit: contain; margin-top: -17px; }
+.logo-container img { height: clamp(46px, 5.2vw, 72px); width: auto; flex-shrink: 0; object-fit: contain; }
 .logo-container i { font-size: 1.4rem; color: #ffffff; }
 
 /* Wraps .logo-container + the theme toggle side by side - injected
@@ -131,11 +132,10 @@ header {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    max-width: 1400px;
-    margin: 0 auto;
-    width: 100%;
+    flex: 1 1 auto;
+    min-width: 0;
 }
-.header-row .logo-container { max-width: none; margin: 0; min-width: 0; flex: 1 1 auto; }
+.header-row .logo-container { min-width: 0; flex: 1 1 auto; }
 
 .theme-toggle-btn {
     display: flex;
@@ -169,19 +169,24 @@ h1 {
     overflow: hidden;
     text-overflow: ellipsis;
     min-width: 0;
-    margin-left: -100px;
+    flex: 1 1 auto;
+    text-align: center;
 }
 
-main { width: 100%;
-    margin-left: 49px;
+main {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0 clamp(16px, 3vw, 32px) clamp(50px, 6vw, 80px);
 }
 
 /* ── The card ── */
 .content-wrapper {
     display: flex;
     flex-direction: column;
-    /* width: 100%; */
-    width: 97%;
+    width: 100%;
+    max-width: 96rem;
     background: var(--white);
     border-radius: var(--r-3);
     box-shadow: var(--shadow-lg);
@@ -208,11 +213,7 @@ main { width: 100%;
     padding: 30px;
 }
 
-.lesson-hero-inner {
-    /* max-width: 880px; */
-    width: 1100px;
-    /* margin: 0 auto; */
-}
+.lesson-hero-inner { width: 100%; }
 
 .lesson-eyebrow {
     /* display: inline-flex; */
@@ -233,10 +234,11 @@ main { width: 100%;
 
 .lesson-hero-title {
     /* font-size: clamp(1.6rem, 3.4vw, 2.5rem); */
-    font-size: 36px;
+    font-size: clamp(1.5rem, 3.2vw, 2.4rem);
     font-weight: 800;
     letter-spacing: -0.02em;
     line-height: 1.15;
+    overflow-wrap: anywhere;
     /* color: var(--text-color); */
     color: #173681;
     margin-bottom: 20px;
@@ -461,9 +463,7 @@ main { width: 100%;
 .theory-section {
     background: transparent;
     padding: 0 var(--pad-x) clamp(24px, 4.5vw, 60px);
-    /* width: 960px; */
-    width: 1283px;
-    /* margin: 0 auto; */
+    width: 100%;
     counter-reset: section-counter;
 }
 
@@ -496,8 +496,6 @@ main { width: 100%;
     padding-right: var(--pad-x);
     border-radius: var(--r-2);
     border-bottom: none;
-    /* width: 1280px; */
-    width: 1140px;
 }
 
 .theory-section h2 {
@@ -660,11 +658,12 @@ main { width: 100%;
     border: 1px solid var(--border-color);
     box-shadow: var(--shadow);
     margin: 22px 0 30px;
-    /* max-width: 640px; */
-    width: 1138px;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    object-fit: contain;
     transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease);
     padding: 30px;
-    height: 672px;
 }
 
 .theory-section > img:hover,
@@ -741,18 +740,16 @@ footer { text-align: center; padding: 24px 0; margin-top: 40px; border-top: 1px 
 }
 
 @media (max-width: 768px) {
-    .container { padding: 0 14px clamp(30px, 8vw, 50px); }
-    header { margin: 0 -14px 20px; padding: 0 14px; }
+    header { margin-bottom: 20px; padding: 0 14px; }
     .content-wrapper { border-radius: var(--r-2); }
     .theory-section h2 { gap: 10px; }
     .theory-section h2::before { width: 1.8em; height: 1.8em; }
-    .lesson-section:nth-child(even) { margin: 0 -14px; padding-left: 14px; padding-right: 14px; border-radius: 0; }
+    .lesson-section:nth-child(even) { border-radius: 0; }
     #toc-toggle-btn { left: 14px; width: 46px; height: 46px; font-size: 0.95rem; }
 }
 
 @media (max-width: 480px) {
     html { font-size: 15px; }
-    .logo-container { gap: 10px; }
     .logo-container i { display: none; }
 }
 
@@ -951,3 +948,18 @@ footer { text-align: center; padding: 24px 0; margin-top: 40px; border-top: 1px 
 }
 #simtel-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 #simtel-toast i { color: #4ade80; }
+
+/* ============================================================
+   Fluid safety net - nothing inside a lesson may push the page
+   wider than the screen, on any device.
+   ============================================================ */
+.theory-section table { display: block; max-width: 100%; overflow-x: auto; }
+.theory-section video, .theory-section iframe, .theory-section svg { max-width: 100%; height: auto; }
+.theory-section pre, .theory-section code { max-width: 100%; overflow-x: auto; overflow-wrap: anywhere; }
+.theory-section p, .theory-section li, .theory-section h2, .theory-section h3 { overflow-wrap: anywhere; }
+
+@media (max-width: 599px) {
+    header { flex-wrap: wrap; }
+    .header-row, .logo-container { flex-basis: 100%; flex-wrap: wrap; }
+    h1 { white-space: normal; overflow: visible; text-overflow: clip; text-align: left; flex-basis: 100%; }
+}

@@ -1,0 +1,1382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Pneumatic Circuit Simulator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#eef2f7; --panel:#ffffff; --panel-border:#d9e1ea;
+    --ink:#16232f; --ink-soft:#5c6b7a; --ink-faint:#93a1af;
+    --accent:#173681; --accent-dark:#0e2461;
+    --gold:#e1ac3d;
+    --flow:#0aa6c2; --flow-glow:#5fd6e8;
+    --warn:#e08a1e; --ok:#1a9e5c; --danger:#c23b2e;
+    --canvas-bg:#fbfcfe; --grid-dot:#dbe3ec;
+    --port-in:#173681; --port-out:#0aa6c2; --port-exh:#9aa7b4;
+    --shadow:0 1px 2px rgba(22,35,47,.04), 0 8px 24px -12px rgba(22,35,47,.12);
+  }
+  *{box-sizing:border-box;}
+  html,body{height:100%;}
+  body{margin:0;background:radial-gradient(1200px 500px at 15% -10%, #f4f8ff 0%, transparent 60%),var(--bg);
+    color:var(--ink);font-family:'Inter',system-ui,sans-serif;-webkit-font-smoothing:antialiased;}
+  .app{display:flex;flex-direction:column;height:100vh;gap:12px;}
+  header.site-header{
+    background:#173681;
+    display:flex;align-items:center;
+    padding:0 20px;height:62px;
+    box-shadow:var(--shadow);
+    margin:0 0 12px;
+  }
+  header.site-header .logo-container{display:flex;align-items:center;
+    /* gap:12px; */
+    gap:346px;
+    height:62px;}
+  header.site-header .logo-container img{
+    /* height:40px; */
+    height:97px;
+    margin-top: -12px;
+    width:auto;object-fit:contain;}
+  header.site-header h1{font-size:1.15rem;font-weight:700;letter-spacing:-0.01em;margin:0;color:#ffffff;}
+  header.site-header h1 span{color:var(--gold);}
+  .badge{margin-left:auto;font-family:'JetBrains Mono',monospace;font-size:10.5px;font-weight:600;color:#ffffff;
+    background:#173681;border:1px solid #e1ac3d;padding:3px 8px;border-radius:20px;letter-spacing:.03em;}
+  .main{flex:1;display:grid;grid-template-columns:232px 1fr 240px;gap:12px;min-height:0;}
+  .panel{background:var(--panel);border:1px solid var(--panel-border);border-radius:14px;box-shadow:var(--shadow);overflow:hidden;display:flex;flex-direction:column;}
+  .palette{padding:12px;overflow-y:auto;}
+  .palette h2, .properties h2{font-size:15px;text-transform:uppercase;color:#173681;font-weight:700;margin:4px 0 10px;}
+  .search-box{width:100%;padding:7px 9px;border:1px solid #b1b7c5;border-radius:8px;font-size:12px;font-family:inherit;margin-bottom:10px;background:#f7f9fc;}
+  .search-box:focus{outline:none;border-color:#173681;background:#fff;}
+  .category{margin-bottom:2px;}
+  .cat-head{display:flex;align-items:center;justify-content:space-between;width:100%;background:none;border:none;text-align:left;padding:7px 4px;font-size:13px;font-weight:700;color:#173681;cursor:pointer;border-radius:6px;}
+  .cat-head:hover{background:#f2f5f9;}
+  .cat-head .chev{color:var(--ink-faint);transition:transform .15s ease;font-size:10px;}
+  .category.open .cat-head .chev{transform:rotate(90deg);}
+  .cat-items{display:none;flex-direction:column;gap:3px;padding:2px 2px 10px 4px;}
+  .category.open .cat-items{display:flex;}
+  .subgroup-label{font-size:11.5px;font-weight:700;text-transform:uppercase;color:#e1ac3d;margin:6px 2px 1px;}
+  .comp-btn{display:flex;align-items:center;gap:8px;background:#f7f9fc;border:1px solid #e6ebf1;border-radius:8px;padding:6px 8px;font-size:13px;font-weight:500;color:#173681;cursor:grab;text-align:left;transition:border-color .12s, background .12s, transform .08s;}
+  .comp-btn:hover{border-color:var(--accent);background:#eef3ff;}
+  .comp-btn:active{cursor:grabbing;transform:scale(.98);}
+  .comp-btn.dragging{opacity:.4;}
+  .comp-icon{width:22px;height:22px;flex:none;border-radius:5px;background:#fff;border:1px solid #173681;display:flex;align-items:center;justify-content:center;}
+  .comp-icon svg{width:15px;height:15px;}
+  .no-match{font-size:11.5px;color:var(--ink-faint);padding:8px 4px;}
+
+  .canvas-wrap{position:relative;min-width:0;}
+  .toolbar{display:flex;align-items:center;gap:6px;padding:9px 10px;border-bottom:1px solid var(--panel-border);flex-wrap:wrap;background:#fcfdff;}
+  .tbtn{display:flex;align-items:center;gap:5px;font-family:inherit;font-size:12px;font-weight:600;color:#173681;background:#fff;border:1px solid var(--panel-border);padding:6px 11px;border-radius:8px;cursor:pointer;transition:all .12s;}
+  .tbtn:hover{border-color:var(--accent);color:#ffffff;background: #173681;}
+  .tbtn:active{transform:scale(.96);}
+  .tbtn.primary{background:var(--accent);border-color:var(--accent);color:#fff;}
+  .tbtn.primary:hover{background:var(--accent-dark);}
+  .tbtn.stop{background:#fff0ef;border-color:#f3c6c2;color:var(--danger);}
+  .tbtn.stop:hover{background:#ffe3e0;}
+  .tbtn:disabled{opacity:.4;cursor:not-allowed;}
+  .tb-sep{width:1px;height:20px;background:var(--panel-border);margin:0 3px;}
+  .status-chip{display:flex;align-items:center;gap:6px;font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:600;color:var(--ink-soft);padding:5px 10px;background:#f4f6f9;border-radius:20px;}
+  .status-chip .led{width:7px;height:7px;border-radius:50%;background:var(--ink-faint);}
+  .status-chip.running .led{background:var(--ok);box-shadow:0 0 0 3px rgba(26,158,92,.18);}
+  .status-chip.running{color:var(--ok);}
+  #canvas{display:block;width:100%;height:calc(100% - 46px);
+    background:radial-gradient(circle, var(--grid-dot) 1px, transparent 1.2px) 0 0/22px 22px, var(--canvas-bg);
+    cursor:default;}
+  #canvas.drag-over{background-color:#eef3ff;}
+  .zoom-controls{position:absolute;right:14px;bottom:14px;display:flex;flex-direction:column;gap:5px;background:#fff;border:1px solid #173681;border-radius:10px;padding:5px;box-shadow:var(--shadow);}
+  .zoom-controls button{width:28px;height:28px;border-radius:6px;border:none;background:#f4f6f9;color:var(--ink);font-size:14px;font-weight:700;cursor:pointer;}
+  .zoom-controls button:hover{background:#e8edf3;}
+  .hint-bar{position:absolute;left:14px;bottom:14px;font-size:11px;color:#ffffff;background:#173681;border:1px solid #173681;padding:5px 10px;border-radius:20px;pointer-events:none;max-width:72%;}
+
+  .properties{padding:14px;gap:14px;overflow-y:auto;}
+  .prop-block{border:1px solid #eef1f5;border-radius:10px;padding:11px 12px;background:#fbfcfe;}
+  .prop-block + .prop-block{margin-top:10px;}
+  .prop-row{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:2px;}
+  .prop-label{font-size:11.5px;color:var(--ink-soft);font-weight:600;}
+  .prop-value{font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:700;color:var(--accent-dark);}
+  input[type=range]{width:100%;accent-color:var(--accent);margin-top:6px;}
+  .empty-msg{font-size:14px;color:#173681;line-height:1.5;padding:2px 2px;}
+  .action-btn{width:100%;margin-top:8px;padding:8px;border-radius:8px;border:1px solid var(--panel-border);background:#fff;font-size:12px;font-weight:600;cursor:pointer;color:var(--ink);}
+  .action-btn:hover{border-color:var(--accent);color:var(--accent-dark);}
+  .action-btn.danger{color:var(--danger);border-color:#f3c6c2;}
+  .action-btn.danger:hover{background:#fff0ef;}
+  .legend{display:flex;flex-direction:column;gap:6px;font-size:11px;color:var(--ink-soft);}
+  .legend-row{display:flex;align-items:center;gap:7px;}
+  .swatch{width:12px;height:12px;border-radius:3px;flex:none;}
+
+  .comp-body{cursor:grab;}
+  .comp-body:active{cursor:grabbing;}
+  .comp.selected .sel-outline{stroke:var(--accent);stroke-width:2;stroke-dasharray:4 3;}
+  .comp-label{font-family:'Inter',sans-serif;font-size:9.5px;font-weight:600;fill:var(--ink-soft);text-anchor:middle;pointer-events:none;}
+  .comp-sub{font-family:'JetBrains Mono',monospace;font-size:8.5px;fill:var(--ink-faint);text-anchor:middle;pointer-events:none;}
+  .port{cursor:crosshair;stroke:#fff;stroke-width:1.6;transition:r .1s;}
+  .port:hover{r:8;}
+  .port.port-hint{stroke:#e08a1e;stroke-width:2.6;animation:phint 1s ease-in-out infinite;}
+  @keyframes phint{0%,100%{r:6}50%{r:10}}
+  #canvas{cursor:grab;}
+  #canvas.panning{cursor:grabbing;}
+  .next-btn{margin-top:6px;text-align:left;}
+  .port.active-src{stroke:var(--accent);stroke-width:2.4;r:8;}
+  .conn-path{fill:none;stroke:#c3cddb;stroke-width:3.5;stroke-linecap:round;cursor:pointer;}
+  .conn-path.pressurized{stroke:var(--flow);}
+  .conn-path.selected{stroke:var(--warn);}
+  .conn-hit{fill:none;stroke:transparent;stroke-width:14;cursor:pointer;}
+  .particle{fill:var(--flow-glow);filter:drop-shadow(0 0 3px var(--flow));}
+  .temp-line{stroke:var(--accent);stroke-width:2;stroke-dasharray:5 4;fill:none;pointer-events:none;}
+  .ghost-drop{fill:rgba(42,99,232,.08);stroke:var(--accent);stroke-width:1.5;stroke-dasharray:4 3;}
+
+  /* ---- Scientech gold accent (#e1ac3d) ---- */
+  header.site-header{border-bottom:4px solid #e1ac3d;}
+  .panel{border-top:3px solid #e1ac3d;}
+  .palette h2, .properties h2{border-bottom:2px solid #e1ac3d;padding-bottom:5px;display:block;}
+  .comp-btn{border-left:3px solid #e1ac3d;}
+  .comp-btn:hover{border-color:#e1ac3d;background:#fff8e8;}
+  .cat-head{border-bottom:1px solid #f1e2bd;}
+  .cat-head:hover{background:#fff8e8;}
+  .search-box:focus{border-color:#e1ac3d;}
+  .action-btn:hover{border-color:#e1ac3d;background:#fff8e8;}
+  .toolbar{border-bottom:2px solid #e1ac3d;}
+  .toolbar button:hover{border-color:#e1ac3d;}
+  .comp.selected .sel-outline{stroke:#e1ac3d;stroke-width:2.4;}
+  .port.active-src{stroke:#e1ac3d;}
+  .zoom-controls{border-color:#e1ac3d;}
+  .hint-bar{border-color:#e1ac3d;}
+  .status-chip{border:1px solid #e1ac3d;}
+  input[type=range]{accent-color:#e1ac3d;}
+  .prop-value{color:#173681;}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="site-header">
+    <div class="logo-container">
+        <img src="../../assets/Scientech logo-2.png" alt="Scientech Logo" onerror="this.style.display='none'">
+        <h1>Pneumatic Circuit</h1>
+    </div>
+  </header>
+
+  <div class="main">
+    <aside class="panel palette">
+      <h2>Components</h2>
+      <input class="search-box" id="search" placeholder="Search components…" />
+      <div id="palette-list"></div>
+    </aside>
+
+    <section class="panel canvas-wrap">
+      <div class="toolbar">
+        <button class="tbtn primary" id="btn-run">▶ Run Circuit</button>
+        <button class="tbtn stop" id="btn-stop" disabled>■ Stop</button>
+        <div class="tb-sep"></div>
+        <button class="tbtn" id="btn-delete">🗑 Delete</button>
+        <button class="tbtn" id="btn-undo">↺ Undo</button>
+        <button class="tbtn" id="btn-rotate">↻ Rotate</button>
+        <button class="tbtn" id="btn-clear">✕ Clear All</button>
+        <div class="badge">52 COMPONENTS · LIVE PHYSICS</div>
+        <div class="status-chip" id="status-chip"><span class="led"></span><span id="status-text">Idle</span></div>
+      </div>
+      <svg id="canvas" viewBox="0 0 1400 900" xmlns="http://www.w3.org/2000/svg">
+        <g id="layer-conn"></g>
+        <g id="layer-comp"></g>
+        <g id="layer-particles"></g>
+        <line id="temp-line" class="temp-line" x1="0" y1="0" x2="0" y2="0" style="display:none;"></line>
+      </svg>
+      <div class="zoom-controls">
+        <button id="zoom-in">+</button>
+        <button id="zoom-out">−</button>
+        <button id="zoom-reset">⤢</button>
+      </div>
+      <div class="hint-bar">Drag a component from the palette onto the canvas · click ports to connect · click a valve to operate it · drag empty area to pan</div>
+    </section>
+
+    <aside class="panel properties">
+      <h2>System</h2>
+      <div class="prop-block">
+        <div class="prop-row"><span class="prop-label">Supply Pressure</span><span class="prop-value" id="pressure-val">6 bar</span></div>
+        <input type="range" id="pressure-slider" min="1" max="10" step="0.5" value="6" />
+      </div>
+
+      <h2 style="margin-top:16px;">Selection</h2>
+      <div class="prop-block" id="selection-panel">
+        <div class="empty-msg">Nothing selected. Click a component to see its ports and what to add next. Drag empty canvas to pan, scroll to move, Ctrl+scroll to zoom.</div>
+      </div>
+
+      <h2 style="margin-top:16px;">Flow Legend</h2>
+      <div class="prop-block legend">
+        <div class="legend-row"><span class="swatch" style="background:var(--flow);"></span>Pressurized line</div>
+        <div class="legend-row"><span class="swatch" style="background:#c3cddb;"></span>Vented / inactive</div>
+        <div class="legend-row"><span class="swatch" style="background:var(--port-in);border-radius:50%;"></span>Inlet port</div>
+        <div class="legend-row"><span class="swatch" style="background:var(--port-out);border-radius:50%;"></span>Outlet port</div>
+        <div class="legend-row"><span class="swatch" style="background:var(--port-exh);border-radius:50%;"></span>Exhaust port</div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* =========================================================
+     1. COMPONENT CATALOG  (52 types, grouped like the reference)
+     ========================================================= */
+  const FAMILY_GEOM = {
+    source:      { w:64,  h:64, ports:{ out:{dx:64,dy:32,kind:'out'} } },
+    tank:        { w:60,  h:78, ports:{ inb:{dx:30,dy:78,kind:'in'}, out:{dx:60,dy:14,kind:'out'} } },
+    passthrough: { w:88,  h:48, ports:{ in:{dx:0,dy:24,kind:'in'}, out:{dx:88,dy:24,kind:'out'} } },
+    frl:         { w:104, h:56, ports:{ in:{dx:0,dy:28,kind:'in'}, out:{dx:104,dy:28,kind:'out'} } },
+    v2:          { w:74,  h:66, ports:{ p1:{dx:37,dy:66,kind:'in'}, p2:{dx:37,dy:0,kind:'out'} } },
+    v3:          { w:96,  h:66, ports:{ p1:{dx:38,dy:66,kind:'in'}, p2:{dx:48,dy:0,kind:'out'}, p3:{dx:58,dy:66,kind:'exhaust'} } },
+    v5_2:        { w:124, h:70, ports:{ p4:{dx:46,dy:0,kind:'out'}, p2:{dx:78,dy:0,kind:'out'}, p5:{dx:41,dy:70,kind:'exhaust'}, p1:{dx:62,dy:70,kind:'in'}, p3:{dx:83,dy:70,kind:'exhaust'} } },
+    v5_3:        { w:140, h:74, ports:{ p4:{dx:54,dy:0,kind:'out'}, p2:{dx:86,dy:0,kind:'out'}, p5:{dx:49,dy:74,kind:'exhaust'}, p1:{dx:70,dy:74,kind:'in'}, p3:{dx:91,dy:74,kind:'exhaust'} } },
+    v4_3:        { w:112, h:70, ports:{ p4:{dx:42,dy:0,kind:'out'}, p2:{dx:70,dy:0,kind:'out'}, p1:{dx:42,dy:70,kind:'in'}, p3:{dx:70,dy:70,kind:'exhaust'} } },
+    check:       { w:70,  h:36, ports:{ in:{dx:0,dy:18,kind:'in'}, out:{dx:70,dy:18,kind:'out'} } },
+    pilotcheck:  { w:70,  h:56, ports:{ in:{dx:0,dy:18,kind:'in'}, out:{dx:70,dy:18,kind:'out'}, pilot:{dx:35,dy:56,kind:'in'} } },
+    logic2:      { w:80,  h:56, ports:{ in1:{dx:0,dy:10,kind:'in'}, in2:{dx:0,dy:46,kind:'in'}, out:{dx:80,dy:28,kind:'out'} } },
+    cyl_single:  { w:150, h:50, ports:{ in:{dx:20,dy:25,kind:'in'} } },
+    cyl_double:  { w:170, h:50, ports:{ cap:{dx:20,dy:25,kind:'in'}, rod:{dx:82,dy:8,kind:'in'} } },
+    cyl_rodless: { w:170, h:40, ports:{ cap:{dx:0,dy:20,kind:'in'}, rod:{dx:170,dy:20,kind:'in'} } },
+    rotary:      { w:64,  h:64, ports:{ cap:{dx:0,dy:20,kind:'in'}, rod:{dx:0,dy:48,kind:'in'} } },
+    terminal:    { w:44,  h:44, ports:{ in:{dx:0,dy:22,kind:'in'} } },
+    gauge:       { w:50,  h:50, ports:{ in:{dx:25,dy:50,kind:'in'} } },
+    timer:       { w:96,  h:50, ports:{ in:{dx:0,dy:25,kind:'in'}, out:{dx:96,dy:25,kind:'out'} } },
+    silencer:    { w:36,  h:40, ports:{ in:{dx:0,dy:20,kind:'in'} } },
+    tconnector:  { w:44,  h:44, ports:{ p1:{dx:0,dy:22,kind:'in'}, p2:{dx:44,dy:22,kind:'out'}, p3:{dx:22,dy:44,kind:'out'} } },
+  };
+
+  // icon key groups reused across many types, matching how the reference tool icons its palette
+  const ICONS = {
+    supply:`<circle cx="11" cy="11" r="8" fill="none" stroke="#2a63e8" stroke-width="1.8"/><path d="M7,11 L14,11 M10,8 L14,11 L10,14" stroke="#2a63e8" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`,
+    tank:`<rect x="4" y="3" width="14" height="16" rx="3" fill="none" stroke="#2a63e8" stroke-width="1.6"/><line x1="4" y1="12" x2="18" y2="12" stroke="#0aa6c2" stroke-width="1.4"/>`,
+    filter:`<path d="M11,3 L18,3 L11,19 L4,3 Z" fill="none" stroke="#5c7fd9" stroke-width="1.5"/>`,
+    regulator:`<rect x="3" y="3" width="16" height="16" rx="2" fill="none" stroke="#5c7fd9" stroke-width="1.5"/><line x1="4" y1="18" x2="18" y2="4" stroke="#5c7fd9" stroke-width="1.5"/>`,
+    frl:`<rect x="2" y="6" width="5" height="10" rx="1" fill="none" stroke="#5c7fd9" stroke-width="1.4"/><rect x="8.5" y="6" width="5" height="10" rx="1" fill="none" stroke="#5c7fd9" stroke-width="1.4"/><rect x="15" y="6" width="5" height="10" rx="1" fill="none" stroke="#5c7fd9" stroke-width="1.4"/>`,
+    valve:`<rect x="2" y="6" width="18" height="10" rx="2" fill="none" stroke="#3a5fc4" stroke-width="1.5"/><line x1="5" y1="6" x2="5" y2="2" stroke="#3a5fc4" stroke-width="1.4"/><line x1="11" y1="6" x2="11" y2="2" stroke="#3a5fc4" stroke-width="1.4"/><line x1="17" y1="6" x2="17" y2="2" stroke="#3a5fc4" stroke-width="1.4"/><line x1="5" y1="16" x2="5" y2="20" stroke="#3a5fc4" stroke-width="1.4"/><line x1="17" y1="16" x2="17" y2="20" stroke="#3a5fc4" stroke-width="1.4"/>`,
+    oneway:`<circle cx="11" cy="11" r="8" fill="none" stroke="#5c7fd9" stroke-width="1.5"/><path d="M7,11 L15,11 M11,7 L15,11 L11,15" stroke="#5c7fd9" stroke-width="1.4" fill="none"/>`,
+    throttle:`<path d="M2,11 L20,11 M6,5 L6,17 M11,3 L11,19 M16,5 L16,17" stroke="#5c7fd9" stroke-width="1.3"/>`,
+    quickexh:`<circle cx="11" cy="11" r="8" fill="none" stroke="#5c7fd9" stroke-width="1.5"/><circle cx="11" cy="11" r="2.4" fill="#5c7fd9"/>`,
+    relief:`<rect x="4" y="3" width="14" height="16" fill="none" stroke="#e08a1e" stroke-width="1.5"/><line x1="8" y1="3" x2="8" y2="19" stroke="#e08a1e" stroke-width="1.2"/><line x1="14" y1="3" x2="14" y2="19" stroke="#e08a1e" stroke-width="1.2"/>`,
+    sequence:`<rect x="3" y="3" width="16" height="16" fill="none" stroke="#e08a1e" stroke-width="1.5"/><line x1="3" y1="8" x2="19" y2="8" stroke="#e08a1e" stroke-width="1.1"/><line x1="3" y1="13" x2="19" y2="13" stroke="#e08a1e" stroke-width="1.1"/><line x1="8" y1="3" x2="8" y2="19" stroke="#e08a1e" stroke-width="1.1"/>`,
+    check:`<circle cx="11" cy="11" r="8" fill="none" stroke="#1a9e5c" stroke-width="1.5"/><path d="M8,11 L14,11 M11,8 L14,11 L11,14" stroke="#1a9e5c" stroke-width="1.5" fill="none"/>`,
+    shuttle:`<path d="M4,11 L11,5 L18,11 L11,17 Z" fill="none" stroke="#1a9e5c" stroke-width="1.5"/>`,
+    and:`<path d="M4,4 L14,4 A7 7 0 0 1 14,18 L4,18 Z" fill="none" stroke="#1a9e5c" stroke-width="1.5"/>`,
+    cyl:`<rect x="2" y="7" width="10" height="8" fill="none" stroke="#5c7fd9" stroke-width="1.5"/><line x1="12" y1="11" x2="20" y2="11" stroke="#9aa7b4" stroke-width="2"/>`,
+    rodless:`<rect x="2" y="8" width="18" height="6" rx="1" fill="none" stroke="#5c7fd9" stroke-width="1.4"/><rect x="8" y="6" width="4" height="10" fill="#5c7fd9"/>`,
+    rotary:`<circle cx="11" cy="11" r="8" fill="none" stroke="#5c7fd9" stroke-width="1.5"/><line x1="11" y1="11" x2="16" y2="7" stroke="#5c7fd9" stroke-width="1.6"/>`,
+    vacuum:`<path d="M11,3 L18,11 L11,19 L4,11 Z" fill="none" stroke="#7a5fd9" stroke-width="1.5"/>`,
+    suction:`<path d="M4,8 A7 5 0 0 1 18,8 L18,10 L4,10 Z" fill="none" stroke="#7a5fd9" stroke-width="1.5"/>`,
+    timer:`<circle cx="11" cy="11" r="8" fill="none" stroke="#5c7fd9" stroke-width="1.5"/><path d="M11,6 L11,11 L15,13" stroke="#5c7fd9" stroke-width="1.4" fill="none" stroke-linecap="round"/>`,
+    gauge:`<circle cx="11" cy="11" r="8" fill="none" stroke="#5c7fd9" stroke-width="1.5"/><line x1="11" y1="11" x2="14" y2="7" stroke="#c23b2e" stroke-width="1.5" stroke-linecap="round"/>`,
+    sensor:`<rect x="3" y="3" width="16" height="16" rx="2" fill="none" stroke="#e08a1e" stroke-width="1.5"/><line x1="11" y1="3" x2="11" y2="19" stroke="#e08a1e" stroke-width="1.1"/><line x1="3" y1="11" x2="19" y2="11" stroke="#e08a1e" stroke-width="1.1"/>`,
+    silencer:`<path d="M2,15 L11,4 L20,15 Z" fill="none" stroke="#9aa7b4" stroke-width="1.5"/>`,
+    tconn:`<path d="M2,11 L20,11 M11,11 L11,20" stroke="#5c7fd9" stroke-width="1.6" fill="none"/><circle cx="11" cy="11" r="2" fill="#5c7fd9"/>`,
+  };
+
+  // Full 52-type catalog
+  const TYPES = [
+    // --- AIR SUPPLY ---
+    { id:'supply', name:'Air Supply', cat:'Air Supply', family:'source', geom:'source', icon:'supply' },
+    { id:'air_tank', name:'Air Tank', cat:'Air Supply', family:'tank', geom:'tank', icon:'tank' },
+
+    // --- AIR TREATMENT ---
+    { id:'filter', name:'Filter', cat:'Air Treatment', family:'passthrough', geom:'passthrough', icon:'filter' },
+    { id:'regulator', name:'Regulator', cat:'Air Treatment', family:'passthrough', geom:'passthrough', icon:'regulator', hasSetPressure:true },
+    { id:'frl', name:'FRL Unit', cat:'Air Treatment', family:'passthrough', geom:'frl', icon:'frl', hasSetPressure:true },
+
+    // --- DIRECTIONAL CONTROL VALVES : Mechanically Operated ---
+    { id:'onoff22', name:'2/2 On/Off Switch', cat:'Directional Control Valves', sub:'Mechanically Operated', family:'v2', geom:'v2', icon:'valve', defaultOpen:false },
+    { id:'pb22nc', name:'2/2 Push Button NC', cat:'Directional Control Valves', sub:'Mechanically Operated', family:'v2', geom:'v2', icon:'valve', defaultOpen:false },
+    { id:'pb32nc', name:'3/2 Push Button NC', cat:'Directional Control Valves', sub:'Mechanically Operated', family:'v3', geom:'v3', icon:'valve', defaultOpen:false },
+    { id:'pb32no', name:'3/2 Push Button NO', cat:'Directional Control Valves', sub:'Mechanically Operated', family:'v3', geom:'v3', icon:'valve', defaultOpen:true },
+    { id:'roller32nc', name:'3/2 Roller Lever NC', cat:'Directional Control Valves', sub:'Mechanically Operated', family:'v3', geom:'v3', icon:'valve', defaultOpen:false },
+    { id:'roller32no', name:'3/2 Roller Lever NO', cat:'Directional Control Valves', sub:'Mechanically Operated', family:'v3', geom:'v3', icon:'valve', defaultOpen:true },
+    { id:'idle32', name:'3/2 Idle Return', cat:'Directional Control Valves', sub:'Mechanically Operated', family:'v3', geom:'v3', icon:'valve', defaultOpen:false },
+    { id:'plunger32', name:'3/2 Plunger', cat:'Directional Control Valves', sub:'Mechanically Operated', family:'v3', geom:'v3', icon:'valve', defaultOpen:false },
+
+    // --- DCV : Pneumatically Operated ---
+    { id:'pilot32nc', name:'3/2 Pilot NC', cat:'Directional Control Valves', sub:'Pneumatically Operated', family:'v3', geom:'v3', icon:'valve', defaultOpen:false },
+    { id:'pilot52single', name:'5/2 Single Pilot', cat:'Directional Control Valves', sub:'Pneumatically Operated', family:'v5_2', geom:'v5_2', icon:'valve' },
+    { id:'pilot52double', name:'5/2 Double Pilot', cat:'Directional Control Valves', sub:'Pneumatically Operated', family:'v5_2', geom:'v5_2', icon:'valve' },
+    { id:'pilot53closed', name:'5/3 Pilot Closed Ctr', cat:'Directional Control Valves', sub:'Pneumatically Operated', family:'v5_3', geom:'v5_3', icon:'valve', centerType:'closed' },
+    { id:'pilot53exhaust', name:'5/3 Pilot Exhaust Ctr', cat:'Directional Control Valves', sub:'Pneumatically Operated', family:'v5_3', geom:'v5_3', icon:'valve', centerType:'exhaust' },
+    { id:'pilot43single', name:'4/3 Single Pilot', cat:'Directional Control Valves', sub:'Pneumatically Operated', family:'v4_3', geom:'v4_3', icon:'valve', centerType:'closed' },
+    { id:'pilot43double', name:'4/3 Double Pilot', cat:'Directional Control Valves', sub:'Pneumatically Operated', family:'v4_3', geom:'v4_3', icon:'valve', centerType:'closed' },
+
+    // --- DCV : Solenoid Operated ---
+    { id:'solenoid32', name:'3/2 Solenoid', cat:'Directional Control Valves', sub:'Solenoid Operated', family:'v3', geom:'v3', icon:'valve', defaultOpen:false },
+    { id:'sol52single', name:'5/2 Single Sol.', cat:'Directional Control Valves', sub:'Solenoid Operated', family:'v5_2', geom:'v5_2', icon:'valve' },
+    { id:'sol52double', name:'5/2 Double Sol.', cat:'Directional Control Valves', sub:'Solenoid Operated', family:'v5_2', geom:'v5_2', icon:'valve' },
+    { id:'sol53closed', name:'5/3 Closed Ctr', cat:'Directional Control Valves', sub:'Solenoid Operated', family:'v5_3', geom:'v5_3', icon:'valve', centerType:'closed' },
+    { id:'sol53exhaust', name:'5/3 Exhaust Ctr', cat:'Directional Control Valves', sub:'Solenoid Operated', family:'v5_3', geom:'v5_3', icon:'valve', centerType:'exhaust' },
+    { id:'sol53pressure', name:'5/3 Pressure Ctr', cat:'Directional Control Valves', sub:'Solenoid Operated', family:'v5_3', geom:'v5_3', icon:'valve', centerType:'pressure' },
+    { id:'sol43closed', name:'4/3 Closed Ctr', cat:'Directional Control Valves', sub:'Solenoid Operated', family:'v4_3', geom:'v4_3', icon:'valve', centerType:'closed' },
+    { id:'sol43exhaust', name:'4/3 Exhaust Ctr', cat:'Directional Control Valves', sub:'Solenoid Operated', family:'v4_3', geom:'v4_3', icon:'valve', centerType:'exhaust' },
+
+    // --- FLOW CONTROL ---
+    { id:'oneway_flow', name:'One-Way Flow Ctrl', cat:'Flow Control', family:'passthrough', geom:'passthrough', icon:'oneway' },
+    { id:'throttle', name:'Throttle Valve', cat:'Flow Control', family:'passthrough', geom:'passthrough', icon:'throttle' },
+    { id:'quick_exhaust', name:'Quick Exhaust', cat:'Flow Control', family:'quickexh', geom:'passthrough', icon:'quickexh' },
+
+    // --- PRESSURE CONTROL ---
+    { id:'relief', name:'Relief Valve', cat:'Pressure Control', family:'passthrough', geom:'passthrough', icon:'relief', hasSetPressure:true },
+    { id:'sequence', name:'Sequence Valve', cat:'Pressure Control', family:'passthrough', geom:'passthrough', icon:'sequence', hasSetPressure:true },
+
+    // --- LOGIC VALVES ---
+    { id:'check', name:'Check Valve', cat:'Logic Valves', family:'check', geom:'check', icon:'check' },
+    { id:'pilotcheck', name:'Pilot Check Valve', cat:'Logic Valves', family:'pilotcheck', geom:'pilotcheck', icon:'check' },
+    { id:'shuttle', name:'Shuttle (OR)', cat:'Logic Valves', family:'shuttle', geom:'logic2', icon:'shuttle' },
+    { id:'and_valve', name:'AND Valve', cat:'Logic Valves', family:'and', geom:'logic2', icon:'and' },
+
+    // --- ACTUATORS ---
+    { id:'cyl_single', name:'Single-Act Cyl', cat:'Actuators', family:'cyl_single', geom:'cyl_single', icon:'cyl' },
+    { id:'cyl_double', name:'Double-Act Cyl', cat:'Actuators', family:'cyl_double', geom:'cyl_double', icon:'cyl' },
+    { id:'cyl_rodless', name:'Rodless Cylinder', cat:'Actuators', family:'cyl_rodless', geom:'cyl_rodless', icon:'rodless' },
+    { id:'rotary', name:'Rotary Actuator', cat:'Actuators', family:'rotary', geom:'rotary', icon:'rotary' },
+
+    // --- VACUUM ---
+    { id:'vacuum_gen', name:'Vacuum Generator', cat:'Vacuum', family:'passthrough', geom:'passthrough', icon:'vacuum' },
+    { id:'suction_cup', name:'Suction Cup', cat:'Vacuum', family:'terminal', geom:'terminal', icon:'suction' },
+
+    // --- TIMING ---
+    { id:'timer_on', name:'On-Delay Timer', cat:'Timing', family:'timer_on', geom:'timer', icon:'timer' },
+    { id:'timer_off', name:'Off-Delay Timer', cat:'Timing', family:'timer_off', geom:'timer', icon:'timer' },
+
+    // --- MEASUREMENT ---
+    { id:'gauge', name:'Pressure Gauge', cat:'Measurement', family:'gauge', geom:'gauge', icon:'gauge' },
+    { id:'flowmeter', name:'Flow Meter', cat:'Measurement', family:'gauge', geom:'gauge', icon:'gauge' },
+    { id:'proximity', name:'Proximity Sensor', cat:'Measurement', family:'terminal', geom:'terminal', icon:'sensor' },
+
+    // --- SENSORS ---
+    { id:'limit_nc', name:'Limit Switch NC', cat:'Sensors', family:'v2', geom:'v2', icon:'sensor', defaultOpen:false },
+    { id:'limit_no', name:'Limit Switch NO', cat:'Sensors', family:'v2', geom:'v2', icon:'sensor', defaultOpen:true },
+
+    // --- UTILITY ---
+    { id:'silencer', name:'Silencer', cat:'Utility', family:'terminal', geom:'silencer', icon:'silencer' },
+    { id:'tconnector', name:'T-Connector', cat:'Utility', family:'tconnector', geom:'tconnector', icon:'tconn' },
+  ];
+  const TYPE_MAP = {}; TYPES.forEach(t=> TYPE_MAP[t.id]=t );
+  const CATS_ORDER = ['Air Supply','Air Treatment','Directional Control Valves','Flow Control','Pressure Control','Logic Valves','Actuators','Vacuum','Timing','Measurement','Sensors','Utility'];
+
+  function defOf(comp){
+    const t = TYPE_MAP[comp.type];
+    return { label:t.name, ...FAMILY_GEOM[t.geom] };
+  }
+
+  /* =========================================================
+     2. STATE
+     ========================================================= */
+  let idCounter = 1;
+  const genId = (p)=> p+'_'+(idCounter++);
+
+  const state = {
+    components: [],
+    connections: [],
+    selected: null,
+    running: false,
+    supplyPressure: 6,
+  };
+  let prevPressures = new Map();
+  let history = [];
+  function pushHistory(){
+    history.push(JSON.stringify({components:state.components, connections:state.connections}));
+    if(history.length>60) history.shift();
+  }
+  function undo(){
+    if(!history.length) return;
+    const snap = JSON.parse(history.pop());
+    state.components = snap.components;
+    state.connections = snap.connections;
+    state.selected = null;
+    render();
+  }
+  function getComp(id){ return state.components.find(c=>c.id===id); }
+  function portPressure(map, key){ return (map && map.get(key)) || 0; }
+  function isPress(map, key){ return portPressure(map, key) > 0.35; }
+
+  function defaultState(t){
+    switch(t.family){
+      case 'v2': case 'v3': return { open: !!t.defaultOpen };
+      case 'v5_2': return { position:'B' };
+      case 'v5_3': case 'v4_3': return { position:'C', centerType: t.centerType||'closed' };
+      case 'cyl_single': case 'cyl_double': case 'cyl_rodless': return { extend:0, target:0 };
+      case 'rotary': return { angle:0, target:0, extend:0 };
+      case 'gauge': return { reading:0 };
+      case 'tank': return { pressure:0 };
+      case 'timer_on': return { delayMs:1500, outputEnabled:false, timerStart:null };
+      case 'timer_off': return { delayMs:1500, outputEnabled:false, offStart:null };
+      default: return {};
+    }
+  }
+
+  function addComponent(typeId, x, y){
+    const t = TYPE_MAP[typeId];
+    const comp = { id: genId(typeId), type: typeId, x, y, rot: 0, state: defaultState(t) };
+    if(t.hasSetPressure) comp.state.setPressure = 6;
+    return comp;
+  }
+
+  function portWorld(compId, portId){
+    const comp = getComp(compId);
+    if(!comp) return {x:0,y:0};
+    const geom = defOf(comp);
+    const d = geom.ports[portId];
+    if(!d) return {x:comp.x, y:comp.y};
+    let dx = d.dx, dy = d.dy;
+    // 180° rotation flips ports around component center
+    if((comp.rot||0) % 360 === 180){
+      dx = geom.w - d.dx;
+      dy = geom.h - d.dy;
+    }
+    return { x: comp.x + dx, y: comp.y + dy };
+  }
+
+  function isMomentary(comp){
+    const t=TYPE_MAP[comp.type];
+    if(!['v3','v5_2','v5_3','v4_3'].includes(t.family)) return false;
+    return !/double/.test(comp.type);   // spring-return valves act only while held
+  }
+  function actuateValve(comp, alt){
+    const t=TYPE_MAP[comp.type];
+    if(t.family==='v3') comp.state.open = !t.defaultOpen;
+    else if(t.family==='v5_2') comp.state.position='A';
+    else comp.state.position = alt?'B':'A';
+  }
+  function releaseValve(comp){
+    const t=TYPE_MAP[comp.type];
+    if(t.family==='v3') comp.state.open = !!t.defaultOpen;
+    else if(t.family==='v5_2') comp.state.position='B';
+    else comp.state.position='C';
+  }
+  function toggleValve(comp){
+    if(!comp) return false;
+    const t = TYPE_MAP[comp.type];
+    if(t.family==='v2'||t.family==='v3'){ comp.state.open = !comp.state.open; return true; }
+    if(t.family==='v5_2'){ comp.state.position = comp.state.position==='A'?'B':'A'; return true; }
+    if(t.family==='v5_3'||t.family==='v4_3'){
+      const order=['B','C','A'];
+      comp.state.position = order[(order.indexOf(comp.state.position)+1)%3];
+      return true;
+    }
+    return false;
+  }
+
+  /* seed a starter circuit */
+  function seed(){
+    const s = addComponent('supply', 30, 260); state.components.push(s);
+    const tank = addComponent('air_tank', 150, 240); state.components.push(tank);
+    const f = addComponent('frl', 280, 262); state.components.push(f);
+    const v = addComponent('pb32nc', 470, 248); state.components.push(v);
+    const c = addComponent('cyl_single', 680, 260); state.components.push(c);
+    const g = addComponent('gauge', 400, 120); state.components.push(g);
+    state.connections.push({id:genId('conn'), from:s.id+':out', to:tank.id+':inb'});
+    state.connections.push({id:genId('conn'), from:s.id+':out', to:f.id+':in'});
+    state.connections.push({id:genId('conn'), from:f.id+':out', to:v.id+':p1'});
+    state.connections.push({id:genId('conn'), from:v.id+':p2', to:c.id+':in'});
+    state.connections.push({id:genId('conn'), from:f.id+':out', to:g.id+':in'});
+  }
+  seed();
+
+  /* =========================================================
+     3. SIMULATION ENGINE  (numeric pressure + correct routing)
+     ========================================================= */
+  /** Internal port links from a pressurized port. Returns destination port ids. */
+  function internalLinks(comp, portId, P){
+    const t = TYPE_MAP[comp.type];
+    switch(t.family){
+      case 'passthrough':
+        if(comp.type==='relief') return [];   // normally closed, vents at set pressure (handled as net cap)
+        if(comp.type==='sequence') return (portId==='in' && portPressure(P, comp.id+':in') >= (comp.state.setPressure!=null?comp.state.setPressure:6)-0.001) ? ['out'] : [];
+        return portId==='in' ? ['out'] : portId==='out' ? ['in'] : [];
+      case 'tank':
+        return portId==='inb' ? ['out'] : portId==='out' ? ['inb'] : [];
+      case 'check':
+      case 'quickexh':
+        return portId==='in' ? ['out'] : [];
+      case 'pilotcheck': {
+        if(portId==='in') return ['out'];
+        if(portId==='out' && isPress(P, comp.id+':pilot')) return ['in'];
+        return [];
+      }
+      case 'shuttle':
+        return (portId==='in1'||portId==='in2') ? ['out'] : [];
+      case 'and': {
+        if(portId==='in1' && isPress(P, comp.id+':in2')) return ['out'];
+        if(portId==='in2' && isPress(P, comp.id+':in1')) return ['out'];
+        return [];
+      }
+      case 'v2': {
+        if(!comp.state.open) return [];
+        return portId==='p1' ? ['p2'] : portId==='p2' ? ['p1'] : [];
+      }
+      case 'v3': {
+        if(comp.state.open){ return portId==='p1'?['p2']: portId==='p2'?['p1']:[]; }
+        return portId==='p2'?['p3']: portId==='p3'?['p2']:[];
+      }
+      case 'v5_2': {
+        const A = comp.state.position==='A';   // A = actuated, B = spring/rest (ISO: P->2)
+        if(A){ if(portId==='p1')return['p4']; if(portId==='p4')return['p1']; if(portId==='p2')return['p3']; if(portId==='p3')return['p2']; return []; }
+        if(portId==='p1')return['p2']; if(portId==='p2')return['p1']; if(portId==='p4')return['p5']; if(portId==='p5')return['p4']; return [];
+      }
+      case 'v5_3': {
+        const pos = comp.state.position;
+        if(pos==='A'){ if(portId==='p1')return['p2']; if(portId==='p2')return['p1']; if(portId==='p4')return['p5']; if(portId==='p5')return['p4']; return []; }
+        if(pos==='B'){ if(portId==='p1')return['p4']; if(portId==='p4')return['p1']; if(portId==='p2')return['p3']; if(portId==='p3')return['p2']; return []; }
+        const ct = comp.state.centerType;
+        if(ct==='exhaust'){ if(portId==='p2')return['p3']; if(portId==='p3')return['p2']; if(portId==='p4')return['p5']; if(portId==='p5')return['p4']; return []; }
+        if(ct==='pressure'){ if(portId==='p1')return['p2','p4']; if(portId==='p2'||portId==='p4')return['p1']; return []; }
+        return [];
+      }
+      case 'v4_3': {
+        const pos = comp.state.position;
+        if(pos==='A'){ if(portId==='p1')return['p2']; if(portId==='p2')return['p1']; if(portId==='p4')return['p3']; if(portId==='p3')return['p4']; return []; }
+        if(pos==='B'){ if(portId==='p1')return['p4']; if(portId==='p4')return['p1']; if(portId==='p2')return['p3']; if(portId==='p3')return['p2']; return []; }
+        const ct = comp.state.centerType;
+        if(ct==='exhaust'){ if(portId==='p2'||portId==='p4')return['p3']; if(portId==='p3')return['p2','p4']; return []; }
+        return [];
+      }
+      case 'timer_on': case 'timer_off': {
+        if(portId==='in' && comp.state.outputEnabled) return ['out'];
+        return [];
+      }
+      case 'tconnector': {
+        if(portId==='p1') return ['p2','p3'];
+        if(portId==='p2') return ['p1','p3'];
+        if(portId==='p3') return ['p1','p2'];
+        return [];
+      }
+      default: return [];
+    }
+  }
+
+  function transformPressure(comp, fromPort, toPort, pIn){
+    const t = TYPE_MAP[comp.type];
+    if(t.hasSetPressure && toPort==='out' && (comp.type==='regulator'||comp.type==='frl')){
+      const setP = (comp.state.setPressure!=null) ? comp.state.setPressure : state.supplyPressure;
+      return Math.min(pIn, setP);
+    }
+    return pIn;
+  }
+
+  function preTick(dt){
+    state.components.forEach(c=>{
+      const t = TYPE_MAP[c.type];
+      if(t.family==='tank'){
+        const inP = portPressure(prevPressures, c.id+':inb');
+        const charging = inP > 0.35;
+        const target = charging ? inP : 0;
+        const rate = charging ? 1.4 : 0.25;
+        c.state.pressure += (target - c.state.pressure) * Math.min(dt*rate, 1);
+        if(c.state.pressure < 0.05) c.state.pressure = 0;
+      }
+      if(t.family==='timer_on'){
+        const inputOn = isPress(prevPressures, c.id+':in');
+        if(inputOn){
+          if(c.state.timerStart==null) c.state.timerStart = performance.now();
+          c.state.outputEnabled = (performance.now()-c.state.timerStart) >= (c.state.delayMs||1500);
+        } else { c.state.timerStart=null; c.state.outputEnabled=false; }
+      }
+      if(t.family==='timer_off'){
+        const inputOn = isPress(prevPressures, c.id+':in');
+        if(inputOn){ c.state.outputEnabled=true; c.state.offStart=null; c.state.holdP=portPressure(prevPressures, c.id+':in'); }
+        else if(c.state.outputEnabled){
+          if(c.state.offStart==null) c.state.offStart = performance.now();
+          if((performance.now()-c.state.offStart) >= (c.state.delayMs||1500)) c.state.outputEnabled=false;
+        }
+      }
+    });
+  }
+
+  function computePressures(){
+    const P = new Map();
+    const queue = [];
+    const par = new Map();
+    const find = k=>{ while(par.has(k) && par.get(k)!==k) k=par.get(k); return k; };
+    state.connections.forEach(cn=>{ const a=find(cn.from), b=find(cn.to); if(a!==b) par.set(a,b); });
+    state.components.forEach(c=>{ if(c.type==='tconnector'){ ['p2','p3'].forEach(p=>{ const a=find(c.id+':p1'), b=find(c.id+':'+p); if(a!==b) par.set(a,b); }); } });
+    const caps = new Map();
+    state.components.forEach(c=>{
+      if(c.type==='relief'){ const r=find(c.id+':in'); const sp=c.state.setPressure!=null?c.state.setPressure:6; caps.set(r, Math.min(caps.has(r)?caps.get(r):99, sp)); }
+    });
+    function raise(key, val){
+      const cp = caps.get(find(key)); if(cp!=null) val = Math.min(val, cp);
+      if(val < 0.05) return;
+      const cur = P.get(key) || 0;
+      if(val > cur + 0.01){ P.set(key, val); queue.push(key); }
+    }
+    state.components.forEach(c=>{
+      const t = TYPE_MAP[c.type];
+      if(t.family==='source') raise(c.id+':out', state.supplyPressure);
+      if(t.family==='tank' && c.state.pressure>0.4) raise(c.id+':out', c.state.pressure);
+      if(t.family==='timer_off' && c.state.outputEnabled) raise(c.id+':out', c.state.holdP||state.supplyPressure);
+    });
+    let guard = 0;
+    while(queue.length && guard++ < 5000){
+      const cur = queue.shift();
+      const pVal = P.get(cur) || 0;
+      const idx = cur.indexOf(':');
+      const compId = cur.slice(0,idx), portId = cur.slice(idx+1);
+      const comp = getComp(compId);
+      if(!comp) continue;
+      internalLinks(comp, portId, P).forEach(other=>{
+        raise(compId+':'+other, transformPressure(comp, portId, other, pVal));
+      });
+      state.connections.forEach(conn=>{
+        let otherKey=null;
+        if(conn.from===cur) otherKey=conn.to;
+        else if(conn.to===cur) otherKey=conn.from;
+        if(otherKey) raise(otherKey, pVal);
+      });
+    }
+    return P;
+  }
+
+  function computePressurized(){
+    const P = computePressures();
+    const s = new Set();
+    P.forEach((v,k)=>{ if(v>0.35) s.add(k); });
+    return s;
+  }
+
+  function updateActuators(P, dt){
+    dt = dt || 0.016;
+    state.components.forEach(c=>{
+      const t = TYPE_MAP[c.type];
+      if(t.family==='cyl_single'){
+        c.state.target = isPress(P, c.id+':in') ? 1 : 0;
+      } else if(t.family==='cyl_double' || t.family==='cyl_rodless'){
+        const ext = isPress(P, c.id+':cap'), ret = isPress(P, c.id+':rod');
+        if(ext && !ret) c.state.target = 1;
+        else if(ret && !ext) c.state.target = 0;
+      } else if(t.family==='rotary'){
+        const ext = isPress(P, c.id+':cap'), ret = isPress(P, c.id+':rod');
+        if(ext && !ret) c.state.target = 1;
+        else if(ret && !ext) c.state.target = 0;
+      } else if(t.family==='gauge'){
+        { const tgt = portPressure(P, c.id+':in'), cur = c.state.reading||0, d = tgt-cur;
+          // needle fills gradually instead of jumping to the final value
+          c.state.reading = Math.abs(d)<0.03 ? tgt : cur + d*Math.min(dt*1.6,1); }
+        const moving = state.components.some(cc=>['cyl_single','cyl_double','cyl_rodless','rotary'].includes(TYPE_MAP[cc.type].family) && Math.abs((cc.state.target||0)-(cc.state.extend||0))>0.02);
+        c.state.flow = (c.type==='flowmeter' && moving) ? c.state.reading*15 : 0;
+      }
+    });
+  }
+
+  /* particles */
+  const particles = new Map();
+  function pointAlongElbow(x1,y1,x2,y2,t){
+    const midX=(x1+x2)/2, L1=Math.abs(midX-x1), L2=Math.abs(y2-y1), L3=Math.abs(x2-midX), total=L1+L2+L3;
+    if(total===0) return {x:x1,y:y1};
+    let d=t*total;
+    if(d<=L1){ const f=L1?d/L1:0; return {x:x1+(midX-x1)*f, y:y1}; }
+    d-=L1;
+    if(d<=L2){ const f=L2?d/L2:0; return {x:midX, y:y1+(y2-y1)*f}; }
+    d-=L2;
+    const f=L3?d/L3:0; return {x:midX+(x2-midX)*f, y:y2};
+  }
+
+  /* =========================================================
+     4. RENDERING
+     ========================================================= */
+  const svg = document.getElementById('canvas');
+  const layerConn = document.getElementById('layer-conn');
+  const layerComp = document.getElementById('layer-comp');
+  const layerParticles = document.getElementById('layer-particles');
+  const tempLine = document.getElementById('temp-line');
+
+  function actuatorGlyph(typeId){
+    if(/pb\d\d|push/.test(typeId)) return `<circle cx="0" cy="-10" r="7" fill="#fff" stroke="var(--ink-soft)" stroke-width="1.4"/>`;
+    if(/roller/.test(typeId)) return `<path d="M-8,-6 A8 6 0 0 1 8,-6" fill="none" stroke="var(--ink-soft)" stroke-width="1.6"/>`;
+    if(/idle/.test(typeId)) return `<path d="M-8,-4 L8,-4 M-8,-4 L-5,-9 M8,-4 L5,-9" stroke="var(--ink-soft)" stroke-width="1.4" fill="none"/>`;
+    if(/plunger/.test(typeId)) return `<rect x="-4" y="-14" width="8" height="10" fill="#fff" stroke="var(--ink-soft)" stroke-width="1.4"/>`;
+    if(/pilot/.test(typeId)) return `<path d="M-7,-2 L0,-12 L7,-2 Z" fill="none" stroke="var(--accent)" stroke-width="1.5"/>`;
+    if(/sol|solenoid/.test(typeId)) return `<rect x="-9" y="-14" width="18" height="9" rx="1.5" fill="none" stroke="var(--accent)" stroke-width="1.5"/><line x1="-9" y1="-11" x2="9" y2="-11" stroke="var(--accent)" stroke-width="1"/><line x1="-9" y1="-8" x2="9" y2="-8" stroke="var(--accent)" stroke-width="1"/>`;
+    if(/limit/.test(typeId)) return `<path d="M-8,-6 A8 6 0 0 1 8,-6" fill="none" stroke="var(--warn)" stroke-width="1.6"/>`;
+    if(/onoff/.test(typeId)) return `<rect x="-6" y="-13" width="12" height="7" rx="1" fill="#fff" stroke="var(--ink-soft)" stroke-width="1.3"/>`;
+    return '';
+  }
+
+
+  /* ---------- ISO 1219 valve symbols ---------- */
+  const ISO_CFG = {
+    v2:  { bw:40, bh:36, y0:15, cx:37,  H:66, order:['A','B'],     pts:{p2:[.5,'t'],p1:[.5,'b']} },
+    v3:  { bw:52, bh:38, y0:14, cx:48,  H:66, order:['A','B'],     pts:{p2:[.5,'t'],p1:[.3,'b'],p3:[.7,'b']} },
+    v5_2:{ bw:64, bh:40, y0:15, cx:62,  H:70, order:['A','B'],     pts:{p4:[.25,'t'],p2:[.75,'t'],p5:[.17,'b'],p1:[.5,'b'],p3:[.83,'b']} },
+    v5_3:{ bw:64, bh:42, y0:16, cx:70,  H:74, order:['A','C','B'], pts:{p4:[.25,'t'],p2:[.75,'t'],p5:[.17,'b'],p1:[.5,'b'],p3:[.83,'b']} },
+    v4_3:{ bw:56, bh:40, y0:15, cx:56,  H:70, order:['A','C','B'], pts:{p4:[.25,'t'],p2:[.75,'t'],p1:[.25,'b'],p3:[.75,'b']} },
+  };
+  function isoPosDef(comp,t,k){
+    const f=t.family;
+    if(f==='v2')  return k==='A' ? {f:[['p1','p2']],b:[]} : {f:[],b:['p1']};
+    if(f==='v3')  return k==='A' ? {f:[['p1','p2']],b:['p3']} : {f:[['p2','p3']],b:['p1']};
+    if(f==='v5_2')return k==='A' ? {f:[['p1','p4'],['p2','p3']],b:['p5']} : {f:[['p1','p2'],['p4','p5']],b:['p3']};
+    if(f==='v5_3'){
+      if(k==='A') return {f:[['p1','p2'],['p4','p5']],b:['p3']};
+      if(k==='B') return {f:[['p1','p4'],['p2','p3']],b:['p5']};
+      const ct=comp.state.centerType;
+      if(ct==='exhaust') return {f:[['p2','p3'],['p4','p5']],b:['p1']};
+      if(ct==='pressure') return {f:[['p1','p2'],['p1','p4']],b:['p3','p5']};
+      return {f:[],b:['p1','p2','p3','p4','p5']};
+    }
+    if(k==='A') return {f:[['p1','p2'],['p4','p3']],b:[]};
+    if(k==='B') return {f:[['p1','p4'],['p2','p3']],b:[]};
+    return comp.state.centerType==='exhaust' ? {f:[['p2','p3'],['p4','p3']],b:['p1']} : {f:[],b:['p1','p2','p3','p4']};
+  }
+  function isoCur(comp,t){
+    if(t.family==='v2'||t.family==='v3') return comp.state.open ? 'A':'B';
+    return comp.state.position;
+  }
+  function isoArrow(x1,y1,x2,y2,col){
+    const a=Math.atan2(y2-y1,x2-x1), sz=6, hx=x2-Math.cos(a)*sz, hy=y2-Math.sin(a)*sz, nx=-Math.sin(a)*3, ny=Math.cos(a)*3;
+    return `<line x1="${x1}" y1="${y1}" x2="${hx}" y2="${hy}" stroke="${col}" stroke-width="1.5"/><polygon points="${x2},${y2} ${hx+nx},${hy+ny} ${hx-nx},${hy-ny}" fill="${col}"/>`;
+  }
+  function actKind(id){
+    if(/pb\d\d|push/.test(id)) return 'push';
+    if(/roller|limit/.test(id)) return 'roller';
+    if(/idle/.test(id)) return 'idle';
+    if(/plunger/.test(id)) return 'plunger';
+    if(/pilot/.test(id)) return 'pilot';
+    if(/sol/.test(id)) return 'sol';
+    if(/onoff/.test(id)) return 'onoff';
+    return 'push';
+  }
+  function actSym(kind,x,y,d){   // x,y = box edge, d = -1 (left) / +1 (right) = direction away from box
+    const c='#173681', f=`fill="#fff" stroke="${c}" stroke-width="1.4"`, l=`stroke="${c}" stroke-width="1.4" fill="none"`;
+    const rx=(w)=> d>0? x : x-w;
+    switch(kind){
+      case 'sol':   return `<rect x="${rx(18)}" y="${y-9}" width="18" height="18" ${f}/><line x1="${rx(18)}" y1="${y+9}" x2="${rx(18)+18}" y2="${y-9}" ${l}/>`;
+      case 'pilot': return `<polygon points="${x},${y} ${x+d*11},${y-6} ${x+d*11},${y+6}" fill="${c}" stroke="${c}"/>`;
+      case 'push':  return `<line x1="${x}" y1="${y}" x2="${x+d*8}" y2="${y}" ${l}/><line x1="${x+d*8}" y1="${y-8}" x2="${x+d*8}" y2="${y+8}" ${l}/>`;
+      case 'plunger':return `<line x1="${x}" y1="${y}" x2="${x+d*6}" y2="${y}" ${l}/><rect x="${rx(6)+(d>0?6:0)-(d>0?0:0)}" y="${y-6}" width="6" height="12" ${f}/>`;
+      case 'idle':  return `<line x1="${x}" y1="${y}" x2="${x+d*6}" y2="${y}" ${l}/><circle cx="${x+d*11}" cy="${y}" r="5" ${f}/><path d="M${x+d*9},${y+8} L${x+d*14},${y+8}" ${l}/>`;
+      case 'onoff': return `<line x1="${x}" y1="${y}" x2="${x+d*8}" y2="${y}" ${l}/><line x1="${x+d*8}" y1="${y}" x2="${x+d*16}" y2="${y-9}" ${l}/>`;
+      default:      return `<line x1="${x}" y1="${y}" x2="${x+d*6}" y2="${y}" ${l}/><circle cx="${x+d*11}" cy="${y}" r="5" ${f}/>`;
+    }
+  }
+  function springSym(x,y,d){
+    let pts=`${x},${y}`; for(let i=1;i<=5;i++) pts+=` ${x+d*(i*3.5)},${y+(i%2?-6:6)}`; pts+=` ${x+d*21},${y}`;
+    return `<polyline points="${pts}" fill="none" stroke="#173681" stroke-width="1.4"/>`;
+  }
+  function isoValve(comp,t){
+    const C=ISO_CFG[t.family], out=[], cur=isoCur(comp,t), ai=C.order.indexOf(cur), n=C.order.length;
+    const bx0=C.cx-C.bw/2, ym=C.y0+C.bh/2;
+    const att=(pid,x)=>{ const q=C.pts[pid]; return {x:x+q[0]*C.bw, y:q[1]==='t'?C.y0:C.y0+C.bh}; };
+    C.order.forEach((k,i)=>{
+      const x=bx0+(i-ai)*C.bw, act=(i===ai), col=act?'#1a9e5c':'#7b8794', def=isoPosDef(comp,t,k);
+      out.push(`<rect class="comp-body" x="${x}" y="${C.y0}" width="${C.bw}" height="${C.bh}" fill="${act?'#f2fbf6':'#fff'}" stroke="${col}" stroke-width="${act?2.2:1.3}"/>`);
+      def.f.forEach(([a,b])=>{ const A=att(a,x),B=att(b,x); out.push(isoArrow(A.x,A.y,B.x,B.y,col)); });
+      def.b.forEach(a=>{ const A=att(a,x), dy=(C.pts[a][1]==='t')?6:-6; out.push(`<path d="M${A.x},${A.y} L${A.x},${A.y+dy} M${A.x-4},${A.y+dy} L${A.x+4},${A.y+dy}" stroke="${col}" stroke-width="1.5" fill="none"/>`); });
+    });
+    const x0=bx0-ai*C.bw, x1=bx0+(n-1-ai)*C.bw+C.bw;
+    const id=comp.type, kind=actKind(id), dbl=/double/.test(id)||n===3;
+    out.push(actSym(kind,x0,ym,-1));
+    out.push(dbl ? actSym(/53|43/.test(id)&&!/pilot/.test(id)?'sol':kind,x1,ym,1) : springSym(x1,ym,1));
+    Object.entries(C.pts).forEach(([pid,q])=>{
+      const px=bx0+q[0]*C.bw;
+      if(q[1]==='t'){ out.push(`<line x1="${px}" y1="0" x2="${px}" y2="${C.y0}" stroke="#173681" stroke-width="1.4"/><text class="comp-sub" x="${px}" y="-9">${pid.slice(1)}</text>`); }
+      else { out.push(`<line x1="${px}" y1="${C.y0+C.bh}" x2="${px}" y2="${C.H}" stroke="#173681" stroke-width="1.4"/><text class="comp-sub" x="${px}" y="${C.H+15}">${pid.slice(1)}</text>`); }
+    });
+    out.push(`<text class="comp-label" x="${C.cx}" y="${C.H+30}">${t.name}</text>`);
+    return out.join('');
+  }
+
+  function shapeFor(comp){
+    const t = TYPE_MAP[comp.type];
+    const geom = FAMILY_GEOM[t.geom];
+    const id = comp.id;
+    const parts = [`<rect class="sel-outline" x="-6" y="-6" width="${geom.w+12}" height="${geom.h+12}" rx="10" fill="none" stroke="transparent"/>`];
+
+    switch(t.family){
+      case 'source':
+        parts.push(`<rect class="comp-body" width="64" height="64" rx="10" fill="#eaf0ff" stroke="#2a63e8" stroke-width="1.6"/>`);
+        parts.push(`<circle cx="32" cy="32" r="17" fill="none" stroke="#2a63e8" stroke-width="2.4"/>`);
+        parts.push(`<path d="M23,32 L38,32 M32,26 L38,32 L32,38" stroke="#2a63e8" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`);
+        parts.push(`<text class="comp-label" x="32" y="82">Air Supply</text>`);
+        break;
+      case 'tank': {
+        const p = comp.state.pressure||0;
+        const fillH = Math.min(64, (p/10)*64);
+        parts.push(`<rect x="0" y="0" width="60" height="64" rx="10" fill="#f2f6ff" stroke="#5c7fd9" stroke-width="1.6"/>`);
+        parts.push(`<rect x="2" y="${64-fillH+2}" width="56" height="${Math.max(fillH-4,0)}" rx="6" fill="#bfe3ea" opacity="0.7"/>`);
+        parts.push(`<text class="comp-sub" x="30" y="34" font-weight="700" fill="#0aa6c2">${p.toFixed(1)} bar</text>`);
+        parts.push(`<text class="comp-label" x="30" y="82">Air Tank</text>`);
+        break;
+      }
+      case 'passthrough': {
+        parts.push(`<rect class="comp-body" width="${geom.w}" height="${geom.h}" rx="8" fill="#f7f9fc" stroke="#8fa8e6" stroke-width="1.4"/>`);
+        parts.push(`<g transform="translate(${geom.w/2-11},${geom.h/2-11})">${ICONS[t.icon]||''}</g>`);
+        parts.push(`<text class="comp-label" x="${geom.w/2}" y="${geom.h+18}">${t.name}</text>`);
+        break;
+      }
+      case 'frl':
+        parts.push(`<rect class="comp-body" width="104" height="56" rx="8" fill="#f2f6ff" stroke="#8fa8e6" stroke-width="1.4"/>`);
+        [18,52,86].forEach(cx=> parts.push(`<circle cx="${cx}" cy="28" r="13" fill="#fff" stroke="#5c7fd9" stroke-width="1.4"/>`));
+        parts.push(`<text class="comp-sub" x="18" y="32">F</text><text class="comp-sub" x="52" y="32">R</text><text class="comp-sub" x="86" y="32">L</text>`);
+        parts.push(`<text class="comp-label" x="52" y="74">FRL Unit</text>`);
+        break;
+      case 'v2': case 'v3': case 'v5_2': case 'v5_3': case 'v4_3':
+        parts.push(isoValve(comp,t));
+        break;
+      case 'check':
+      case 'quickexh':
+        parts.push(`<rect class="comp-body" width="${geom.w}" height="${geom.h}" rx="18" fill="#f0fbf5" stroke="#1a9e5c" stroke-width="1.5"/>`);
+        parts.push(`<path d="M20,${geom.h/2} L${geom.w-20},${geom.h/2} M${geom.w/2},6 L${geom.w-20},${geom.h/2} L${geom.w/2},${geom.h-6}" stroke="#1a9e5c" stroke-width="1.6" fill="none"/>`);
+        parts.push(`<text class="comp-label" x="${geom.w/2}" y="${geom.h+18}">${t.name}</text>`);
+        break;
+      case 'pilotcheck':
+        parts.push(`<rect class="comp-body" width="${geom.w}" height="36" rx="18" fill="#f0fbf5" stroke="#1a9e5c" stroke-width="1.5"/>`);
+        parts.push(`<path d="M20,18 L${geom.w-20},18 M${geom.w/2},6 L${geom.w-20},18 L${geom.w/2},30" stroke="#1a9e5c" stroke-width="1.6" fill="none"/>`);
+        parts.push(`<line x1="${geom.w/2}" y1="36" x2="${geom.w/2}" y2="50" stroke="#173681" stroke-width="1.5"/>`);
+        parts.push(`<text class="comp-label" x="${geom.w/2}" y="${geom.h+16}">${t.name}</text>`);
+        break;
+      case 'shuttle':
+        parts.push(`<path class="comp-body" d="M4,28 L40,4 L76,28 L40,52 Z" fill="#f0fbf5" stroke="#1a9e5c" stroke-width="1.6"/>`);
+        parts.push(`<text class="comp-sub" x="40" y="32" font-weight="700">OR</text>`);
+        parts.push(`<text class="comp-label" x="40" y="70">${t.name}</text>`);
+        break;
+      case 'and':
+        parts.push(`<path class="comp-body" d="M4,4 L46,4 A24 24 0 0 1 46,52 L4,52 Z" fill="#f0fbf5" stroke="#1a9e5c" stroke-width="1.6"/>`);
+        parts.push(`<text class="comp-sub" x="34" y="32" font-weight="700">AND</text>`);
+        parts.push(`<text class="comp-label" x="40" y="70">${t.name}</text>`);
+        break;
+      case 'cyl_single': {
+        const ext = comp.state.extend||0, rodLen = 40*ext;
+        parts.push(`<rect x="20" y="8" width="60" height="34" rx="4" fill="#f2f6ff" stroke="#5c7fd9" stroke-width="1.6"/>`);
+        parts.push(`<rect x="${26+rodLen}" y="21" width="${62}" height="8" fill="#9aa7b4"/>`);
+        parts.push(`<rect x="${22+rodLen}" y="9" width="4" height="32" fill="#173681"/>`);
+        parts.push(`<rect x="${80+rodLen}" y="14" width="10" height="22" rx="2" fill="#5c7fd9"/>`);
+        parts.push(`<text class="comp-label" x="60" y="66">${t.name}</text>`);
+        break;
+      }
+      case 'cyl_double': {
+        const ext = comp.state.extend||0, rodLen = 55*ext;
+        parts.push(`<rect x="20" y="8" width="70" height="34" rx="4" fill="#f2f6ff" stroke="#5c7fd9" stroke-width="1.6"/>`);
+        parts.push(`<rect x="${26+rodLen*1.0}" y="21" width="${72}" height="8" fill="#9aa7b4"/>`);
+        parts.push(`<rect x="${22+rodLen}" y="9" width="4" height="32" fill="#173681"/>`);
+        parts.push(`<rect x="${90+rodLen}" y="12" width="10" height="26" rx="2" fill="#5c7fd9"/>`);
+        parts.push(`<text class="comp-label" x="70" y="66">${t.name}</text>`);
+        break;
+      }
+      case 'cyl_rodless': {
+        const ext = comp.state.extend||0;
+        const travel = 130*ext;
+        parts.push(`<rect x="0" y="14" width="170" height="12" rx="4" fill="#f2f6ff" stroke="#5c7fd9" stroke-width="1.4"/>`);
+        parts.push(`<rect x="${20+travel}" y="6" width="20" height="28" rx="3" fill="#5c7fd9"/>`);
+        parts.push(`<text class="comp-label" x="85" y="52">${t.name}</text>`);
+        break;
+      }
+      case 'rotary': {
+        const angle = (comp.state.angle!=null?comp.state.angle: (comp.state.target||0)*90);
+        parts.push(`<circle cx="32" cy="32" r="26" fill="#f2f6ff" stroke="#5c7fd9" stroke-width="1.6"/>`);
+        parts.push(`<line x1="32" y1="32" x2="${32+20*Math.cos(angle*Math.PI/180-Math.PI/2)}" y2="${32+20*Math.sin(angle*Math.PI/180-Math.PI/2)}" stroke="#5c7fd9" stroke-width="3" stroke-linecap="round"/>`);
+        parts.push(`<text class="comp-label" x="32" y="80">Rotary Actuator</text>`);
+        break;
+      }
+      case 'terminal': {
+        if(comp.type==='silencer'){
+          parts.push(`<path class="comp-body" d="M0,10 L28,0 L36,20 L28,40 L0,30 Z" fill="#f4f6f9" stroke="#9aa7b4" stroke-width="1.4"/>`);
+          parts.push(`<text class="comp-label" x="18" y="58">Silencer</text>`);
+        } else {
+          parts.push(`<rect class="comp-body" width="${geom.w}" height="${geom.h}" rx="8" fill="#f6f2ff" stroke="#7a5fd9" stroke-width="1.5"/>`);
+          parts.push(`<g transform="translate(${geom.w/2-11},${geom.h/2-11})">${ICONS[t.icon]||''}</g>`);
+          parts.push(`<text class="comp-label" x="${geom.w/2}" y="${geom.h+16}">${t.name}</text>`);
+        }
+        break;
+      }
+      case 'gauge': {
+        const reading = comp.state.reading||0;
+        const isFlow = comp.type==='flowmeter';
+        const dial = isFlow ? Math.min(10,(comp.state.flow||0)/15) : Math.min(10,reading);
+        const angle = 135 + (dial/10)*270;     // 0 -> lower-left, 5 -> top, 10 -> lower-right
+        parts.push(`<circle class="comp-body" cx="25" cy="25" r="24" fill="#fff" stroke="#5c7fd9" stroke-width="1.8"/>`);
+        for(let i=0;i<=10;i++){ const a=(135+i*27)*Math.PI/180; parts.push(`<line x1="${25+17*Math.cos(a)}" y1="${25+17*Math.sin(a)}" x2="${25+21*Math.cos(a)}" y2="${25+21*Math.sin(a)}" stroke="#5c7fd9" stroke-width="1"/>`); }
+        parts.push(`<line x1="25" y1="25" x2="${25+16*Math.cos(angle*Math.PI/180)}" y2="${25+16*Math.sin(angle*Math.PI/180)}" stroke="#c23b2e" stroke-width="2" stroke-linecap="round"/>`);
+        parts.push(`<circle cx="25" cy="25" r="2.4" fill="#16232f"/>`);
+        parts.push(`<text class="comp-label" x="25" y="66">${isFlow? (comp.state.flow||0).toFixed(0)+' L/min' : reading.toFixed(1)+' bar'}</text>`);
+        break;
+      }
+      case 'timer_on': case 'timer_off': {
+        const on = comp.state.outputEnabled;
+        parts.push(`<rect class="comp-body" width="96" height="50" rx="8" fill="${on?'#e7fbf3':'#f7f9fc'}" stroke="${on?'#1a9e5c':'#8fa8e6'}" stroke-width="1.6"/>`);
+        parts.push(`<g transform="translate(38,14)">${ICONS.timer}</g>`);
+        parts.push(`<text class="comp-sub" x="48" y="44" font-weight="700">${((comp.state.delayMs||1500)/1000).toFixed(1)}s</text>`);
+        parts.push(`<text class="comp-label" x="48" y="66">${t.name}</text>`);
+        break;
+      }
+      case 'tconnector':
+        parts.push(`<circle class="comp-body" cx="22" cy="22" r="8" fill="#eef2ff" stroke="#2a63e8" stroke-width="1.6"/>`);
+        parts.push(`<text class="comp-label" x="22" y="58">T-Connector</text>`);
+        break;
+    }
+
+    Object.entries(geom.ports).forEach(([pid,p])=>{
+      const color = p.kind==='in' ? 'var(--port-in)' : p.kind==='out' ? 'var(--port-out)' : 'var(--port-exh)';
+      const hint = state.selected && state.selected.kind==='component' && state.selected.id===id && !isConnected(id,pid);
+      parts.push(`<circle class="port${hint?' port-hint':''}" data-comp="${id}" data-port="${pid}" cx="${p.dx}" cy="${p.dy}" r="6" fill="${color}"></circle>`);
+    });
+    let outStr = parts.join('');
+    if(((comp.rot||0)%360)===180) outStr = outStr.replace(/<text ([^>]*?)x="([\d.\-]+)" y="([\d.\-]+)"/g,'<text $1x="$2" y="$3" transform="rotate(180 $2 $3)"');
+    return outStr;
+  }
+
+  function connPathD(a,b){ const midX=(a.x+b.x)/2; return `M${a.x},${a.y} L${midX},${a.y} L${midX},${b.y} L${b.x},${b.y}`; }
+
+  function renderConns(P){
+    layerConn.innerHTML = state.connections.map(conn=>{
+      const [fc,fp] = conn.from.split(':'), [tc,tp] = conn.to.split(':');
+      if(!getComp(fc) || !getComp(tc)) return '';
+      const a = portWorld(fc,fp), b = portWorld(tc,tp);
+      // Line is live if either end carries pressure
+      const live = isPress(P, conn.from) || isPress(P, conn.to);
+      const sel = state.selected && state.selected.kind==='connection' && state.selected.id===conn.id;
+      const d = connPathD(a,b);
+      return `<path class="conn-path ${live?'pressurized':''} ${sel?'selected':''}" d="${d}"></path><path class="conn-hit" data-id="${conn.id}" d="${d}"></path>`;
+    }).join('');
+  }
+
+  function render(){
+    layerComp.innerHTML = state.components.map(c=>{
+      const sel = state.selected && state.selected.kind==='component' && state.selected.id===c.id;
+      const rot = (c.rot||0) % 360;
+      const geom = defOf(c);
+      // Rotate 180° around component center
+      const xf = rot===180
+        ? `translate(${c.x+geom.w},${c.y+geom.h}) rotate(180)`
+        : `translate(${c.x},${c.y})`;
+      return `<g class="comp ${sel?'selected':''}" data-id="${c.id}" transform="${xf}">${shapeFor(c)}</g>`;
+    }).join('');
+    const P = state.running ? computePressures() : new Map();
+    renderConns(P);
+    renderProperties();
+  }
+
+  /* animation loop */
+  let lastTs = null;
+  function tick(ts){
+    if(!state.running) return;
+    if(lastTs===null) lastTs = ts;
+    const dt = Math.min((ts-lastTs)/1000, 0.05);
+    lastTs = ts;
+
+    preTick(dt);
+    const P = computePressures();
+    updateActuators(P, dt);
+    prevPressures = P;
+
+    state.components.forEach(c=>{
+      const t = TYPE_MAP[c.type];
+      if(['cyl_single','cyl_double','cyl_rodless','rotary'].includes(t.family)){
+        if(c.state.extend==null) c.state.extend = 0;
+        const diff = c.state.target - c.state.extend;
+        c.state.extend += diff * Math.min(dt*4,1);
+        if(Math.abs(diff)<0.01) c.state.extend = c.state.target;
+        if(t.family==='rotary') c.state.angle = c.state.extend*90;
+      }
+    });
+
+    state.connections.forEach(conn=>{
+      const live = isPress(P, conn.from) || isPress(P, conn.to);
+      if(!particles.has(conn.id)) particles.set(conn.id,{list:[],acc:0});
+      const store = particles.get(conn.id);
+      if(live){
+        store.acc += dt;
+        if(store.acc>0.22){ store.acc=0; store.list.push(0); }
+        store.list = store.list.map(v=>v+dt*0.7).filter(v=>v<=1);
+      } else { store.list=[]; store.acc=0; }
+    });
+
+    layerComp.querySelectorAll('.comp').forEach(g=>{
+      const id = g.getAttribute('data-id');
+      const c = getComp(id);
+      if(!c) return;
+      const t = TYPE_MAP[c.type];
+      if(['cyl_single','cyl_double','cyl_rodless','rotary','gauge','tank','timer_on','timer_off','v3','v5_2','v5_3','v4_3','v2'].includes(t.family)){
+        g.innerHTML = shapeFor(c);
+      }
+    });
+    renderConns(P);
+    // Refresh gauge reading in properties if selected
+    if(state.selected && state.selected.kind==='component'){
+      const sc = getComp(state.selected.id);
+      if(sc && TYPE_MAP[sc.type].family==='gauge') renderProperties();
+    }
+
+    let ph = '';
+    state.connections.forEach(conn=>{
+      const [fc,fp]=conn.from.split(':'), [tc,tp]=conn.to.split(':');
+      if(!getComp(fc)||!getComp(tc)) return;
+      const a=portWorld(fc,fp), b=portWorld(tc,tp);
+      const store = particles.get(conn.id);
+      if(!store) return;
+      store.list.forEach(tt=>{ const pt=pointAlongElbow(a.x,a.y,b.x,b.y,tt); ph += `<circle class="particle" cx="${pt.x}" cy="${pt.y}" r="3.4"></circle>`; });
+    });
+    layerParticles.innerHTML = ph;
+    requestAnimationFrame(tick);
+  }
+
+  /* =========================================================
+     5. PROPERTIES PANEL
+     ========================================================= */
+
+  /* ---------- circuit guidance: ports + next component ---------- */
+  const PORT_TXT={p1:'1 · Pressure inlet (P)',p2:'2 · Work port',p3:'3 · Exhaust',p4:'4 · Work port',p5:'5 · Exhaust',in:'Inlet',out:'Outlet',inb:'Tank inlet',cap:'Cap side (extends)',rod:'Rod side (retracts)',pilot:'Pilot signal',in1:'Input 1',in2:'Input 2'};
+  function portLabel(t,pid){ if(t.family==='cyl_single'&&pid==='in') return 'Air inlet (extends)'; return PORT_TXT[pid]||pid; }
+  function isConnected(cid,pid){ const k=cid+':'+pid; return state.connections.some(c=>c.from===k||c.to===k); }
+  function nextSpecs(c){
+    const t=TYPE_MAP[c.type], f=t.family, L=[];
+    const A=(type,from,to,label,extra)=>L.push({type,from,to,label,extra});
+    const valve=()=>{ A('cyl_double','p2','cap','Double-acting cylinder',[['p4','rod']]); A('cyl_single','p2','in','Single-acting cylinder'); A('silencer',['p3','p5'],'in','Silencer on exhaust'); };
+    switch(f){
+      case 'source': A('frl','out','in','FRL Unit (filter + regulator)'); A('air_tank','out','inb','Air Tank'); A('regulator','out','in','Regulator'); A('tconnector','out','p1','T-Connector (split line)'); break;
+      case 'tank': A('frl','out','in','FRL Unit'); A('regulator','out','in','Regulator'); A('sol52single','out','p1','5/2 Single Sol. valve'); break;
+      case 'passthrough': case 'frl': case 'check': case 'quickexh': case 'pilotcheck': case 'shuttle': case 'and': case 'timer_on': case 'timer_off':
+        A('sol52single','out','p1','5/2 Single Sol. valve'); A('pb32nc','out','p1','3/2 Push Button valve'); A('gauge','out','in','Pressure Gauge'); A('tconnector','out','p1','T-Connector'); break;
+      case 'tconnector': A('gauge',['p2','p3'],'in','Pressure Gauge'); A('sol52single',['p2','p3'],'p1','5/2 Single Sol. valve'); A('pb32nc',['p2','p3'],'p1','3/2 Push Button valve'); break;
+      case 'v2': A('cyl_single','p2','in','Single-acting cylinder'); A('gauge','p2','in','Pressure Gauge'); break;
+      case 'v3': A('cyl_single','p2','in','Single-acting cylinder'); A('silencer','p3','in','Silencer on exhaust'); break;
+      case 'v5_2': case 'v5_3': case 'v4_3': valve(); break;
+    }
+    return L.filter(sp=>Array.isArray(sp.from) ? sp.from.some(p=>!isConnected(c.id,p)) : !isConnected(c.id,sp.from));
+  }
+  function addNext(c,spec){
+    const g=defOf(c), nt=TYPE_MAP[spec.type], ng=FAMILY_GEOM[nt.geom];
+    const from = Array.isArray(spec.from) ? spec.from.find(p=>!isConnected(c.id,p)) : spec.from;
+    if(!from) return;
+    pushHistory();
+    const x=c.x+g.w+110; let y=c.y;
+    while(state.components.some(o=>{ const og=defOf(o); return Math.abs(o.x-x)<og.w+30 && Math.abs(o.y-y)<og.h+50; })) y+=110;
+    const n=addComponent(spec.type,x,y); state.components.push(n);
+    state.connections.push({id:genId('conn'),from:c.id+':'+from,to:n.id+':'+spec.to});
+    (spec.extra||[]).forEach(([fp,tp])=>{ if(!isConnected(c.id,fp)) state.connections.push({id:genId('conn'),from:c.id+':'+fp,to:n.id+':'+tp}); });
+    state.selected={kind:'component',id:n.id};
+    ensureVisible(n); render();
+  }
+  function guidanceHTML(c){
+    const t=TYPE_MAP[c.type], g=defOf(c);
+    const rows=Object.entries(g.ports).map(([pid,p])=>{
+      const ok=isConnected(c.id,pid);
+      return `<div class="prop-row"><span class="prop-label">${portLabel(t,pid)}</span><span class="prop-value" style="color:${ok?'#1a9e5c':'#e08a1e'}">${ok?'✓ connected':'○ free'}</span></div>`;
+    }).join('');
+    const specs=nextSpecs(c);
+    let next = specs.length ? specs.map((sp,i)=>`<button class="action-btn next-btn" data-i="${i}">＋ ${sp.label}</button>`).join('')
+      : `<div class="empty-msg">${['cyl_single','cyl_double','cyl_rodless','rotary','gauge','terminal'].includes(t.family)?'End of this branch. Connect any free port above (orange pulsing dots), then press Run.':'All main ports are connected.'}</div>`;
+    return `<h2 style="margin-top:14px;font-size:12px;">Ports</h2>${rows}<h2 style="margin-top:14px;font-size:12px;">What next?</h2>${next}<div class="empty-msg" style="margin-top:6px;">Pulsing orange dots on the canvas = free ports. Click a dot, then a dot on the next component to connect.</div>`;
+  }
+
+  function renderProperties(){
+    const panel = document.getElementById('selection-panel');
+    if(!state.selected){ panel.innerHTML = `<div class="empty-msg">Nothing selected. Click a component to see its ports and what to add next. Drag empty canvas to pan, scroll to move, Ctrl+scroll to zoom.</div>`; return; }
+    if(state.selected.kind==='connection'){
+      panel.innerHTML = `<div class="prop-row"><span class="prop-label">Type</span><span class="prop-value">Pipe</span></div>
+        <button class="action-btn danger" id="del-sel">🗑 Delete Connection</button>`;
+      document.getElementById('del-sel').onclick = deleteSelected;
+      return;
+    }
+    const c = getComp(state.selected.id);
+    if(!c){ state.selected=null; renderProperties(); return; }
+    const t = TYPE_MAP[c.type];
+    let extra = '';
+    if(t.family==='v2' || t.family==='v3'){
+      extra = `<div class="prop-row"><span class="prop-label">State</span><span class="prop-value">${c.state.open?'OPEN':'CLOSED'}</span></div>
+        <button class="action-btn" id="toggle-comp">⇄ Toggle</button>`;
+    } else if(t.family==='v5_2'){
+      extra = `<div class="prop-row"><span class="prop-label">Position</span><span class="prop-value">${c.state.position}</span></div>
+        <button class="action-btn" id="toggle-comp">⇄ Toggle Position</button>`;
+    } else if(t.family==='v5_3' || t.family==='v4_3'){
+      extra = `<div class="prop-row"><span class="prop-label">Position</span><span class="prop-value">${c.state.position} (center: ${c.state.centerType})</span></div>
+        <button class="action-btn" id="toggle-comp">⇄ Cycle Position</button>`;
+    } else if(t.family==='gauge'){
+      extra = `<div class="prop-row"><span class="prop-label">Reading</span><span class="prop-value">${(c.state.reading||0).toFixed(1)} bar</span></div>`;
+    } else if(['cyl_single','cyl_double','cyl_rodless','rotary'].includes(t.family)){
+      extra = `<div class="prop-row"><span class="prop-label">Position</span><span class="prop-value">${(c.state.extend>0.5)?'Extended':'Retracted'}</span></div>`;
+    } else if(t.family==='tank'){
+      extra = `<div class="prop-row"><span class="prop-label">Pressure</span><span class="prop-value">${(c.state.pressure||0).toFixed(1)} bar</span></div>
+        <div class="empty-msg">Charges while its inlet is pressurized; acts as a reserve briefly after supply is removed.</div>`;
+    } else if(t.family==='timer_on' || t.family==='timer_off'){
+      extra = `<div class="prop-row"><span class="prop-label">Delay</span><span class="prop-value">${((c.state.delayMs||1500)/1000).toFixed(1)} s</span></div>
+        <input type="range" id="delay-slider" min="200" max="5000" step="100" value="${c.state.delayMs||1500}" />
+        <div class="prop-row" style="margin-top:6px;"><span class="prop-label">Output</span><span class="prop-value">${c.state.outputEnabled?'ON':'OFF'}</span></div>`;
+    }
+    if(t.hasSetPressure){
+      extra += `<div class="prop-row" style="margin-top:8px;"><span class="prop-label">Set Pressure (bar)</span><span class="prop-value">${(c.state.setPressure||6).toFixed(1)}</span></div>
+        <input type="range" id="setp-slider" min="1" max="10" step="0.5" value="${c.state.setPressure||6}" />`;
+    }
+    panel.innerHTML = `
+      <div class="prop-row"><span class="prop-label">Component</span><span class="prop-value">${t.name}</span></div>
+      ${extra}
+      <button class="action-btn danger" id="del-sel">🗑 Delete Component</button>
+      ${guidanceHTML(c)}`;
+    document.getElementById('del-sel').onclick = deleteSelected;
+    { const specs=nextSpecs(c); panel.querySelectorAll('.next-btn').forEach(b=>b.onclick=()=>addNext(c,specs[+b.dataset.i])); }
+    const toggleBtn = document.getElementById('toggle-comp');
+    if(toggleBtn){
+      toggleBtn.onclick = ()=>{ toggleValve(c); render(); };
+    }
+    const delaySlider = document.getElementById('delay-slider');
+    if(delaySlider) delaySlider.addEventListener('input', e=>{ c.state.delayMs = parseInt(e.target.value,10); render(); });
+    const setpSlider = document.getElementById('setp-slider');
+    if(setpSlider) setpSlider.addEventListener('input', e=>{ c.state.setPressure = parseFloat(e.target.value); render(); });
+  }
+
+  function deleteSelected(){
+    if(!state.selected) return;
+    pushHistory();
+    if(state.selected.kind==='component'){
+      const id = state.selected.id;
+      state.components = state.components.filter(c=>c.id!==id);
+      state.connections = state.connections.filter(cn=> !cn.from.startsWith(id+':') && !cn.to.startsWith(id+':'));
+    } else {
+      state.connections = state.connections.filter(cn=>cn.id!==state.selected.id);
+    }
+    state.selected = null;
+    render();
+  }
+
+  /* =========================================================
+     6. INTERACTION: select / drag / connect
+     ========================================================= */
+  function toSvgCoords(e){
+    const rect = svg.getBoundingClientRect();
+    const vb = svg.viewBox.baseVal;
+    return { x:(e.clientX-rect.left)/rect.width*vb.width+vb.x, y:(e.clientY-rect.top)/rect.height*vb.height+vb.y };
+  }
+
+  let connecting=null, dragging=null;
+  let panX=0, panY=0, panning=null;
+
+  svg.addEventListener('mousedown',(e)=>{
+    const portEl = e.target.closest('.port');
+    const compEl = e.target.closest('.comp');
+    const connEl = e.target.closest('.conn-hit');
+
+    if(portEl){
+      const compId = portEl.getAttribute('data-comp'), portId = portEl.getAttribute('data-port');
+      if(!connecting){ connecting={compId,portId}; portEl.classList.add('active-src'); }
+      else {
+        if(connecting.compId===compId){ connecting=null; svg.querySelectorAll('.active-src').forEach(p=>p.classList.remove('active-src')); }
+        else {
+          pushHistory();
+          state.connections.push({id:genId('conn'), from:connecting.compId+':'+connecting.portId, to:compId+':'+portId});
+          connecting=null; svg.querySelectorAll('.active-src').forEach(p=>p.classList.remove('active-src'));
+          tempLine.style.display='none'; render();
+        }
+      }
+      return;
+    }
+    if(compEl && !connecting){
+      const id = compEl.getAttribute('data-id');
+      state.selected = {kind:'component', id};
+      const pos = toSvgCoords(e); const comp = getComp(id);
+      dragging = { id, offX: pos.x-comp.x, offY: pos.y-comp.y, startX: comp.x, startY: comp.y, moved:false, snap: JSON.stringify({components:state.components, connections:state.connections}), mom:false };
+      if(isMomentary(comp)){ actuateValve(comp, e.shiftKey); dragging.mom=true; }
+      render();
+      return;
+    }
+    if(connEl){ state.selected={kind:'connection', id:connEl.getAttribute('data-id')}; render(); return; }
+    if(!connecting){ state.selected=null; render(); panning={sx:e.clientX, sy:e.clientY, px:panX, py:panY}; svg.classList.add('panning'); }
+  });
+
+  window.addEventListener('mousemove',(e)=>{
+    if(panning){
+      const r=svg.getBoundingClientRect(), vb=svg.viewBox.baseVal;
+      panX = panning.px - (e.clientX-panning.sx)*vb.width/r.width;
+      panY = panning.py - (e.clientY-panning.sy)*vb.height/r.height;
+      applyZoom(); return;
+    }
+    const pos = toSvgCoords(e);
+    if(dragging){
+      const comp=getComp(dragging.id);
+      if(comp){
+        const nx = pos.x-dragging.offX, ny = pos.y-dragging.offY;
+        if(!dragging.moved && (Math.abs(nx-dragging.startX)>3 || Math.abs(ny-dragging.startY)>3)){ dragging.moved = true; history.push(dragging.snap); if(history.length>60) history.shift(); }
+        comp.x=nx; comp.y=ny; render();
+      }
+    }
+    if(connecting){
+      const start = portWorld(connecting.compId, connecting.portId);
+      tempLine.style.display='block';
+      tempLine.setAttribute('x1',start.x); tempLine.setAttribute('y1',start.y);
+      tempLine.setAttribute('x2',pos.x); tempLine.setAttribute('y2',pos.y);
+    }
+  });
+  window.addEventListener('mouseup', ()=>{
+    if(panning){ panning=null; svg.classList.remove('panning'); }
+    if(dragging){
+      const comp = getComp(dragging.id);
+      if(comp){
+        if(dragging.mom){ releaseValve(comp); render(); }
+        else if(!dragging.moved){ if(toggleValve(comp)) render(); }
+      }
+    }
+    dragging=null;
+  });
+
+  window.addEventListener('keydown',(e)=>{
+    if(['Delete','Backspace'].includes(e.key)){
+      const tag=document.activeElement.tagName;
+      if(tag==='INPUT'||tag==='TEXTAREA') return;
+      e.preventDefault(); deleteSelected();
+    }
+    if(e.key==='Escape' && connecting){ connecting=null; svg.querySelectorAll('.active-src').forEach(p=>p.classList.remove('active-src')); tempLine.style.display='none'; }
+  });
+
+  /* Drag-and-drop from palette onto canvas */
+  let dragType = null;
+  svg.addEventListener('dragover', e=>{ e.preventDefault(); svg.classList.add('drag-over'); });
+  svg.addEventListener('dragleave', ()=>{ svg.classList.remove('drag-over'); });
+  svg.addEventListener('drop', e=>{
+    e.preventDefault();
+    svg.classList.remove('drag-over');
+    const type = e.dataTransfer.getData('text/plain') || dragType;
+    if(!type || !TYPE_MAP[type]) return;
+    const pos = toSvgCoords(e);
+    const geom = FAMILY_GEOM[TYPE_MAP[type].geom];
+    pushHistory();
+    const comp = addComponent(type, pos.x-geom.w/2, pos.y-geom.h/2);
+    state.components.push(comp);
+    state.selected = {kind:'component', id:comp.id};
+    render();
+  });
+
+  /* =========================================================
+     7. PALETTE (with drag handles + search)
+     ========================================================= */
+  function buildPalette(filterText){
+    const filt = (filterText||'').trim().toLowerCase();
+    const list = document.getElementById('palette-list');
+    const byCat = {};
+    TYPES.forEach(t=>{
+      if(filt && !t.name.toLowerCase().includes(filt)) return;
+      byCat[t.cat] = byCat[t.cat] || {};
+      const subKey = t.sub || '__none__';
+      byCat[t.cat][subKey] = byCat[t.cat][subKey] || [];
+      byCat[t.cat][subKey].push(t);
+    });
+    const catsPresent = CATS_ORDER.filter(c=>byCat[c]);
+    if(!catsPresent.length){ list.innerHTML = `<div class="no-match">No components match “${filterText}”.</div>`; return; }
+
+    list.innerHTML = catsPresent.map((cat, idx)=>{
+      const subgroups = byCat[cat];
+      const subKeys = Object.keys(subgroups);
+      const isOpen = filt ? true : idx===0;
+      const body = subKeys.map(sk=>{
+        const items = subgroups[sk];
+        const heading = sk==='__none__' ? '' : `<div class="subgroup-label">${sk}</div>`;
+        const btns = items.map(it=>`
+          <button class="comp-btn" draggable="true" data-type="${it.id}" title="Drag onto canvas, or click to add">
+            <span class="comp-icon">${ICONS[it.icon]?`<svg viewBox="0 0 22 22">${ICONS[it.icon]}</svg>`:''}</span>
+            ${it.name}
+          </button>`).join('');
+        return heading + btns;
+      }).join('');
+      return `<div class="category ${isOpen?'open':''}" data-cat="${cat}">
+        <button class="cat-head"><span>${cat}</span><span class="chev">▶</span></button>
+        <div class="cat-items">${body}</div>
+      </div>`;
+    }).join('');
+
+    list.querySelectorAll('.cat-head').forEach(btn=>{
+      btn.addEventListener('click', ()=> btn.closest('.category').classList.toggle('open'));
+    });
+    list.querySelectorAll('.comp-btn').forEach(btn=>{
+      const type = btn.getAttribute('data-type');
+      btn.addEventListener('dragstart', e=>{
+        dragType = type;
+        e.dataTransfer.setData('text/plain', type);
+        e.dataTransfer.effectAllowed = 'copy';
+        btn.classList.add('dragging');
+      });
+      btn.addEventListener('dragend', ()=> btn.classList.remove('dragging'));
+      btn.addEventListener('click', ()=>{
+        pushHistory();
+        const n = state.components.length;
+        const x = 60 + (n%4)*220, y = 340 + Math.floor(n/4)*160;
+        const comp = addComponent(type, x, y);
+        state.components.push(comp);
+        state.selected = {kind:'component', id:comp.id};
+        render();
+      });
+    });
+  }
+  buildPalette('');
+  document.getElementById('search').addEventListener('input', e=> buildPalette(e.target.value));
+
+  /* =========================================================
+     8. TOOLBAR
+     ========================================================= */
+  document.getElementById('btn-run').addEventListener('click', ()=>{
+    state.running = true; lastTs=null; prevPressures = computePressures();
+    document.getElementById('btn-run').disabled = true;
+    document.getElementById('btn-stop').disabled = false;
+    document.getElementById('status-chip').classList.add('running');
+    document.getElementById('status-text').textContent = 'Running';
+    requestAnimationFrame(tick);
+  });
+  document.getElementById('btn-stop').addEventListener('click', ()=>{
+    state.running = false;
+    document.getElementById('btn-run').disabled = false;
+    document.getElementById('btn-stop').disabled = true;
+    document.getElementById('status-chip').classList.remove('running');
+    document.getElementById('status-text').textContent = 'Idle';
+    state.components.forEach(c=>{
+      const t = TYPE_MAP[c.type];
+      if(['cyl_single','cyl_double','cyl_rodless','rotary'].includes(t.family)){ c.state.extend=0; c.state.target=0; if(t.family==='rotary') c.state.angle=0; }
+      if(t.family==='gauge') c.state.reading=0;
+      if(t.family==='tank') c.state.pressure=0;
+      if(t.family==='timer_on'){ c.state.outputEnabled=false; c.state.timerStart=null; }
+      if(t.family==='timer_off'){ c.state.outputEnabled=false; c.state.offStart=null; }
+    });
+    prevPressures = new Map();
+    particles.clear();
+    render();
+  });
+  document.getElementById('btn-delete').addEventListener('click', deleteSelected);
+  document.getElementById('btn-undo').addEventListener('click', undo);
+  document.getElementById('btn-rotate').addEventListener('click', ()=>{
+    if(!state.selected || state.selected.kind!=='component') return;
+    const c = getComp(state.selected.id);
+    if(!c) return;
+    pushHistory();
+    c.rot = ((c.rot||0) + 180) % 360;
+    render();
+  });
+  document.getElementById('btn-clear').addEventListener('click', ()=>{
+    pushHistory();
+    state.components = []; state.connections = []; state.selected = null;
+    render();
+  });
+
+  document.getElementById('pressure-slider').addEventListener('input', e=>{
+    state.supplyPressure = parseFloat(e.target.value);
+    document.getElementById('pressure-val').textContent = state.supplyPressure.toFixed(1)+' bar';
+  });
+
+  let zoomScale = 1;
+  function applyZoom(){
+    zoomScale = Math.max(0.55, Math.min(1.8, zoomScale));
+    panX = Math.max(-1200, Math.min(4000, panX)); panY = Math.max(-800, Math.min(3000, panY));
+    svg.setAttribute('viewBox', `${panX} ${panY} ${1400*zoomScale} ${900*zoomScale}`);
+  }
+  svg.addEventListener('wheel', e=>{
+    e.preventDefault();
+    if(e.ctrlKey){ zoomScale += e.deltaY>0?0.1:-0.1; }
+    else if(e.shiftKey){ panX += (e.deltaY||e.deltaX)*zoomScale; }
+    else { panX += e.deltaX*zoomScale; panY += e.deltaY*zoomScale; }
+    applyZoom();
+  }, {passive:false});
+  function ensureVisible(c){
+    const g=defOf(c), W=1400*zoomScale, Hh=900*zoomScale;
+    if(c.x+g.w+40 > panX+W) panX = c.x+g.w+60-W;
+    if(c.x-40 < panX) panX = c.x-60;
+    if(c.y+g.h+60 > panY+Hh) panY = c.y+g.h+80-Hh;
+    if(c.y-40 < panY) panY = c.y-60;
+    applyZoom();
+  }
+  document.getElementById('zoom-in').addEventListener('click', ()=>{ zoomScale-=0.15; applyZoom(); });
+  document.getElementById('zoom-out').addEventListener('click', ()=>{ zoomScale+=0.15; applyZoom(); });
+  document.getElementById('zoom-reset').addEventListener('click', ()=>{ zoomScale=1; panX=0; panY=0; applyZoom(); });
+
+  render();
+})();
+</script>
+</body>
+</html>

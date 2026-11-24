@@ -145,6 +145,27 @@
   .status-chip{border:1px solid #e1ac3d;}
   input[type=range]{accent-color:#e1ac3d;}
   .prop-value{color:#173681;}
+/* === RESPONSIVE FIX === */
+header.site-header{height:auto;min-height:62px;flex-wrap:wrap;}
+header.site-header .logo-container{gap:clamp(10px,2vw,28px);height:auto;min-width:0;}
+header.site-header .logo-container img{height:clamp(46px,5.2vw,72px);margin-top:0;}
+.main{grid-template-columns:clamp(12rem,17vw,20rem) minmax(0,1fr) clamp(13rem,18vw,22rem);}
+.main>*{min-width:0;}
+@media (max-width:1000px){
+  .main{grid-template-columns:clamp(11rem,26vw,15rem) minmax(0,1fr);}
+  .properties{display:none;}
+}
+@media (max-width:700px){
+  .app{height:auto;min-height:100vh;}
+  html,body{height:auto;}
+  .main{grid-template-columns:minmax(0,1fr);}
+  .properties{display:flex;}
+  .palette{max-height:34vh;order:2;}
+  .main>.panel:nth-child(2){order:1;min-height:70vh;}
+  .properties{order:3;}
+}
+
+/* === END RESPONSIVE FIX === */
 </style>
 </head>
 <body>

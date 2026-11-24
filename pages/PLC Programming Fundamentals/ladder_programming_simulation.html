@@ -872,6 +872,29 @@ header.site-header h1 {
   .main { grid-template-columns: 200px 1fr; }
   .iopanel { display: none; }
 }
+/* === RESPONSIVE FIX === */
+.app{grid-template-rows:auto minmax(0,1fr) auto;}
+header.site-header{flex-wrap:wrap;}
+header.site-header .logo-container{gap:clamp(10px,2vw,28px);}
+header.site-header .logo-container img{height:clamp(46px,5.2vw,72px);margin-top:0;}
+.main{grid-template-columns:clamp(11rem,17vw,22rem) minmax(0,1fr) clamp(13rem,21vw,26rem);min-height:0;}
+.main>*{min-width:0;}
+.modal,.modal.wide{width:min(460px,92vw);}
+@media (max-width:1100px){.main{grid-template-columns:clamp(10rem,22vw,16rem) minmax(0,1fr);} .iopanel{display:none;}}
+@media (max-width:900px){
+  body{height:auto;overflow:auto;}
+  .app{height:auto;min-height:100vh;grid-template-rows:auto auto auto;}
+  .main{grid-template-columns:minmax(0,1fr);overflow:visible;}
+  .palette{max-height:42vh;overflow:auto;}
+  .editor{min-height:60vh;overflow:auto;}
+  .iopanel{display:block;max-height:50vh;overflow:auto;}
+}
+.app{grid-template-columns:minmax(0,1fr);}
+.toolbar{flex-wrap:wrap;}
+header.site-header h1{min-width:0;overflow-wrap:anywhere;}
+@media (max-width:900px){.editor{order:1;}.palette{order:2;max-height:34vh;}.iopanel{order:3;}}
+
+/* === END RESPONSIVE FIX === */
 </style>
 </head>
 <body>
