@@ -594,6 +594,26 @@ header.site-header h1 {
 }
 .branch-group:hover .branch-delete { display: flex; }
 
+
+/* ===== Drop-anywhere drag & drop ===== */
+.block { cursor: grab; }
+.block:active { cursor: grabbing; }
+.editor.run-lock .block { cursor: pointer; }
+.block.drag-source { opacity: .35; }
+#dropInd { position: fixed; z-index: 9999; display: none; pointer-events: none; background: var(--accent);
+  border-radius: 3px; box-shadow: 0 0 0 3px rgba(225,172,61,.28), 0 0 14px var(--accent-glow); }
+#dropInd .lbl { position: absolute; white-space: nowrap; background: var(--primary); color: #fff;
+  font: 600 10px 'JetBrains Mono', monospace; padding: 2px 8px; border-radius: 10px; letter-spacing: .3px; }
+#dropInd.v .lbl { left: 50%; top: -20px; transform: translateX(-50%); }
+#dropInd.h .lbl { top: 9px; left: 50%; transform: translateX(-50%); }
+body.dragging-active .rung { outline: 1px dashed var(--border-light); outline-offset: 2px; border-radius: 8px; }
+body.dragging-active .rung.drop-target { outline: 1px solid var(--accent); background: rgba(225,172,61,.07); }
+.rung-empty-hint { flex: 0 0 auto; margin: 0 14px; color: var(--muted); font-size: 11px; font-weight: 600;
+  letter-spacing: .3px; text-transform: uppercase; display: flex; align-items: center; gap: 6px; }
+.new-rung-strip { display: none; margin: 10px 16px 4px; padding: 14px; border: 2px dashed var(--border-light);
+  border-radius: 10px; text-align: center; color: var(--muted); font-size: 12px; font-weight: 600; }
+body.dragging-active .new-rung-strip { display: block; }
+
 .empty-state {
   display: flex;
   flex-direction: column;
@@ -1113,13 +1133,13 @@ header.site-header h1{min-width:0;overflow-wrap:anywhere;}
       <p>Contacts always sit on the <b>left</b>, Functions (Timer/Counter/Math/CMP/Move/Scale) sit in the <b>center</b>, Coils always sit on the <b>right</b>. New elements are placed into the correct zone automatically.</p>
       <hr class="divider">
       <p><b>Series &amp; parallel wiring:</b></p>
-      <p>Use the <b>Connections</b> tools: <b>Vertical Line</b> creates a new parallel branch (OR); <b>Horizontal Line</b> adds another parallel path to the nearest branch. Add NO/NC contacts inside each path to build series (AND) &times; parallel (OR) logic. An <b>empty parallel path acts as a short</b> (always conducts) — same as a continuous wire in a real ladder diagram.</p>
+      <p>Drop a NO/NC contact on the <b>lower half of an existing contact</b> to put it <b>in parallel</b> (OR) with it &mdash; a new path appears below. Drop on the <b>left/right half</b> to place it in <b>series</b> (AND). Drop on the bottom edge of a branch to add one more parallel path. Drop a contact between contacts inside a branch to extend that path. The <b>Vertical Line / Horizontal Line</b> tools still create an empty branch / extra path (an <b>empty path acts as a short</b>).</p>
       <hr class="divider">
       <p><b>Placing elements (drag &amp; drop only):</b></p>
-      <p>1. Drag an element from the palette</p>
-      <p>2. Drop it on the dashed <b>"Drop here"</b> zone at the end of a rung, or inside a parallel branch path</p>
+      <p>1. Drag an element from the palette (or drag a placed block to <b>move</b> it)</p>
+      <p>2. Drop it <b>anywhere on a rung</b> &mdash; the gold marker shows exactly where it will land. Drop on empty space below to create a new rung. Coils and functions snap to their fixed zone automatically</p>
       <p>3. Timers, Counters, Compare, Math, Move &amp; Scale open their settings immediately so you can set the value</p>
-      <p>4. Click any placed block again to edit it later</p>
+      <p>4. Click any placed block to edit it later; hover and click &times; to delete</p>
       <hr class="divider">
       <p><b>Coils &amp; internal bits:</b></p>
       <p>Ordinary <b>COIL</b>, <b>SET</b> and <b>RESET</b> can drive <b>O:</b> (physical output) or <b>B:</b> (internal bit / memory relay). Use B: tags for latches and intermediate logic without consuming a physical output.</p>
@@ -1297,15 +1317,7 @@ function nextTag(prefix) {
 function catOf(item) { return item.itemType === 'branch' ? 'contact' : TYPE_META[item.type].cat; }
 function getTypeName(type) { return (TYPE_META[type] && TYPE_META[type].name) || type; }
 
-// =================== PALETTE (drag-and-drop only) ===================
-function onPaletteDragStart(e, type) {
-  e.dataTransfer.setData('text/plain', type);
-  e.dataTransfer.effectAllowed = 'copy';
-  e.target.closest('.palette-item').classList.add('dragging');
-}
-document.addEventListener('dragend', e => {
-  document.querySelectorAll('.palette-item.dragging').forEach(el => el.classList.remove('dragging'));
-});
+// =================== PALETTE: see DRAG & DROP section below ===================
 
 // =================== RUNG MANAGEMENT ===================
 function addRung() {
@@ -1411,37 +1423,261 @@ function deleteBlockAt(rungId, pathStr) {
   refreshIOPanel();
 }
 
-// =================== DRAG & DROP TARGETS ===================
-function onDropMain(e, rungId) {
-  e.preventDefault();
-  e.currentTarget.classList.remove('drag-over');
-  const type = e.dataTransfer.getData('text/plain');
-  if (!type) return;
-  if (state.running) { lockToast(); return; }
-  if (type === 'VLINE') addBranch(rungId);
-  else if (type === 'HLINE') addPathToNearestBranch(rungId);
-  else addBlockOfType(rungId, type);
+// =================== DRAG & DROP (drop anywhere) ===================
+// Drop a palette item (or drag an existing block) ANYWHERE on a rung. A gold indicator
+// shows the exact spot: left/right half of a contact = series, bottom half = parallel.
+let dragSrc = null;
+let dropTarget = null;
+
+function onPaletteDragStart(e, type) {
+  if (state.running) { e.preventDefault(); lockToast(); return; }
+  dragSrc = { kind: 'new', type };
+  e.dataTransfer.setData('text/plain', type);
+  e.dataTransfer.effectAllowed = 'copy';
+  e.target.closest('.palette-item').classList.add('dragging');
+  setTimeout(() => document.body.classList.add('dragging-active'), 0);
 }
-function onDropPath(e, rungId, itemIdx, pathIdx) {
-  e.preventDefault();
-  e.currentTarget.classList.remove('drag-over');
-  const type = e.dataTransfer.getData('text/plain');
-  if (!type) return;
-  if (state.running) { lockToast(); return; }
-  if (!TYPE_META[type] || TYPE_META[type].cat !== 'contact') {
-    showToast('Only NO/NC contacts can be placed inside a parallel branch', 'exclamation-triangle');
-    return;
-  }
+function onBlockDragStart(e, rungId, pathStr) {
+  if (state.running) { e.preventDefault(); lockToast(); return; }
   const rung = state.rungs.find(r => r.id === rungId);
+  const block = rung && getBlockRef(rung, String(pathStr).split(',').map(x => (x === 'p' ? 'p' : Number(x))));
+  if (!block) { e.preventDefault(); return; }
+  const el = e.target.closest('.block');
+  dragSrc = { kind: 'move', rungId, pathStr, block, el };
+  e.dataTransfer.setData('text/plain', 'MOVE');
+  e.dataTransfer.effectAllowed = 'move';
+  setTimeout(() => { document.body.classList.add('dragging-active'); if (el) el.classList.add('drag-source'); }, 0);
+}
+function endDrag() {
+  dragSrc = null; dropTarget = null;
+  const ind = document.getElementById('dropInd'); if (ind) ind.style.display = 'none';
+  document.body.classList.remove('dragging-active');
+  document.querySelectorAll('.palette-item.dragging, .block.drag-source, .rung.drop-target')
+    .forEach(el => el.classList.remove('dragging', 'drag-source', 'drop-target'));
+}
+function srcType() { return dragSrc.kind === 'new' ? dragSrc.type : dragSrc.block.type; }
+function srcCat() { return TYPE_META[srcType()].cat; }
+
+function barV(x, top, h) { return { kind: 'v', x, top, h }; }
+function barH(left, top, w) { return { kind: 'h', left, top, w }; }
+function slotBar(parentEl, index, isPath) {
+  const kids = [...parentEl.querySelectorAll(':scope > .block, :scope > .branch-group')];
+  const pr = parentEl.getBoundingClientRect();
+  if (kids.length === 0) return barV(pr.left + (isPath ? 10 : 24), pr.top + 4, Math.max(pr.height - 8, 40));
+  const k = index < kids.length ? kids[index] : kids[kids.length - 1];
+  const r = k.getBoundingClientRect();
+  return barV(index < kids.length ? r.left - 5 : r.right + 5, r.top, r.height);
+}
+function countLeftOf(kids, x) {
+  let n = 0;
+  kids.forEach(k => { const r = k.getBoundingClientRect(); if (x > r.left + r.width / 2) n++; });
+  return n;
+}
+
+function resolveDrop(e) {
+  const type = srcType(), cat = srcCat();
+  const el = document.elementFromPoint(e.clientX, e.clientY);
+  if (!el || el.closest('.editor-header') || !el.closest('#editor')) return null;
+  const rungEl = el.closest('.rung');
+
+  // Not on a rung (empty editor, gap, or the "new rung" strip) -> create a new rung
+  if (!rungEl) {
+    if (type === 'HLINE') return null;
+    const strip = document.querySelector('.new-rung-strip');
+    const lastEl = [...document.querySelectorAll('#rungsContainer > .rung, #rungsContainer > .empty-state')].pop();
+    const r = (strip && strip.offsetParent ? strip : lastEl || document.getElementById('rungsContainer')).getBoundingClientRect();
+    const y = strip && strip.offsetParent ? r.top + r.height / 2 : r.bottom + 6;
+    return { mode: 'newrung', bar: barH(r.left, y, r.width), label: 'New rung' };
+  }
+
+  const rungId = Number(rungEl.dataset.rungId);
+  const rung = state.rungs.find(r => r.id === rungId);
+  if (!rung) return null;
+  const base = { rungId, rungEl };
+  const contactLimit = insertIndexFor(rung, 'contact');
+  const blockEl = el.closest('.block');
+  const groupEl = el.closest('.branch-group');
+
+  // Horizontal line: extend the branch under the pointer
+  if (type === 'HLINE') {
+    if (!groupEl) return null;
+    const paths = [...groupEl.querySelectorAll(':scope > .branch-path')];
+    const gr = groupEl.getBoundingClientRect();
+    return { ...base, mode: 'addpath', itemIdx: +groupEl.dataset.item, pathIdx: paths.length - 1,
+             bar: barH(gr.left, gr.bottom - 2, gr.width), label: '+ Parallel path' };
+  }
+
+  // Functions / coils: fixed zone, placed automatically
+  if (cat === 'function' || cat === 'coil') {
+    const idx = insertIndexFor(rung, cat);
+    return { ...base, mode: 'auto', bar: slotBar(rungEl, idx),
+             label: cat === 'coil' ? 'Output — right side' : 'Function — auto position' };
+  }
+
+  // Contacts / new branch
+  if (blockEl) {
+    if (dragSrc.kind === 'move' && blockEl === dragSrc.el) return null;
+    const br = blockEl.getBoundingClientRect();
+    const rx = (e.clientX - br.left) / br.width, ry = (e.clientY - br.top) / br.height;
+    const pathEl = blockEl.closest('.branch-path');
+    const itemIdx = +blockEl.dataset.item;
+    if (!blockEl.classList.contains('contact-block')) {
+      return { ...base, mode: 'series', pathIdx: null, index: contactLimit, bar: slotBar(rungEl, contactLimit), label: 'Series' };
+    }
+    if (ry > 0.55) {                       // bottom half = PARALLEL
+      if (!pathEl) return { ...base, mode: 'wrap', index: itemIdx,
+        bar: barH(br.left - 8, br.bottom + 6, br.width + 16), label: '▾ Parallel with ' + (blockEl.dataset.tag || 'block') };
+      if (type === 'VLINE') return null;
+      const gr = blockEl.closest('.branch-group').getBoundingClientRect();
+      return { ...base, mode: 'newpath', itemIdx, pathIdx: +pathEl.dataset.path,
+               bar: barH(gr.left, br.bottom + 4, gr.width), label: '▾ New parallel path' };
+    }
+    const after = rx >= 0.5;
+    if (!pathEl) {
+      const idx = Math.min(itemIdx + (after ? 1 : 0), contactLimit);
+      return { ...base, mode: 'series', pathIdx: null, index: idx, bar: slotBar(rungEl, idx), label: 'Series' };
+    }
+    if (type === 'VLINE') return null;
+    const idx = +blockEl.dataset.bi + (after ? 1 : 0);
+    return { ...base, mode: 'series', itemIdx, pathIdx: +pathEl.dataset.path, index: idx,
+             bar: slotBar(pathEl, idx, true), label: 'Series in branch' };
+  }
+
+  if (groupEl) {                           // on a branch, not on a block
+    if (type === 'VLINE') return null;
+    const itemIdx = +groupEl.dataset.item;
+    const gr = groupEl.getBoundingClientRect();
+    const paths = [...groupEl.querySelectorAll(':scope > .branch-path')];
+    if (e.clientY > gr.bottom - 14) {
+      return { ...base, mode: 'newpath', itemIdx, pathIdx: paths.length - 1,
+               bar: barH(gr.left, gr.bottom - 2, gr.width), label: '▾ New parallel path' };
+    }
+    const pathEl = paths.find(p => e.clientY <= p.getBoundingClientRect().bottom + 4) || paths[paths.length - 1];
+    const idx = countLeftOf([...pathEl.querySelectorAll(':scope > .block')], e.clientX);
+    return { ...base, mode: 'series', itemIdx, pathIdx: +pathEl.dataset.path, index: idx,
+             bar: slotBar(pathEl, idx, true), label: 'Series in branch' };
+  }
+
+  // Plain rung space (wire / empty rung): nearest slot by X
+  const kids = [...rungEl.querySelectorAll(':scope > .block, :scope > .branch-group')];
+  const idx = Math.min(countLeftOf(kids, e.clientX), contactLimit);
+  return { ...base, mode: 'series', pathIdx: null, index: idx, bar: slotBar(rungEl, idx),
+           label: type === 'VLINE' ? 'New branch' : 'Series' };
+}
+
+function drawIndicator(t) {
+  const ind = document.getElementById('dropInd'), b = t.bar;
+  ind.className = b.kind;
+  ind.style.display = 'block';
+  if (b.kind === 'v') {
+    ind.style.left = (b.x - 3) + 'px'; ind.style.top = b.top + 'px';
+    ind.style.width = '6px'; ind.style.height = b.h + 'px';
+  } else {
+    ind.style.left = b.left + 'px'; ind.style.top = (b.top - 3) + 'px';
+    ind.style.width = b.w + 'px'; ind.style.height = '6px';
+  }
+  ind.firstElementChild.textContent = t.label || '';
+  document.querySelectorAll('.rung.drop-target').forEach(r => { if (r !== t.rungEl) r.classList.remove('drop-target'); });
+  if (t.rungEl) t.rungEl.classList.add('drop-target');
+}
+
+function removeOriginal(src) {
+  const rung = state.rungs.find(r => r.id === src.rungId);
   if (!rung) return;
-  const block = newBlock(type);
-  rung.items[itemIdx].paths[pathIdx].push(block);
-  ensureTagsForBlock(block);
+  const i = rung.items.indexOf(src.block);
+  if (i > -1) { rung.items.splice(i, 1); return; }
+  for (let k = 0; k < rung.items.length; k++) {
+    const it = rung.items[k];
+    if (it.itemType !== 'branch') continue;
+    for (let p = 0; p < it.paths.length; p++) {
+      const bi = it.paths[p].indexOf(src.block);
+      if (bi < 0) continue;
+      it.paths[p].splice(bi, 1);
+      if (it.paths[p].length === 0 && it.paths.length > 1) it.paths.splice(p, 1);  // drop emptied path
+      if (it.paths.length === 1) rung.items.splice(k, 1, ...it.paths[0]);           // single path = plain series
+      return;
+    }
+  }
+}
+
+function performDrop(t) {
+  const src = dragSrc, isMove = src.kind === 'move';
+  const type = isMove ? src.block.type : src.type;
+  const cat = TYPE_META[type].cat;
+  let rung;
+  if (t.mode === 'newrung') {
+    const id = state.rungs.length === 0 ? 0 : Math.max(...state.rungs.map(r => r.id)) + 1;
+    rung = { id, items: [] };
+    state.rungs.push(rung);
+    t = (cat === 'contact' || type === 'VLINE') ? { mode: 'series', pathIdx: null, index: 0 } : { mode: 'auto' };
+    t.rungId = id;
+  } else rung = state.rungs.find(r => r.id === t.rungId);
+  if (!rung) return;
+
+  let block;
+  if (type === 'VLINE') block = { itemType: 'branch', paths: [[], []] };
+  else if (isMove) block = JSON.parse(JSON.stringify(src.block));
+  else block = newBlock(type);
+
+  let editIdx = null, msg = null;
+  switch (t.mode) {
+    case 'series': {
+      const arr = t.pathIdx == null ? rung.items : rung.items[t.itemIdx].paths[t.pathIdx];
+      arr.splice(t.index, 0, block);
+      break;
+    }
+    case 'wrap': {
+      const target = rung.items[t.index];
+      rung.items[t.index] = { itemType: 'branch', paths: [[target], type === 'VLINE' ? [] : [block]] };
+      msg = 'Parallel path created';
+      break;
+    }
+    case 'newpath':
+      rung.items[t.itemIdx].paths.splice(t.pathIdx + 1, 0, [block]);
+      msg = 'Parallel path added';
+      break;
+    case 'addpath':
+      rung.items[t.itemIdx].paths.splice(t.pathIdx + 1, 0, []);
+      msg = 'Parallel path added';
+      break;
+    case 'auto': {
+      const i = insertIndexFor(rung, cat);
+      rung.items.splice(i, 0, block);
+      editIdx = i;
+      break;
+    }
+  }
+  if (isMove) removeOriginal(src);
+  if (block.itemType !== 'branch') ensureTagsForBlock(block);
   renderLadder();
   refreshIOPanel();
+  if (!isMove && cat === 'function' && editIdx != null) editBlockAt(rung.id, String(editIdx));
+  else if (msg) showToast(msg, 'code-branch');
 }
-function allowDrop(e) { e.preventDefault(); e.currentTarget.classList.add('drag-over'); }
-function unDrop(e) { e.currentTarget.classList.remove('drag-over'); }
+
+(function initDnD() {
+  const editor = document.getElementById('editor');
+  editor.addEventListener('dragover', e => {
+    if (!dragSrc) return;
+    if (state.running) { e.dataTransfer.dropEffect = 'none'; return; }
+    const t = resolveDrop(e);
+    dropTarget = t;
+    if (t) { e.preventDefault(); e.dataTransfer.dropEffect = dragSrc.kind === 'move' ? 'move' : 'copy'; drawIndicator(t); }
+    else { const ind = document.getElementById('dropInd'); ind.style.display = 'none'; }
+  });
+  editor.addEventListener('dragleave', e => {
+    if (!e.relatedTarget || !editor.contains(e.relatedTarget)) document.getElementById('dropInd').style.display = 'none';
+  });
+  editor.addEventListener('drop', e => {
+    if (!dragSrc) return;
+    e.preventDefault();
+    if (state.running) { lockToast(); endDrag(); return; }
+    const t = resolveDrop(e) || dropTarget;
+    if (t) performDrop(t);
+    endDrag();
+  });
+  document.addEventListener('dragend', endDrag);
+})();
 
 // =================== EDIT MODAL ===================
 function getBlockRef(rung, pathArr) {
@@ -1682,8 +1918,12 @@ function renderBlockHtml(rungId, block, pathStr, extraClass) {
        <div class="block-symbol">${TYPE_META[block.type].symbol}</div>`
     : `<div class="block-symbol">${TYPE_META[block.type].symbol}</div>
        <div class="block-tag">${tagHtml}</div>`;
+  const pp = String(pathStr).split(',');
+  const dataAttrs = `data-item="${pp[0]}"` + (pp.length > 1 ? ` data-pi="${pp[2]}" data-bi="${pp[3]}"` : '') +
+    ` data-tag="${String(block.tag || '').replace(/[^A-Za-z0-9:_-]/g, '')}"`;
   return `
-    <div class="block ${cls} ${extraClass || ''}" id="blk-${rungId}-${pathStr.replace(/,/g, '-')}"
+    <div class="block ${cls} ${extraClass || ''}" id="blk-${rungId}-${pathStr.replace(/,/g, '-')}" ${dataAttrs}
+         draggable="true" ondragstart="onBlockDragStart(event, ${rungId}, '${pathStr}')"
          onclick="editBlockAt(${rungId}, '${pathStr}')">
       <button class="block-delete" onclick="event.stopPropagation(); deleteBlockAt(${rungId}, '${pathStr}')">&times;</button>
       ${body}
@@ -1705,7 +1945,7 @@ function renderLadder() {
       <div class="empty-state">
         <i class="fas fa-sitemap"></i>
         <h3>No Rungs Yet</h3>
-        <p>Click <b>"Add Rung"</b> to create your first rung, then select (or drag) an element from the left palette and click / drop on the <b>+</b> button to place it.</p>
+        <p>Click <b>"Add Rung"</b> to create your first rung, then drag an element from the left palette and drop it <b>anywhere on the rung</b>. Dropping in this empty area creates a new rung automatically.</p>
         <p style="margin-top:10px;color:var(--primary)"><b>Or click "Load Example" to see a demo program.</b></p>
       </div>`;
     return;
@@ -1719,10 +1959,10 @@ function renderLadder() {
 
     rung.items.forEach((item, idx) => {
       if (item.itemType === 'branch') {
-        html += `<div class="branch-group" id="branch-${rung.id}-${idx}">
+        html += `<div class="branch-group" id="branch-${rung.id}-${idx}" data-item="${idx}">
           <button class="branch-delete" onclick="event.stopPropagation(); deleteBlockAt(${rung.id}, '${idx}')" title="Remove entire branch">&times;</button>`;
         item.paths.forEach((path, pIdx) => {
-          html += `<div class="branch-path">`;
+          html += `<div class="branch-path" data-path="${pIdx}">`;
           if (path.length === 0) {
             html += `<div class="branch-path-empty"></div>`;
           } else {
@@ -1731,8 +1971,6 @@ function renderLadder() {
               html += `<div class="wire" id="wire-${rung.id}-${idx}-p${pIdx}-${bIdx}"></div>`;
             });
           }
-          html += `<div class="branch-path-drop" title="Drag a contact here"
-                     ondragover="allowDrop(event)" ondragleave="unDrop(event)" ondrop="onDropPath(event, ${rung.id}, ${idx}, ${pIdx})"><i class="fas fa-arrow-down"></i></div>`;
           html += `</div>`;
         });
         html += `</div>`;
@@ -1742,10 +1980,10 @@ function renderLadder() {
       html += `<div class="wire" id="wire-${rung.id}-m${idx + 1}"></div>`;
     });
 
-    html += `<div class="drop-zone" title="Drag an element here"
-               ondragover="allowDrop(event)" ondragleave="unDrop(event)" ondrop="onDropMain(event, ${rung.id})"><i class="fas fa-arrow-down"></i> Drop here</div>`;
+    if (rung.items.length === 0) html += `<div class="rung-empty-hint"><i class="fas fa-arrow-down"></i> Drag an element onto this rung</div>`;
     html += `</div>`;
   });
+  html += `<div class="new-rung-strip"><i class="fas fa-plus"></i> Drop here to start a new rung</div>`;
 
   container.innerHTML = html;
 
@@ -2233,5 +2471,6 @@ document.addEventListener('keydown', (e) => {
   if (e.key === ' ' && e.ctrlKey) { e.preventDefault(); toggleRun(); }
 });
 </script>
+<div id="dropInd"><span class="lbl"></span></div>
 </body>
 </html>

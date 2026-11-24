@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>PLC Simtel Software</title>
+        <link rel="stylesheet" href="styles.css" />
+        <script src="./shared/js/chart.umd.js"></script>
+        <script src="./shared/js/chartjs-plugin-annotation.js"></script>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+        <style>
+            @keyframes fadeIn {
+                from { opacity: 0; }
+                to { opacity: 1; }
+            }
+
+            @keyframes fadeInFromBottom {
+                from { bottom: -40px; opacity: 0; }
+                to { bottom: 40px; opacity: 1; }
+            }
+
+            *, *::before, *::after {
+                box-sizing: border-box;
+            }
+
+            body {
+                font-family: 'Poppins', sans-serif;
+                margin: 0;
+                display: flex;
+                flex-direction: column;
+                height: 100vh;
+                overflow: hidden;
+                user-select: none;
+                transform: scale(calc(100vw / 1920));
+                background: #e8ecf1;
+            }
+
+            /* ── Header ── */
+            header {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                background: linear-gradient(135deg, #173681 0%, #1a3f9a 50%, #173681 100%);
+                color: #ffffff;
+                border-bottom: 3px solid #e1ac3d;
+                box-shadow: 0 4px 20px rgba(23, 54, 129, 0.35);
+                position: relative;
+                z-index: 10;
+                /* min-height: 64px; */
+                height: 64px;
+            }
+
+            .left-header {
+                /* background: rgba(255, 255, 255, 0.08); */
+                display: flex;
+                align-items: center;
+                padding: 8px 12px;
+                /* border-right: 1px solid rgba(255, 255, 255, 0.15); */
+                margin-left: 30px;
+                border-radius: 0;
+            }
+
+            #header-logo, #header-title, #header-company {
+                font-size: 18px;
+                font-weight: 600;
+                flex: 1;
+            }
+
+            #header-logo {
+                height: 78px;
+                object-fit: contain;
+                margin-left: 0px;
+                margin-top: -9px;
+                /* filter: brightness(0) invert(1); */
+            }
+
+            #header-title {
+                flex-grow: 1;
+                text-align: center;
+                /* margin-left: 20px; */
+                /* margin-left: -165px; */
+                margin-left: -220px;
+                /* font-size: 1.4vw; */
+                font-size: 16px;
+                font-weight: 600;
+                letter-spacing: 0.5px;
+                color: #ffffff;
+                text-shadow: 0 1px 4px rgba(0,0,0,0.2);
+            }
+
+            #header-company {
+                font-size: 14px;
+                font-weight: 500;
+                width: 280px;
+                margin-left: -30px;
+                margin-right: 10px;
+                color: rgba(255,255,255,0.85);
+            }
+
+            .back-button {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                background: rgba(255, 255, 255, 0.12);
+                color: #ffffff;
+                text-decoration: none;
+                padding: 8px 18px;
+                border-radius: 8px;
+                font-weight: 500;
+                font-size: 13px;
+                transition: 0.25s ease-in-out;
+                margin-right: 20px;
+                border: 1px solid rgba(255, 255, 255, 0.2);
+                backdrop-filter: blur(4px);
+                font-family: 'Poppins', sans-serif;
+            }
+
+            .back-button:hover {
+                background: #e1ac3d;
+                color: #173681;
+                border-color: #e1ac3d;
+            }
+
+            .back-button img {
+                filter: brightness(0) invert(1);
+                transition: filter 0.25s ease;
+            }
+
+            .back-button:hover img {
+                filter: brightness(0);
+            }
+
+            .back-btn {
+                position: absolute;
+                width: 20px;
+                left: 415px;
+                top: 20px;
+                background: white;
+                padding: 8px;
+                border-radius: 50%;
+                border: 2px solid #173681;
+                transition: 0.25s ease-in-out;
+            }
+
+            .back-btn:hover {
+                background: #e1ac3d;
+                border-color: #e1ac3d;
+            }
+
+            /* ── SVG Overlay ── */
+            .svgOverlay {
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                z-index: 1;
+                pointer-events: none;
+            }
+
+            .lines {
+                stroke-width: 2.5;
+                stroke: #173681;
+                z-index: 2;
+                opacity: 0.7;
+            }
+
+            .svgLabels {
+                font-family: 'Poppins', sans-serif;
+                font-size: 13px;
+                font-weight: 700;
+                fill: #e1ac3d;
+            }
+
+            /* ── Main App ── */
+            #app {
+                display: flex;
+                flex: 1;
+                /* overflow: hidden; */
+                overflow-y: auto;
+                background: linear-gradient(180deg, #e8ecf1 0%, #dce2eb 100%);
+                justify-content: space-around;
+                position: relative;
+            }
+
+            #app > div {
+                display: flex;
+                flex-direction: column;
+            }
+
+            /* ── Left Column ── */
+            #left-column {
+                padding: 0;
+                display: flex;
+                flex-direction: column;
+                width: 20%;
+                height: 100%;
+                justify-content: space-around;
+                align-items: center;
+                z-index: 2;
+            }
+
+            .powerSupply-box {
+                display: flex;
+                flex-direction: column;
+                background: #ffffff;
+                align-items: center;
+                padding: 18px 20px;
+                border: none;
+                border-radius: 14px;
+                height: 105px;
+                margin: 50px 0 20px 0px;
+                width: 200px;
+                z-index: 2;
+                box-shadow: 0 4px 16px rgba(23, 54, 129, 0.12), 0 1px 3px rgba(0,0,0,0.06);
+                border-left: 4px solid #e1ac3d;
+            }
+
+            .powerSupply-box p {
+                margin: 8px 0 0 0;
+                color: #173681;
+                font-size: 13px;
+                font-weight: 600;
+                letter-spacing: 0.3px;
+            }
+
+            #powerButton {
+                font-family: 'Poppins', sans-serif;
+                font-size: 15px;
+                font-weight: 600;
+                padding: 10px 28px;
+                background: #ffffff;
+                border: 2px solid #e74c3c;
+                color: #e74c3c;
+                border-radius: 10px;
+                box-shadow: 0 3px 10px rgba(231, 76, 60, 0.2);
+                margin-top: 0;
+                cursor: pointer;
+                transition: all 0.25s ease;
+                letter-spacing: 0.5px;
+            }
+
+            #powerButton:hover {
+                background: #e74c3c;
+                color: #ffffff;
+                box-shadow: 0 4px 16px rgba(231, 76, 60, 0.35);
+            }
+
+            /* ── Speed Control / Direction ── */
+            #speedControl {
+                width: 100%;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .speedControlLabel {
+                font-family: 'Poppins', sans-serif;
+                font-size: 12px;
+                font-weight: 600;
+                color: #173681;
+                letter-spacing: 0.3px;
+            }
+
+            .switches {
+                width: 100%;
+                display: flex;
+                justify-content: center;
+            }
+
+            #direction-box {
+                display: none;
+                align-items: center;
+                justify-content: space-around;
+                background-color: #ffffff;
+                border: none;
+                border-radius: 12px;
+                width: 200px;
+                height: 55px;
+                box-shadow: 0 4px 16px rgba(23, 54, 129, 0.12), 0 1px 3px rgba(0,0,0,0.06);
+                border-left: 4px solid #e1ac3d;
+                cursor: pointer;
+                transition: box-shadow 0.25s ease;
+            }
+
+            #direction-box:hover {
+                box-shadow: 0 6px 24px rgba(23, 54, 129, 0.18), 0 2px 6px rgba(0,0,0,0.08);
+            }
+
+            .toggle1-img {
+                width: 40px;
+                rotate: 90deg;
+                cursor: pointer;
+            }
+
+            /* ── Load Knob (Left) ── */
+            .load {
+                display: flex;
+                border: none;
+                background: #ffffff;
+                width: 240px;
+                border-radius: 14px;
+                margin: 200px 20px 15px 20px;
+                align-items: center;
+                flex-direction: column;
+                justify-content: space-around;
+                text-align: center;
+                height: 230px;
+                box-shadow: 0 4px 16px rgba(23, 54, 129, 0.12), 0 1px 3px rgba(0,0,0,0.06);
+                border-left: 4px solid #e1ac3d;
+            }
+
+            .percetangeBox {
+                border: 2px solid #173681;
+                padding: 8px 10px;
+                border-radius: 8px;
+                width: 80px;
+                text-align: center;
+                background: rgba(23, 54, 129, 0.04);
+            }
+
+            #knobPercentage {
+                margin: 0;
+                font-family: 'Poppins', sans-serif;
+                font-size: 13px;
+                font-weight: 600;
+                color: #173681;
+            }
+
+            #knob, #knob2 {
+                transform: rotate(-135deg);
+            }
+
+            .knob-img {
+                height: 72px;
+                width: 72px;
+                cursor: grab;
+            }
+
+            .knob-img:active {
+                cursor: grabbing;
+            }
+
+            /* ── Load2 (small knob overlay) ── */
+            .load2 {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                position: absolute;
+                top: 16%;
+                left: 33%;
+                color: #173681;
+                z-index: 3;
+            }
+
+            .load2 p {
+                font-family: 'Poppins', sans-serif;
+                font-size: 13px;
+                font-weight: 600;
+                margin: 0;
+                color: #173681;
+            }
+
+            .percetangeBox2 {
+                border: 2px solid #173681;
+                padding: 4px 8px;
+                border-radius: 6px;
+                text-align: center;
+                background: rgba(23, 54, 129, 0.04);
+                margin-top: 4px;
+            }
+
+            /* ── Right Column ── */
+            #right-column {
+                padding: 0;
+                display: flex;
+                flex-direction: column;
+                margin: 12px 12px 12px 0;
+                width: 80%;
+                align-items: center;
+                gap: 20px;
+                z-index: 2;
+            }
+
+            /* ── Top Row (Charts) ── */
+            .top-row {
+                display: flex;
+                background-color: #ffffff;
+                border: none;
+                border-radius: 14px;
+                width: 95%;
+                height: 35%;
+                padding: 14px;
+                box-shadow: 0 4px 16px rgba(23, 54, 129, 0.12), 0 1px 3px rgba(0,0,0,0.06);
+                border-top: 4px solid #173681;
+                gap: 10px;
+            }
+
+            .chart-container {
+                width: 33%;
+            }
+
+            /* ── Bottom Row ── */
+            .bottom-row {
+                display: flex;
+                gap: 25px;
+                justify-content: space-between;
+                align-items: start;
+                width: 95%;
+            }
+
+            .left-col {
+                width: 100%;
+                position: relative;
+            }
+
+            /* ── Voltage / Current Boxes ── */
+            #current-box {
+                position: absolute;
+                top: 9%;
+                left: 56%;
+                background-color: #ffffff;
+                border: none;
+                border-radius: 10px;
+                padding: 8px 12px;
+                margin: 22px 0;
+                color: #173681;
+                z-index: 3;
+                height: 42px;
+                width: auto;
+                min-width: 65px;
+                text-align: center;
+                box-shadow: 0 3px 12px rgba(23, 54, 129, 0.12);
+                border-left: 3px solid #e1ac3d;
+            }
+
+            #voltage-box {
+                position: absolute;
+                top: 56.25%;
+                left: 58%;
+                background-color: #ffffff;
+                border: none;
+                border-radius: 10px;
+                padding: 8px 12px;
+                margin: 20px 0;
+                color: #173681;
+                z-index: 3;
+                height: 42px;
+                width: auto;
+                min-width: 65px;
+                text-align: center;
+                box-shadow: 0 3px 12px rgba(23, 54, 129, 0.12);
+                border-left: 3px solid #e1ac3d;
+            }
+
+            #currentLabel, #voltageLabel {
+                font-family: 'Poppins', sans-serif;
+                font-weight: 600;
+                margin: 0;
+                font-size: 13px;
+                color: #173681;
+            }
+
+            /* ── Motor Image ── */
+            .motor-img {
+                width: 100%;
+                border: none;
+                border-radius: 14px;
+                margin-left: 0px;
+                box-shadow: 0 4px 16px rgba(23, 54, 129, 0.12), 0 1px 3px rgba(0,0,0,0.06);
+            }
+
+            /* ── Motor Box (Tire) ── */
+            #motor-box {
+                display: flex;
+                flex-direction: column;
+                background-color: #ffffff;
+                border: none;
+                border-radius: 14px;
+                padding: 16px;
+                gap: 12px;
+                justify-content: space-around;
+                align-items: center;
+                box-shadow: 0 4px 16px rgba(23, 54, 129, 0.12), 0 1px 3px rgba(0,0,0,0.06);
+                border-top: 4px solid #e1ac3d;
+            }
+
+            .motorLabel {
+                font-family: 'Poppins', sans-serif;
+                font-weight: 600;
+                margin: 0;
+                font-size: 13px;
+                color: #173681;
+                text-align: center;
+            }
+
+            .rpm-container {
+                border: 2px solid #173681;
+                padding: 8px 14px;
+                border-radius: 8px;
+                width: auto;
+                min-width: 100px;
+                text-align: center;
+                background: rgba(23, 54, 129, 0.04);
+            }
+
+            #rpm {
+                margin: 0;
+                font-family: 'Poppins', sans-serif;
+                font-weight: 700;
+                font-size: 16px;
+                color: #173681;
+            }
+
+            .tire-img {
+                width: 265px;
+            }
+
+            /* ── Tire Rotation ── */
+            @keyframes rotateTire {
+                from { transform: rotate(0deg); }
+                to { transform: rotate(360deg); }
+            }
+
+            .rotating {
+                animation: rotateTire 1s linear infinite;
+            }
+
+            /* ── SVG Circles ── */
+            #neutralCircle {
+                fill: #173681;
+                stroke: #173681;
+                stroke-width: 2;
+            }
+
+            #liveCircle {
+                fill: #e74c3c;
+                stroke: #e74c3c;
+                stroke-width: 2;
+            }
+
+            #liveCircle2 {
+                fill: #e1ac3d;
+                stroke: #e1ac3d;
+                stroke-width: 2;
+            }
+
+            /* ── Hidden elements ── */
+            #pwm-chart-container1, #pwm-chart-container2, #pwm-chart-container3 {
+                display: none;
+            }
+
+            #voltage-chart-container, #current-chart-container, #power-chart-container, #pwm-chart-container1, #pwm-chart-container2, #pwm-chart-container3 {
+                width: 33%;
+                height: 180px;
+                flex: 2;
+            }
+
+            #load-section {
+                height: 360px;
+                width: 100%;
+                display: flex;
+                flex-direction: row;
+                justify-content: space-around;
+                align-items: center;
+                flex-wrap: wrap;
+            }
+
+            .loads {
+                display: flex;
+                width: 35%;
+                align-items: center;
+                justify-content: space-between;
+                margin-top: 65px;
+            }
+
+            .light-img {
+                width: 50px;
+                height: auto;
+                display: block;
+                margin: auto -5px;
+                rotate: 90deg;
+            }
+
+            #lightImgOn {
+                position: absolute;
+                opacity: 0;
+            }
+
+            .light {
+                display: flex;
+                background: white;
+                text-align: center;
+                width: 85px;
+                height: 85px;
+                border: 2px solid #173681;
+                color: #173681;
+                border-radius: 50%;
+            }
+
+            /* ── Circuit Motor Box ── */
+            #circuitMotor {
+                display: flex;
+                flex-direction: column;
+                background-color: #ffffff;
+                border: none;
+                border-radius: 14px;
+                width: 205px;
+                height: 205px;
+                justify-content: center;
+                align-items: center;
+                z-index: 0;
+                box-shadow: 0 4px 16px rgba(23, 54, 129, 0.12);
+            }
+
+            /* ── Switch Boxes ── */
+            #switch-box {
+                display: flex;
+                align-items: center;
+                justify-content: space-around;
+                background-color: #ffffff;
+                border: none;
+                border-radius: 12px;
+                width: 200px;
+                height: 55px;
+                margin-top: 15px;
+                box-shadow: 0 4px 16px rgba(23, 54, 129, 0.12);
+                border-left: 4px solid #e1ac3d;
+            }
+
+            #switchLabel {
+                font-family: 'Poppins', sans-serif;
+                font-size: 12px;
+                font-weight: 600;
+                width: 25%;
+                text-align: center;
+                color: #173681;
+            }
+
+            #switchCircuit-box {
+                background-color: #ffffff;
+                border: none;
+                border-radius: 12px;
+                padding: 10px;
+                margin: 10px 0 0 0;
+                height: 50px;
+                z-index: 0;
+                box-shadow: 0 4px 16px rgba(23, 54, 129, 0.12);
+            }
+
+            #switchCircuitLabel {
+                font-family: 'Poppins', sans-serif;
+                font-size: 13px;
+                font-weight: 500;
+                margin: 0;
+                color: #173681;
+            }
+
+            /* ── Banner / Splash (hidden in simulation mode) ── */
+            #sim-title {
+                animation-name: fadeIn;
+                animation-duration: 1s;
+                animation-fill-mode: forwards;
+                position: absolute;
+                bottom: 90px;
+                z-index: 1;
+                font-size: 20px;
+                left: 50%;
+                transform: translateX(-50%);
+                color: #173681;
+                font-family: 'Poppins', sans-serif;
+                font-weight: 600;
+            }
+
+            #sim-start {
+                animation-name: fadeInFromBottom;
+                animation-duration: 1s;
+                animation-fill-mode: forwards;
+                position: absolute;
+                bottom: 40px;
+                z-index: 1;
+                left: 50%;
+                text-decoration: none;
+                color: #173681;
+                font-weight: 600;
+                font-size: 14px;
+                transform: translateX(-50%);
+                padding: 10px 50px;
+                border: 2px solid #173681;
+                border-radius: 24px;
+                transition: 0.25s ease-in-out;
+                font-family: 'Poppins', sans-serif;
+            }
+
+            #sim-start:hover {
+                background: #173681;
+                color: #ffffff;
+            }
+
+            #logo {
+                animation-name: fadeIn;
+                animation-duration: 2s;
+                animation-fill-mode: forwards;
+                position: absolute;
+                height: 50px;
+                top: 20px;
+                right: 20px;
+                z-index: 1;
+            }
+
+            .sims-container {
+                margin-top: 450px;
+                margin-left: 20px;
+                z-index: 1;
+            }
+
+            .simLinkButton {
+                background: #173681;
+                border: none;
+                color: white;
+                border-radius: 8px;
+                padding: 10px;
+                margin: 5px;
+                font-size: 14px;
+                cursor: pointer;
+                font-family: 'Poppins', sans-serif;
+                font-weight: 500;
+                transition: background 0.25s ease;
+            }
+
+            .simLinkButton:hover {
+                background: #e1ac3d;
+                color: #173681;
+            }
+
+            .banner-container {
+                animation-name: fadeIn;
+                animation-duration: 2s;
+                animation-fill-mode: forwards;
+                position: absolute;
+                height: 105%;
+                z-index: 0;
+                margin: 0 auto;
+                top: -25px;
+                left: 50%;
+                transform: translateX(-50%);
+            }
+
+            .banner-container img {
+                height: 100%;
+            }
+        </style>
+    </head>
+    <body>
+        <header>
+            <div class="left-header">
+                <a href="../../../index.html"><img id="header-logo" src="../../../assets/Scientech logo-2.png" alt="Logo" /></a>
+            </div>
+            <div id="header-title"><a style="box-sizing: border-box;text-decoration: none;color: white;" href="../../../index.html">Three Phase Induction AC Motor</a></div>
+            <!-- <div style="gap: clamp(12px, 2vw, 25px);flex-wrap: wrap;align-items: center;">
+                <a style="width: 170px;height: 39px;background-color: rgba(255,255,255,0.12);transform: translateY(-2px);box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);border-radius: clamp(4px, 0.8vw, 10px);border: 1px solid rgba(255,255,255,0.2);" href="../AC_Motors.html" class="back-button">
+                    <img style="height: 18px" src="../../../assets/left-arrow.png" alt=""> Back to Course
+                </a>
+            </div> -->
+        </header>
+
+        <div id="app">
+            <svg class="svgOverlay">
+                <line class="lines" id="mainLine1" />
+                <line class="lines" id="mainLine2" />
+                <line class="lines" id="mainLine3" />
+
+                <line class="lines" id="smpsLine1" />
+                <line class="lines" id="smpsLine2" />
+                <line class="lines" id="smpsLine3" />
+
+                <text class="svgLabels" id="main-smpsN">B</text>
+                <text class="svgLabels" id="main-smpsL">R</text>
+                <text class="svgLabels" id="main-smpsT">Y</text>
+
+                <line class="lines" id="horizontalLine1" />
+                <line class="lines" id="horizontalLine2" />
+                <line class="lines" id="horizontalLine3" />
+
+                <circle id="neutralCircle" r="8" stroke="#173681" stroke-width="2" fill="#e1ac3d" />
+                <circle id="liveCircle" r="8" stroke="#173681" stroke-width="2" fill="#e74c3c" />
+                <circle id="liveCircle2" r="8" stroke="#173681" stroke-width="2" fill="#e1ac3d" />
+            </svg>
+            <div id="left-column">
+                <div class="powerSupply-box">
+                    <button id="powerButton">Power</button>
+                    <p><b>415V AC, 50Hz</b></p>
+                </div>
+
+                <div id="speedControl">
+                    <p class="speedControlLabel"></p>
+                    <div class="switches">
+                        <div id="direction-box">
+                            <img id="toggle" class="toggle1-img" />
+                        </div>
+                    </div>
+                </div>
+
+                <div class="load" id="loadDiv">
+                    <img src="img/knob.png" id="knob" class="knob-img" />
+                    <div class="percetangeBox">
+                        <p id="knobPercentage">0.00%</p>
+                    </div>
+                    <p class="speedControlLabel">Electrical Load</p>
+                </div>
+            </div>
+
+            <div id="right-column">
+                <div class="top-row">
+                    <div class="chart-container" id="currentTorque-chart-container">
+                        <canvas id="currentTorqueChart"></canvas>
+                    </div>
+                    <div class="chart-container" id="torqueRPM-chart-container">
+                        <canvas id="torqueRPMChart"></canvas>
+                    </div>
+                    <div class="chart-container" id="currentRPM-chart-container">
+                        <canvas id="currentRPMChart"></canvas>
+                    </div>
+                </div>
+                <div class="bottom-row">
+                    <div class="left-col">
+                        <div id="voltage-box">
+                            <p id="voltageLabel">0.00V</p>
+                        </div>
+                        <div id="current-box">
+                            <p id="currentLabel">0.00A</p>
+                        </div>
+                        <img src="img/threePhase.jpeg" id="motor" class="motor-img" />
+
+                        <div class="load2" id="loadDiv2">
+                            <img src="img/knob.png" id="knob2" class="knob-img" />
+                            <div class="percetangeBox2">
+                                <p id="knobPercentage2">0</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="right-col" id="motor-box">
+                        <div style="width:265px;height:265px;">
+                            <svg id="motorArt" viewBox="0 0 240 240" style="width:265px;height:265px;display:block;" xmlns="http://www.w3.org/2000/svg" aria-label="Three phase induction motor (front view)">
+                              <defs>
+                                <linearGradient id="mfBody" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0f2a78"/><stop offset=".5" stop-color="#2a58c4"/><stop offset="1" stop-color="#0f2a78"/></linearGradient>
+                                <radialGradient id="mfBell" cx="40%" cy="35%" r="80%"><stop offset="0" stop-color="#5a86e8"/><stop offset=".6" stop-color="#2150bd"/><stop offset="1" stop-color="#0f2a78"/></radialGradient>
+                                <radialGradient id="mfShaft" cx="38%" cy="35%" r="75%"><stop offset="0" stop-color="#ff8a77"/><stop offset=".55" stop-color="#e83a2a"/><stop offset="1" stop-color="#9c1a12"/></radialGradient>
+                              </defs>
+                              <ellipse cx="120" cy="228" rx="100" ry="6" fill="#000" opacity=".12"/>
+                              <rect x="24" y="206" width="192" height="20" rx="4" fill="#0c2266" stroke="#071647" stroke-width="1.5"/>
+                              <rect x="32" y="212" width="16" height="7" rx="3" fill="#071647"/><rect x="192" y="212" width="16" height="7" rx="3" fill="#071647"/>
+                              <rect x="88" y="26" width="64" height="30" rx="4" fill="#2f5fc9" stroke="#0a1b52" stroke-width="2"/>
+                              <rect x="110" y="12" width="20" height="16" rx="2" fill="#10131f" stroke="#0a1b52" stroke-width="1.5"/>
+                              <rect x="34" y="50" width="172" height="160" rx="22" fill="url(#mfBody)" stroke="#0a1b52" stroke-width="2.5"/>
+                              <g stroke="#0a1b52" stroke-width="2" opacity=".7"><line x1="40" y1="64" x2="40" y2="196" /><line x1="45" y1="64" x2="45" y2="196" /><line x1="50" y1="64" x2="50" y2="196" /><line x1="190" y1="64" x2="190" y2="196" /><line x1="195" y1="64" x2="195" y2="196" /><line x1="200" y1="64" x2="200" y2="196" /><line x1="52" y1="52" x2="52" y2="62" /><line x1="60" y1="52" x2="60" y2="62" /><line x1="68" y1="52" x2="68" y2="62" /><line x1="76" y1="52" x2="76" y2="62" /><line x1="84" y1="52" x2="84" y2="62" /><line x1="92" y1="52" x2="92" y2="62" /><line x1="100" y1="52" x2="100" y2="62" /><line x1="108" y1="52" x2="108" y2="62" /><line x1="116" y1="52" x2="116" y2="62" /><line x1="124" y1="52" x2="124" y2="62" /><line x1="132" y1="52" x2="132" y2="62" /><line x1="140" y1="52" x2="140" y2="62" /><line x1="148" y1="52" x2="148" y2="62" /><line x1="156" y1="52" x2="156" y2="62" /><line x1="164" y1="52" x2="164" y2="62" /><line x1="172" y1="52" x2="172" y2="62" /><line x1="180" y1="52" x2="180" y2="62" /><line x1="188" y1="52" x2="188" y2="62" /></g>
+                              <circle cx="120" cy="130" r="74" fill="url(#mfBell)" stroke="#0a1b52" stroke-width="3"/>
+                              <circle cx="120" cy="130" r="64" fill="none" stroke="#8fb0f2" stroke-width="1.5" opacity=".6"/>
+                              <circle cx="120" cy="130" r="42" fill="#2a58c4" stroke="#0a1b52" stroke-width="2"/>
+                              <circle cx="120" cy="130" r="34" fill="none" stroke="#0a1b52" stroke-width="1.5" opacity=".6"/>
+                              <circle cx="170.8" cy="151.0" r="4.2" fill="#c9d2e3" stroke="#0a1b52" stroke-width="1.5"/><circle cx="141.0" cy="180.8" r="4.2" fill="#c9d2e3" stroke="#0a1b52" stroke-width="1.5"/><circle cx="99.0" cy="180.8" r="4.2" fill="#c9d2e3" stroke="#0a1b52" stroke-width="1.5"/><circle cx="69.2" cy="151.0" r="4.2" fill="#c9d2e3" stroke="#0a1b52" stroke-width="1.5"/><circle cx="69.2" cy="109.0" r="4.2" fill="#c9d2e3" stroke="#0a1b52" stroke-width="1.5"/><circle cx="99.0" cy="79.2" r="4.2" fill="#c9d2e3" stroke="#0a1b52" stroke-width="1.5"/><circle cx="141.0" cy="79.2" r="4.2" fill="#c9d2e3" stroke="#0a1b52" stroke-width="1.5"/><circle cx="170.8" cy="109.0" r="4.2" fill="#c9d2e3" stroke="#0a1b52" stroke-width="1.5"/>
+                              <circle cx="120" cy="130" r="27" fill="#1a3f9e" stroke="#0a1b52" stroke-width="2"/>
+                              <g id="tire" style="transform-box: fill-box; transform-origin: center;">
+                                <circle cx="120" cy="130" r="22" fill="url(#mfShaft)" stroke="#7a130d" stroke-width="2"/>
+                                <circle cx="120" cy="130" r="15" fill="none" stroke="#7a130d" stroke-width="1" opacity=".55"/>
+                                <rect x="116.5" y="110" width="7" height="11" rx="1.5" fill="#5b0c08" stroke="#2e0604" stroke-width="1"/>
+                                <line x1="120" y1="130" x2="120" y2="121" stroke="#ffb3a8" stroke-width="2" stroke-linecap="round"/>
+                                <circle cx="120" cy="130" r="3.5" fill="#3b0906"/>
+                              </g>
+                            </svg>
+                        </div>
+                        <div class="rpm-container">
+                            <p id="rpm">0 RPM</p>
+                        </div>
+                        <p class="motorLabel">Three Phase Induction Motor</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <script>
+            /* At high RPM the shaft would strobe (frame aliasing), so show smooth fast rotation instead */
+            (function () {
+                var phase = 0;
+                window.updateShaft = function (angle, rpm) {
+                    var el = document.getElementById('tire');
+                    if (!el) return;
+                    if (Math.abs(rpm) > 300) {
+                        phase += (rpm < 0 ? -1 : 1) * 25;
+                        el.style.transform = 'rotate(' + phase + 'deg)';
+                    }
+                };
+            })();
+        </script>
+        <script src="renderer.js"></script>
+        <link rel="stylesheet" href="https://unpkg.com/webtour@1.1.0/dist/webtour.min.css" />
+        <script src="https://unpkg.com/webtour@1.1.0/dist/webtour.min.js"></script>
+    </body>
+</html>
