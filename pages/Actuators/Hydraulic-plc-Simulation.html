@@ -1,0 +1,1936 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PLC Hydraulic Actuator Simulation</title>
+<style>
+:root {
+  --bg-dark: #f0f4f8;
+  --bg-panel: #ffffff;
+  --bg-card: #ffffff;
+  --bg-card2: #f8fafc;
+  --primary: #1e293b;
+  --secondary: #475569;
+  --text: #1e293b;
+  --accent: #64748b;
+  --border: #e2e8f0;
+  --hover: #f1f5f9;
+  --neon-blue: #2563eb;
+  --neon-green: #16a34a;
+  --neon-red: #dc2626;
+  --neon-yellow: #d97706;
+  --neon-orange: #ea580c;
+  --neon-purple: #7c3aed;
+  --oil-color: #c8850a;
+  --oil-light: #f5a623;
+  --steel: #94a3b8;
+  --steel-light: #cbd5e1;
+  --chrome: #e2e8f0;
+  --shadow-glow: 0 0 20px rgba(37,99,235,0.15);
+  --shadow-card: 0 2px 12px rgba(0,0,0,0.08);
+  --gold: #d97706;
+}
+
+* { font-family: "Poppins", sans-serif !important; margin:0; padding:0; box-sizing:border-box;  font-family: "Poppins", sans-serif;}
+
+body {
+  font-family: "Poppins", sans-serif;
+  background: #f0f4f8;
+  color: #1e293b;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Scanline overlay removed for light theme */
+body::before {
+  display: none;
+}
+
+/* ===== HEADER ===== */
+/* Header styles handled by defination.css (.site-header) */
+.header-title {
+  display:flex;
+  align-items:center;
+  gap:16px;
+}
+.header-badge {
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  border-radius: 6px;
+  padding: 6px 14px;
+  font-family: "Poppins", sans-serif;
+  font-size: 10px;
+  color: #2563eb;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+.header-title h1 {
+  font-family: "Poppins", sans-serif;
+  font-size:18px;
+  font-weight:700;
+  color: #1e293b;
+  letter-spacing:1px;
+}
+.header-title h1 span { color: #2563eb; }
+.header-status {
+  display:flex;
+  align-items:center;
+  gap:20px;
+}
+.status-pill {
+  display:flex;
+  align-items:center;
+  gap:7px;
+  font-family: "Poppins", sans-serif;
+  font-size:12px;
+  color: #2563eb;
+}
+.status-dot {
+  width:8px; height:8px;
+  border-radius:50%;
+  background: #2563eb;
+  
+  animation: blink 2s infinite;
+}
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.4} }
+
+/* ===== TABS NAV ===== */
+.tabs-nav {
+  display:flex;
+  background: #ffffff;
+  border-bottom: 1px solid #e2e8f0;
+  padding: 0 24px;
+  gap:4px;
+  overflow-x:auto;
+}
+.tab-btn {
+  font-family: "Poppins", sans-serif;
+  font-weight:600;
+  font-size:13px;
+  letter-spacing:1px;
+  text-transform:uppercase;
+  padding:12px 20px;
+  background:none;
+  border:none;
+  border-bottom:2px solid transparent;
+  color: #64748b;
+  cursor:pointer;
+  white-space:nowrap;
+  transition: all .25s;
+}
+.tab-btn:hover { color:#1e293b; }
+.tab-btn.active {
+  color: #2563eb;
+  border-bottom-color: #2563eb;
+  text-shadow: none;
+}
+
+/* ===== MAIN LAYOUT ===== */
+.tab-panel { display:none; padding:20px 24px; background: #f0f4f8; }
+.tab-panel.active { display:block; }
+
+/* ===== SECTION TITLES ===== */
+.section-title {
+  font-family: "Poppins", sans-serif;
+  font-size:13px;
+  font-weight: 700;
+  letter-spacing:1px;
+  text-transform:uppercase;
+  color: #2563eb;
+  margin-bottom:16px;
+  padding-bottom:8px;
+  border-bottom: 1px solid #bfdbfe;
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+.section-title::before {
+  content:'';
+  display:inline-block;
+  width:4px; height:14px;
+  background: #2563eb;
+  
+  border-radius:2px;
+}
+
+/* ===== CARDS ===== */
+.card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius:10px;
+  padding:18px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+.card2 {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius:8px;
+  padding:14px;
+}
+
+/* ===== LEARN TAB ===== */
+.learn-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom:20px;
+}
+@media(max-width:900px){ .learn-grid{grid-template-columns:1fr;} }
+
+.info-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius:10px;
+  padding:20px;
+  transition: border-color .3s;
+}
+.info-card:hover { border-color: #93c5fd; box-shadow: 0 4px 12px rgba(37,99,235,0.08); }
+.info-card h3 {
+  font-family: "Poppins", sans-serif;
+  font-size:11px;
+  letter-spacing:1px;
+  color: #2563eb;
+  margin-bottom:12px;
+  text-transform:uppercase;
+}
+.info-card p, .info-card li {
+  font-size:13.5px;
+  line-height:1.7;
+  color: #475569;
+  margin-bottom:6px;
+}
+.info-card ul { padding-left:16px; }
+.tag {
+  display:inline-block;
+  padding:2px 10px;
+  border-radius:20px;
+  font-size:11px;
+  font-weight:600;
+  margin:3px 2px;
+  letter-spacing:.5px;
+}
+.tag-blue { background:#eff6ff; color:#2563eb; border:1px solid rgba(77,166,255,0.3); }
+.tag-green { background:rgba(192,192,192,0.1); color:#16a34a; border:1px solid rgba(192,192,192,0.25); }
+.tag-orange { background:rgba(255,140,0,0.15); color:#ea580c; border:1px solid rgba(255,140,0,0.3); }
+.tag-red { background:rgba(255,61,90,0.12); color:#dc2626; border:1px solid rgba(255,61,90,0.25); }
+
+/* Parts diagram table */
+.parts-table { width:100%; border-collapse:collapse; margin-top:10px; }
+.parts-table th {
+  font-family: "Poppins", sans-serif;
+  font-size:11px;
+  text-transform:uppercase;
+  letter-spacing:1px;
+  color: #2563eb;
+  border-bottom:1px solid #bfdbfe;
+  padding:8px 10px;
+  text-align:left;
+}
+.parts-table td {
+  font-size:12.5px;
+  color: #475569;
+  padding:7px 10px;
+  border-bottom:1px solid #f1f5f9;
+}
+.parts-table tr:hover td { background:#f0f7ff; }
+
+/* ===== SIMULATION TAB ===== */
+.sim-layout {
+  display:grid;
+  grid-template-columns: 320px 1fr 260px;
+  gap:16px;
+  min-height: calc(100vh - 160px);
+}
+@media(max-width:1100px){ .sim-layout{grid-template-columns:1fr; } }
+
+/* Controls Panel */
+.controls-panel { display:flex; flex-direction:column; gap:12px; }
+
+.control-group { margin-bottom:14px; }
+.control-label {
+  font-family: "Poppins", sans-serif;
+  font-size:11px;
+  text-transform:uppercase;
+  letter-spacing:1px;
+  color: #64748b;
+  margin-bottom:8px;
+  display:block;
+}
+
+/* Toggle Switch */
+.toggle-row {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-bottom:10px;
+}
+.toggle-name {
+  font-size:13px;
+  font-weight:600;
+  color: #1e293b;
+}
+.toggle-wrap { display:flex; align-items:center; gap:8px; }
+.toggle {
+  position:relative;
+  width:48px; height:24px;
+  cursor:pointer;
+}
+.toggle input { opacity:0; width:0; height:0; }
+.toggle-slider {
+  position:absolute;
+  inset:0;
+  background: #e2e8f0;
+  border:1px solid #cbd5e1;
+  border-radius:24px;
+  transition:.3s;
+}
+.toggle-slider:before {
+  content:'';
+  position:absolute;
+  width:18px; height:18px;
+  left:2px; top:2px;
+  background: #94a3b8;
+  border-radius:50%;
+  transition:.3s;
+}
+input:checked + .toggle-slider { background: #dbeafe; border-color: #2563eb; }
+input:checked + .toggle-slider:before {
+  transform:translateX(24px);
+  background: #2563eb;
+  
+}
+.toggle-state { font-family: "Poppins", sans-serif; font-size:11px; width:28px; color:#94a3b8; }
+.toggle-state.on { color: #2563eb; }
+
+/* Slider control */
+.sim-slider {
+  -webkit-appearance:none;
+  width:100%;
+  height:4px;
+  border-radius:4px;
+  background: #e2e8f0;
+  outline:none;
+  margin-top:6px;
+}
+.sim-slider::-webkit-slider-thumb {
+  -webkit-appearance:none;
+  width:16px; height:16px;
+  border-radius:50%;
+  background: #2563eb;
+  
+  cursor:pointer;
+}
+.slider-val {
+  font-family: "Poppins", sans-serif;
+  font-size:12px;
+  color: #2563eb;
+  float:right;
+  margin-top:4px;
+}
+
+/* Valve selector */
+.valve-btns { display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-top:6px; }
+.valve-btn {
+  padding:8px;
+  border-radius:6px;
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+  color: #64748b;
+  font-family: "Poppins", sans-serif;
+  font-size:11px;
+  cursor:pointer;
+  text-align:center;
+  transition:.25s;
+  letter-spacing:.5px;
+}
+.valve-btn:hover { border-color:#93c5fd; color:#2563eb; background:#f0f7ff; }
+.valve-btn.active { background:#eff6ff; border-color:#2563eb; color:#2563eb; }
+
+/* Big action buttons */
+.action-btn {
+  width:100%;
+  padding:12px;
+  border-radius:8px;
+  border:none;
+  font-family: "Poppins", sans-serif;
+  font-size:14px;
+  font-weight:700;
+  letter-spacing:1px;
+  text-transform:uppercase;
+  cursor:pointer;
+  transition:.25s;
+  margin-bottom:8px;
+}
+.btn-extend {
+  background: #eff6ff;
+  border:1px solid #93c5fd;
+  color: #2563eb;
+}
+.btn-extend:hover { background:#dbeafe; box-shadow: 0 2px 8px rgba(37,99,235,0.2); }
+.btn-retract {
+  background: #fef2f2;
+  border:1px solid #fca5a5;
+  color: #dc2626;
+}
+.btn-retract:hover { background:#fee2e2; box-shadow:0 2px 8px rgba(220,38,38,0.2); }
+.btn-hold {
+  background: #fffbeb;
+  border:1px solid #fcd34d;
+  color: var(--gold);
+}
+.btn-hold:hover { background:#fef3c7; box-shadow:0 2px 8px rgba(217,119,6,0.2); }
+.btn-reset {
+  background:#f8fafc;
+  border:1px solid #e2e8f0;
+  color:#64748b;
+}
+.btn-reset:hover { background:#f1f5f9; color:#1e293b; }
+
+/* ===== CANVAS AREA ===== */
+.canvas-wrap {
+  background: #ffffff;
+  border:1px solid #e2e8f0;
+  border-radius:10px;
+  padding:20px;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  position:relative;
+}
+#hydraulicCanvas {
+  width:100%;
+  border-radius:6px;
+  background: #f8fafc;
+  border:1px solid #e2e8f0;
+  display:block;
+}
+
+/* ===== METRICS PANEL ===== */
+.metrics-panel { display:flex; flex-direction:column; gap:10px; }
+
+.metric-card {
+  background: #ffffff;
+  border:1px solid #e2e8f0;
+  border-radius:8px;
+  padding:14px 16px;
+}
+.metric-label {
+  font-family: "Poppins", sans-serif;
+  font-size:10px;
+  text-transform:uppercase;
+  letter-spacing:1.5px;
+  color:#94a3b8;
+  margin-bottom:4px;
+}
+.metric-value {
+  font-family: "Poppins", sans-serif;
+  font-size:22px;
+  font-weight:700;
+  color:#1e293b;
+  line-height:1;
+}
+.metric-value span { font-size:12px; color:#94a3b8; margin-left:4px; }
+.metric-bar-wrap { margin-top:8px; height:4px; background:#f1f5f9; border-radius:4px; overflow:hidden; }
+.metric-bar { height:100%; border-radius:4px; transition: width .3s; }
+.bar-blue { background: linear-gradient(90deg, #1d4ed8, #60a5fa); box-shadow:0 1px 4px rgba(37,99,235,0.3); }
+.bar-green { background: linear-gradient(90deg, #15803d, #4ade80); box-shadow:0 1px 4px rgba(22,163,74,0.3); }
+.bar-orange { background: linear-gradient(90deg, #c2410c, #fb923c); }
+.bar-red { background: linear-gradient(90deg, #991b1b, #f87171); }
+
+/* Gauges row */
+.gauges-row { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+
+/* Event log */
+.event-log {
+  background: #ffffff;
+  border:1px solid #e2e8f0;
+  border-radius:8px;
+  padding:12px;
+  height:180px;
+  overflow-y:auto;
+  flex:1;
+}
+.event-log::-webkit-scrollbar { width:4px; }
+.event-log::-webkit-scrollbar-thumb { background:#93c5fd; border-radius:4px; }
+.log-entry {
+  font-family: "Poppins", sans-serif;
+  font-size:10.5px;
+  line-height:1.8;
+  color:#475569;
+  border-bottom:1px solid #f1f5f9;
+  padding:3px 0;
+}
+.log-entry .ts { color:#2563eb; margin-right:6px; }
+.log-entry.warn { color: #d97706; }
+.log-entry.err { color: #dc2626; }
+.log-entry.ok { color: #16a34a; }
+
+/* ===== PLC LADDER TAB ===== */
+.ladder-section { margin-bottom:24px; }
+.ladder-canvas-wrap {
+  background: #f8fafc;
+  border:1px solid #e2e8f0;
+  border-radius:8px;
+  padding:20px;
+  overflow-x:auto;
+}
+#ladderCanvas { display:block; }
+
+/* ===== QUIZ TAB ===== */
+.quiz-wrap { max-width:700px; margin:0 auto; }
+.quiz-question {
+  background: #ffffff;
+  border:1px solid #e2e8f0;
+  border-radius:10px;
+  padding:22px;
+  margin-bottom:16px;
+  border-left:3px solid #2563eb;
+}
+.q-num {
+  font-family: "Poppins", sans-serif;
+  font-size:10px;
+  color: #2563eb;
+  letter-spacing:2px;
+  margin-bottom:8px;
+}
+.q-text {
+  font-size:15px;
+  font-weight:600;
+  color:#1e293b;
+  margin-bottom:14px;
+  line-height:1.5;
+}
+.options { display:flex; flex-direction:column; gap:8px; }
+.opt {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:10px 14px;
+  border-radius:6px;
+  border:1px solid #e2e8f0;
+  background:#f8fafc;
+  cursor:pointer;
+  transition:.25s;
+}
+.opt:hover { background:#eff6ff; border-color:#93c5fd; }
+.opt input { accent-color: #2563eb; width:15px; height:15px; cursor:pointer; }
+.opt-label { font-size:13.5px; color:#475569; cursor:pointer; }
+.opt.correct { background:#f0fdf4; border-color:#86efac; }
+.opt.wrong { background:#fef2f2; border-color:#fca5a5; }
+.q-feedback { font-size:12.5px; margin-top:10px; padding:10px 12px; border-radius:6px; font-style:italic; }
+.q-feedback.correct { background:#f0fdf4; color:#16a34a; border-left:3px solid #16a34a; }
+.q-feedback.wrong { background:#fef2f2; color:#dc2626; border-left:3px solid #dc2626; }
+.check-btn {
+  margin-top:10px;
+  padding:8px 18px;
+  border-radius:6px;
+  border:1px solid #93c5fd;
+  background:#eff6ff;
+  color: #2563eb;
+  font-family: "Poppins", sans-serif;
+  font-weight:700;
+  font-size:13px;
+  letter-spacing:1px;
+  cursor:pointer;
+  transition:.25s;
+}
+.check-btn:hover { background:#dbeafe; }
+.score-banner {
+  background: linear-gradient(135deg, #eff6ff, #fffbeb);
+  border:1px solid #bfdbfe;
+  border-radius:10px;
+  padding:20px;
+  text-align:center;
+  margin-top:20px;
+}
+.score-banner h2 { font-family: "Poppins", sans-serif; font-size:28px; color: #2563eb; margin-bottom:8px; }
+.score-banner p { color:#475569; font-size:14px; }
+.reset-quiz-btn {
+  margin-top:14px;
+  padding:10px 24px;
+  border-radius:8px;
+  border:1px solid #fcd34d;
+  background:#fffbeb;
+  color:#d97706;
+  font-family: "Poppins", sans-serif;
+  font-weight:700;
+  font-size:14px;
+  letter-spacing:1px;
+  cursor:pointer;
+}
+
+/* ===== FAULT TAB ===== */
+.fault-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+@media(max-width:800px){ .fault-grid{grid-template-columns:1fr;} }
+.fault-card {
+  background: #ffffff;
+  border:1px solid #fecaca;
+  border-radius:10px;
+  padding:16px;
+  cursor:pointer;
+  transition:.3s;
+}
+.fault-card:hover { border-color:#f87171; transform:translateY(-2px); box-shadow: 0 4px 12px rgba(220,38,38,0.1); }
+.fault-card.active { border-color:#dc2626; background:#fef2f2; }
+.fault-title { font-size:14px; font-weight:700; color:#1e293b; margin-bottom:6px; display:flex; align-items:center; gap:8px; }
+.fault-icon { font-size:16px; }
+.fault-desc { font-size:12.5px; color:#475569; line-height:1.6; margin-bottom:10px; }
+.fault-symptoms h4 { font-size:11px; font-family: "Poppins", sans-serif; letter-spacing:1px; color:#d97706; text-transform:uppercase; margin-bottom:6px; }
+.fault-symptoms ul { padding-left:14px; }
+.fault-symptoms li { font-size:12px; color:#64748b; margin-bottom:3px; }
+.fault-fix { margin-top:8px; padding:8px 12px; background:#f0fdf4; border-left:2px solid #16a34a; border-radius:4px; font-size:12px; color:#15803d; }
+
+/* Alarms */
+.alarm-panel {
+  background: #ffffff;
+  border:1px solid #fde68a; background:#fffbeb;
+  border-radius:10px;
+  padding:16px;
+  margin-top:16px;
+}
+.alarm-item {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:8px 10px;
+  border-radius:6px;
+  margin-bottom:6px;
+  font-size:13px;
+}
+.alarm-item.active-alarm {
+  background:rgba(255,61,90,0.1);
+  border:1px solid rgba(255,61,90,0.25);
+  animation: alarmPulse 1.5s infinite;
+}
+@keyframes alarmPulse {
+  0%,100%{background:rgba(255,61,90,0.1)}
+  50%{background:rgba(255,61,90,0.18)}
+}
+.alarm-item.inactive-alarm { background:#f8fafc; border:1px solid #e2e8f0; opacity:.5; }
+.alarm-led { width:10px; height:10px; border-radius:50%; flex-shrink:0; }
+.alarm-led.red { background:#dc2626; box-shadow:0 0 6px rgba(220,38,38,0.4); }
+.alarm-led.off { background:#cbd5e1; }
+.alarm-text { font-weight:600; }
+.alarm-code { font-family: "Poppins", sans-serif; font-size:10px; color:#94a3b8; margin-left:auto; }
+
+/* ===== PLC CODE TAB ===== */
+.code-block {
+  background: #f8fafc;
+  border:1px solid #e2e8f0;
+  border-radius:8px;
+  padding:20px;
+  font-family: "Poppins", sans-serif;
+  font-size:13px;
+  line-height:1.8;
+  color:#1e293b;
+  overflow-x:auto;
+  margin-bottom:16px;
+  white-space:pre;
+}
+.code-kw { color:#7c3aed; }
+.code-fn { color: #2563eb; }
+.code-str { color: #16a34a; }
+.code-num { color: #ea580c; }
+.code-cmt { color:#94a3b8; font-style:italic; }
+.code-var { color:#0f766e; }
+
+/* Utility */
+.flex { display:flex; }
+.gap2 { gap:8px; }
+.mt1 { margin-top:6px; }
+.mt2 { margin-top:12px; }
+.mt3 { margin-top:20px; }
+.bold { font-weight:700; }
+.text-sm { font-size:12px; }
+.text-xs { font-size:11px; }
+/* === RESPONSIVE FIX === */
+header.site-header{height:auto!important;min-height:62px;flex-wrap:wrap;width:100%!important;}
+header.site-header .logo-container{gap:clamp(10px,2vw,28px)!important;margin-left:0!important;height:auto!important;flex:1 1 auto;min-width:0;flex-wrap:wrap;}
+header.site-header .logo-container img{height:clamp(46px,5.2vw,72px)!important;margin-top:0!important;}
+header.site-header h1{margin-left:0!important;margin-right:0!important;white-space:normal!important;overflow-wrap:anywhere;min-width:0;flex:1 1 12rem;}
+.tabs,.tabs-nav{flex-wrap:wrap;gap:clamp(6px,1.2vw,14px)!important;margin-left:0!important;}
+.tab-btn{flex:1 1 auto;}
+img,video{max-width:100%;}
+.learn-grid,.fault-grid,.sim-layout{min-width:0;}
+.learn-grid>*,.fault-grid>*,.sim-layout>*,.info-card{min-width:0;max-width:100%;overflow-wrap:anywhere;}
+@media(max-width:900px){.learn-grid{grid-template-columns:minmax(0,1fr);}}
+@media(max-width:1100px){.sim-layout{grid-template-columns:minmax(0,1fr);}}
+@media(max-width:800px){.fault-grid{grid-template-columns:minmax(0,1fr);}}
+
+/* === END RESPONSIVE FIX === */
+/* Scientech reference header */
+header.simulation-header{height:3.25rem;min-height:3.25rem;width:100%;background:#1b3b82;border-bottom:3px solid #d8a51d;padding:0 .75rem;display:flex;align-items:center;justify-content:space-between;gap:.75rem;box-sizing:border-box}
+.simulation-header .brand{display:flex;align-items:center;gap:.6rem;min-width:0}
+.simulation-header .brand-logo{width:clamp(7rem,10vw,9rem);height:2.6rem;object-fit:contain;object-position:left center}
+.simulation-header .divider{width:1px;height:1.55rem;background:rgba(255,255,255,.3);flex:none}
+.simulation-header h1{font-family: "Poppins", sans-serif;font-size:1.12rem;font-weight:700;color:#fff;letter-spacing:0;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.simulation-header .header-actions{display:flex;gap:.4rem;flex:none}
+.simulation-header .header-actions button{width:2rem;height:2rem;border-radius:.5rem;border:1px solid #ffffff61;background:#ffffff14;color:#fff;font-size:1.26rem;line-height:1;cursor:pointer}
+.simulation-header .header-actions button:hover{background:#ffffff2b}
+@media(max-width:520px){.simulation-header h1{font-size:.9rem}.simulation-header .brand-logo{width:6rem}.simulation-header{padding:0 .5rem}}
+</style>
+</head>
+<body>
+
+<!-- Hidden span keeps JS updateMetrics() working without error -->
+<span id="sys-mode" style="display:none;">STANDBY</span>
+
+<header class="simulation-header">
+  <div class="brand">
+    <img class="brand-logo" src="data:image/png;base64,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" alt="Scientech">
+    <span class="divider" aria-hidden="true"></span>
+    <h1>PLC Hydraulic Actuator Simulation</h1>
+  </div>
+  <div class="header-actions">
+    <button id="fullscreen" type="button" title="Toggle fullscreen" aria-label="Toggle fullscreen">⛶</button>
+    <button id="help" type="button" title="Open simulation guide" aria-label="Open simulation guide">?</button>
+  </div>
+</header>
+
+<nav class="tabs-nav">
+<button class="tab-btn active" onclick="switchTab('sim')">⚙️ Simulation</button>
+  <button class="tab-btn" onclick="switchTab('ladder')">🔗 Ladder Logic</button>
+  <button class="tab-btn" onclick="switchTab('plccode')">💻 PLC Code</button>
+</nav>
+
+<!-- ===== LEARN TAB ===== -->
+
+
+<!-- ===== SIMULATION TAB ===== -->
+<div class="tab-panel active" id="tab-sim">
+  <div class="sim-layout">
+
+    <!-- Controls -->
+    <div class="controls-panel">
+      <div class="card">
+        <div class="section-title" style="font-size:11px;">PLC Outputs</div>
+        <div class="control-group">
+          <span class="control-label">Solenoid Valves</span>
+          <div class="toggle-row">
+            <span class="toggle-name">SOL-A (Extend)</span>
+            <div class="toggle-wrap">
+              <span class="toggle-state" id="st-sola">OFF</span>
+              <label class="toggle"><input type="checkbox" id="sol-a" onchange="updateSol()"><span class="toggle-slider"></span></label>
+            </div>
+          </div>
+          <div class="toggle-row">
+            <span class="toggle-name">SOL-B (Retract)</span>
+            <div class="toggle-wrap">
+              <span class="toggle-state" id="st-solb">OFF</span>
+              <label class="toggle"><input type="checkbox" id="sol-b" onchange="updateSol()"><span class="toggle-slider"></span></label>
+            </div>
+          </div>
+          <div class="toggle-row">
+            <span class="toggle-name">Pump Motor</span>
+            <div class="toggle-wrap">
+              <span class="toggle-state" id="st-pump">OFF</span>
+              <label class="toggle"><input type="checkbox" id="pump-on" onchange="updateSol()"><span class="toggle-slider"></span></label>
+            </div>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <span class="control-label">System Pressure Setpoint</span>
+          <input type="range" class="sim-slider" id="pressure-sp" min="10" max="250" value="150" oninput="updateSliders()">
+          <span class="slider-val" id="psp-val">150 bar</span>
+        </div>
+
+        <div class="control-group">
+          <span class="control-label" style="clear:both;display:block;margin-top:14px;">Flow Rate</span>
+          <input type="range" class="sim-slider" id="flow-rate" min="1" max="100" value="60" oninput="updateSliders()">
+          <span class="slider-val" id="fr-val">60 L/min</span>
+        </div>
+
+        <div class="control-group" style="margin-top:16px;">
+          <span class="control-label">Valve Configuration</span>
+          <div class="valve-btns">
+            <button class="valve-btn active" onclick="setValve('4/3-center')" id="v-1">4/3 Center</button>
+            <button class="valve-btn" onclick="setValve('4/2')" id="v-2">4/2 Valve</button>
+            <button class="valve-btn" onclick="setValve('3/2')" id="v-3">3/2 Valve</button>
+            <button class="valve-btn" onclick="setValve('prop')" id="v-4">Proportional</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-title" style="font-size:11px;">Actions</div>
+        <button class="action-btn btn-extend" onclick="cmdExtend()">▶ Extend Cylinder</button>
+        <button class="action-btn btn-retract" onclick="cmdRetract()">◀ Retract Cylinder</button>
+        <button class="action-btn btn-hold" onclick="cmdHold()">⏸ Hold Position</button>
+        <button class="action-btn btn-reset" onclick="cmdReset()">↺ Reset System</button>
+        <div style="margin-top:10px;padding:10px 12px;border-radius:6px;background:#f8fafc;border:1px solid #e2e8f0;">
+          <div style="font-size:11px;color:#94a3b8;font-family: "Poppins", sans-serif;margin-bottom:6px;">CYLINDER TYPE</div>
+          <select id="cyl-type" onchange="setCylType()" style="width:100%;background:#f8fafc;border:1px solid #e2e8f0;color:#1e293b;padding:8px;border-radius:6px;font-family: "Poppins", sans-serif;font-size:13px;cursor:pointer;">
+            <option value="double">Double-Acting</option>
+            <option value="single">Single-Acting</option>
+            <option value="tele">Telescopic</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- Canvas -->
+    <div class="canvas-wrap">
+      <div class="section-title" style="font-size:11px;">Hydraulic Circuit Visualization</div>
+      <canvas id="hydraulicCanvas" width="670" height="420"></canvas>
+      <div style="display:flex;gap:16px;flex-wrap:wrap;margin-top:4px;">
+        <div style="display:flex;align-items:center;gap:6px;font-size:11px;color:#64748b;">
+          <div style="width:20px;height:4px;background:#ea580c;border-radius:2px;"></div> Pressurized Oil
+        </div>
+        <div style="display:flex;align-items:center;gap:6px;font-size:11px;color:#64748b;">
+          <div style="width:20px;height:4px;background:#bfdbfe;border-radius:2px;"></div> Return Oil
+        </div>
+        <div style="display:flex;align-items:center;gap:6px;font-size:11px;color:#64748b;">
+          <div style="width:20px;height:4px;background:#e2e8f0;border-radius:2px;"></div> Unpressurized
+        </div>
+      </div>
+    </div>
+
+    <!-- Metrics -->
+    <div class="metrics-panel">
+      <div class="metric-card">
+        <div class="metric-label">System Pressure</div>
+        <div class="metric-value" id="m-pressure">0<span>bar</span></div>
+        <div class="metric-bar-wrap"><div class="metric-bar bar-blue" id="bar-pressure" style="width:0%"></div></div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Cylinder Position</div>
+        <div class="metric-value" id="m-position">0<span>%</span></div>
+        <div class="metric-bar-wrap"><div class="metric-bar bar-green" id="bar-position" style="width:0%"></div></div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Flow Rate</div>
+        <div class="metric-value" id="m-flow">0<span>L/min</span></div>
+        <div class="metric-bar-wrap"><div class="metric-bar bar-orange" id="bar-flow" style="width:0%"></div></div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Output Force</div>
+        <div class="metric-value" id="m-force">0<span>kN</span></div>
+        <div class="metric-bar-wrap"><div class="metric-bar bar-red" id="bar-force" style="width:0%"></div></div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Oil Temperature</div>
+        <div class="metric-value" id="m-temp">35<span>°C</span></div>
+        <div class="metric-bar-wrap"><div class="metric-bar" id="bar-temp" style="width:20%;background:linear-gradient(90deg,#0080ff,#ff8c00);"></div></div>
+      </div>
+      <div class="card" style="flex:1;">
+        <div class="section-title" style="font-size:10px;margin-bottom:8px;">Event Log</div>
+        <div class="event-log" id="event-log">
+          <div class="log-entry"><span class="ts">00:00:00</span>System initialized — Standby mode</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ===== LADDER LOGIC TAB ===== -->
+<div class="tab-panel" id="tab-ladder">
+  <div class="section-title">PLC Ladder Logic Diagram</div>
+  <div style="margin-bottom:12px;font-size:13px;color:#475569;">Ladder logic represents PLC programs visually. Each rung is a logic condition controlling an output. Click a rung to highlight it.</div>
+  <div class="ladder-canvas-wrap">
+    <canvas id="ladderCanvas" width="860" height="480"></canvas>
+  </div>
+  <div class="learn-grid" style="margin-top:20px;">
+    <div class="info-card">
+      <h3>Ladder Logic Elements</h3>
+      <table class="parts-table">
+        <thead><tr><th>Symbol</th><th>Name</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr><td style="color:#16a34a">—| |—</td><td>NO Contact</td><td>Normally Open — passes when ON</td></tr>
+          <tr><td style="color:#dc2626">—|/|—</td><td>NC Contact</td><td>Normally Closed — passes when OFF</td></tr>
+          <tr><td style="color:#2563eb">—( )—</td><td>Output Coil</td><td>Energizes when rung is true</td></tr>
+          <tr><td style="color:#ea580c">—(S)—</td><td>Set Coil</td><td>Latches ON until reset</td></tr>
+          <tr><td style="color:#d97706">—(R)—</td><td>Reset Coil</td><td>Unlatches a set coil</td></tr>
+          <tr><td style="color:#7c3aed">TON</td><td>Timer On-Delay</td><td>Delays activation</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="info-card">
+      <h3>Rung Descriptions</h3>
+      <ul>
+        <li><strong style="color:#2563eb">Rung 1:</strong> If E-STOP not pressed AND pump start pressed → energize pump motor output</li>
+        <li><strong style="color:#16a34a">Rung 2:</strong> If pump running AND extend button pressed AND not at max limit → energize SOL-A</li>
+        <li><strong style="color:#dc2626">Rung 3:</strong> If pump running AND retract button pressed AND not at min limit → energize SOL-B</li>
+        <li><strong style="color:#d97706">Rung 4:</strong> If pressure > 220 bar → set over-pressure alarm AND de-energize pump</li>
+        <li><strong style="color:#ea580c">Rung 5:</strong> If SOL-A AND SOL-B both ON simultaneously → fault → shut down system</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ===== PLC CODE TAB ===== -->
+<div class="tab-panel" id="tab-plccode">
+  <div class="section-title">Structured Text (IEC 61131-3)</div>
+  <p style="font-size:13px;color:#475569;margin-bottom:16px;">Real PLC code written in Structured Text — the most versatile IEC 61131-3 language, similar to Pascal/C.</p>
+  <div class="code-block"><span class="code-cmt">// ============================================
+// Hydraulic Actuator PLC Control Program
+// IEC 61131-3 Structured Text
+// ============================================</span>
+
+<span class="code-kw">PROGRAM</span> <span class="code-fn">HydraulicActuatorControl</span>
+
+<span class="code-cmt">// Variable Declarations</span>
+<span class="code-kw">VAR</span>
+    <span class="code-var">btnExtend</span>    : BOOL;       <span class="code-cmt">// HMI extend button input</span>
+    <span class="code-var">btnRetract</span>   : BOOL;       <span class="code-cmt">// HMI retract button input</span>
+    <span class="code-var">btnEStop</span>     : BOOL;       <span class="code-cmt">// Emergency stop (NC contact)</span>
+    <span class="code-var">lsMaxExtend</span>  : BOOL;       <span class="code-cmt">// Limit switch: fully extended</span>
+    <span class="code-var">lsMaxRetract</span> : BOOL;       <span class="code-cmt">// Limit switch: fully retracted</span>
+    <span class="code-var">ptPressure</span>   : REAL;       <span class="code-cmt">// Pressure transducer [bar]</span>
+    <span class="code-var">posEncoder</span>   : REAL;       <span class="code-cmt">// Position encoder [mm]</span>
+    <span class="code-var">tempSensor</span>   : REAL;       <span class="code-cmt">// Oil temperature [°C]</span>
+
+    <span class="code-var">solA</span>         : BOOL;       <span class="code-cmt">// Output: Solenoid A (extend)</span>
+    <span class="code-var">solB</span>         : BOOL;       <span class="code-cmt">// Output: Solenoid B (retract)</span>
+    <span class="code-var">pumpMotor</span>    : BOOL;       <span class="code-cmt">// Output: Pump motor contactor</span>
+
+    <span class="code-var">alarmOverPressure</span> : BOOL;
+    <span class="code-var">alarmOverTemp</span>     : BOOL;
+    <span class="code-var">alarmValveFault</span>   : BOOL;
+
+    <span class="code-var">timerDelay</span>   : TON;       <span class="code-cmt">// On-delay timer for pump start</span>
+    <span class="code-var">systemReady</span>  : BOOL := FALSE;
+<span class="code-kw">END_VAR</span>
+
+<span class="code-cmt">// ============================================
+// RUNG 1: Pump Motor Control
+// ============================================</span>
+<span class="code-kw">IF</span> (NOT <span class="code-var">btnEStop</span>) AND
+   (NOT <span class="code-var">alarmOverPressure</span>) AND
+   (NOT <span class="code-var">alarmOverTemp</span>) AND
+   (<span class="code-var">btnExtend</span> OR <span class="code-var">btnRetract</span>)
+<span class="code-kw">THEN</span>
+    <span class="code-var">pumpMotor</span> := <span class="code-num">TRUE</span>;
+    <span class="code-var">timerDelay</span>(IN := <span class="code-num">TRUE</span>, PT := T#<span class="code-num">500ms</span>);
+    <span class="code-var">systemReady</span> := <span class="code-var">timerDelay</span>.Q;
+<span class="code-kw">ELSE</span>
+    <span class="code-var">pumpMotor</span> := <span class="code-num">FALSE</span>;
+    <span class="code-var">systemReady</span> := <span class="code-num">FALSE</span>;
+    <span class="code-var">timerDelay</span>(IN := <span class="code-num">FALSE</span>);
+<span class="code-kw">END_IF</span>
+
+<span class="code-cmt">// ============================================
+// RUNG 2: Extend Cylinder
+// ============================================</span>
+<span class="code-kw">IF</span> <span class="code-var">systemReady</span> AND
+   <span class="code-var">btnExtend</span> AND
+   NOT <span class="code-var">lsMaxExtend</span> AND
+   NOT <span class="code-var">solB</span>           <span class="code-cmt">// Interlock: prevent both on</span>
+<span class="code-kw">THEN</span>
+    <span class="code-var">solA</span> := <span class="code-num">TRUE</span>;
+<span class="code-kw">ELSE</span>
+    <span class="code-var">solA</span> := <span class="code-num">FALSE</span>;
+<span class="code-kw">END_IF</span>
+
+<span class="code-cmt">// ============================================
+// RUNG 3: Retract Cylinder
+// ============================================</span>
+<span class="code-kw">IF</span> <span class="code-var">systemReady</span> AND
+   <span class="code-var">btnRetract</span> AND
+   NOT <span class="code-var">lsMaxRetract</span> AND
+   NOT <span class="code-var">solA</span>
+<span class="code-kw">THEN</span>
+    <span class="code-var">solB</span> := <span class="code-num">TRUE</span>;
+<span class="code-kw">ELSE</span>
+    <span class="code-var">solB</span> := <span class="code-num">FALSE</span>;
+<span class="code-kw">END_IF</span>
+
+<span class="code-cmt">// ============================================
+// RUNG 4: Alarm Processing
+// ============================================</span>
+<span class="code-kw">IF</span> <span class="code-var">ptPressure</span> > <span class="code-num">220.0</span> <span class="code-kw">THEN</span>
+    <span class="code-var">alarmOverPressure</span> := <span class="code-num">TRUE</span>;
+    <span class="code-var">solA</span> := <span class="code-num">FALSE</span>;
+    <span class="code-var">solB</span> := <span class="code-num">FALSE</span>;
+    <span class="code-var">pumpMotor</span> := <span class="code-num">FALSE</span>;
+<span class="code-kw">END_IF</span>
+
+<span class="code-kw">IF</span> <span class="code-var">tempSensor</span> > <span class="code-num">80.0</span> <span class="code-kw">THEN</span>
+    <span class="code-var">alarmOverTemp</span> := <span class="code-num">TRUE</span>;
+<span class="code-kw">END_IF</span>
+
+<span class="code-kw">IF</span> <span class="code-var">solA</span> AND <span class="code-var">solB</span> <span class="code-kw">THEN</span>
+    <span class="code-var">alarmValveFault</span> := <span class="code-num">TRUE</span>;
+    <span class="code-var">solA</span> := <span class="code-num">FALSE</span>;
+    <span class="code-var">solB</span> := <span class="code-num">FALSE</span>;
+<span class="code-kw">END_IF</span>
+
+<span class="code-kw">END_PROGRAM</span></div>
+
+  <div class="learn-grid">
+    <div class="info-card">
+      <h3>IEC 61131-3 Languages</h3>
+      <ul>
+        <li><strong style="color:#2563eb">Ladder Diagram (LD)</strong> — Relay logic, most common</li>
+        <li><strong style="color:#16a34a">Structured Text (ST)</strong> — High-level, algebraic</li>
+        <li><strong style="color:#ea580c">Function Block Diagram (FBD)</strong> — Graphical dataflow</li>
+        <li><strong style="color:#d97706">Instruction List (IL)</strong> — Assembly-like, legacy</li>
+        <li><strong style="color:#7c3aed">Sequential Function Chart (SFC)</strong> — State machine</li>
+      </ul>
+    </div>
+    <div class="info-card">
+      <h3>Key Safety Interlocks in Code</h3>
+      <ul>
+        <li><strong style="color:#dc2626">NOT solB</strong> in extend rung — prevents both solenoids activating simultaneously (valve conflict)</li>
+        <li><strong style="color:#d97706">Pressure &gt; 220 bar</strong> — automatic pump shutdown, prevents component damage</li>
+        <li><strong style="color:#2563eb">lsMaxExtend/Retract</strong> — hard limit enforcement in software before hardware limit switch</li>
+        <li><strong style="color:#16a34a">timerDelay</strong> — allows pump pressure to build before valve opens</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ===== FAULTS TAB ===== -->
+
+
+<!-- ===== QUIZ TAB ===== -->
+
+
+<script>
+// ===================================================
+// TAB SWITCHING
+// ===================================================
+function switchTab(id) {
+  const panels = ['sim','ladder','plccode'];
+  if (!panels.includes(id)) return;
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.getAttribute('onclick') === `switchTab('${id}')`));
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === 'tab-' + id));
+  if(id==='sim') { startSimLoop(); drawHydraulic(); }
+  if(id==='ladder') drawLadder();
+}
+
+// ===================================================
+// SIMULATION STATE
+// ===================================================
+const sim = {
+  pump: false,
+  solA: false,
+  solB: false,
+  position: 0,       // 0-100%
+  pressure: 0,       // bar
+  flow: 0,           // L/min
+  force: 0,          // kN
+  temp: 35,          // °C
+  targetPos: 0,
+  pressureSP: 150,
+  flowSP: 60,
+  valveType: '4/3-center',
+  cylType: 'double',
+  mode: 'STANDBY',
+  faultActive: false,
+  activeFaults: [],
+  simRunning: false,
+  loopId: null,
+  startTime: Date.now(),
+};
+
+let logEntries = [];
+function addLog(msg, type='') {
+  const elapsed = Math.floor((Date.now() - sim.startTime)/1000);
+  const h=String(Math.floor(elapsed/3600)).padStart(2,'0');
+  const m=String(Math.floor((elapsed%3600)/60)).padStart(2,'0');
+  const s=String(elapsed%60).padStart(2,'0');
+  logEntries.unshift({ts:`${h}:${m}:${s}`, msg, type});
+  if(logEntries.length>60) logEntries.pop();
+  renderLog();
+}
+function renderLog() {
+  const el = document.getElementById('event-log');
+  if(!el) return;
+  el.innerHTML = logEntries.map(e =>
+    `<div class="log-entry ${e.type}"><span class="ts">${e.ts}</span>${e.msg}</div>`
+  ).join('');
+}
+
+function updateMetrics() {
+  const setM = (id, val, unit) => {
+    const el = document.getElementById('m-'+id);
+    if(el) el.innerHTML = val + `<span>${unit}</span>`;
+  };
+  const setB = (id, pct, cap=100) => {
+    const el = document.getElementById('bar-'+id);
+    if(el) el.style.width = Math.min(100, (pct/cap)*100) + '%';
+  };
+
+  setM('pressure', Math.round(sim.pressure), 'bar');
+  setM('position', Math.round(sim.position), '%');
+  setM('flow', Math.round(sim.flow), 'L/min');
+  setM('force', (sim.force/1000).toFixed(1), 'kN');
+  setM('temp', Math.round(sim.temp), '°C');
+
+  setB('pressure', sim.pressure, 250);
+  setB('position', sim.position, 100);
+  setB('flow', sim.flow, 100);
+  setB('force', sim.force, 200000);
+  setB('temp', sim.temp, 100);
+
+  const sysModeEl = document.getElementById('sys-mode');
+  if(sysModeEl) sysModeEl.textContent = sim.mode;
+}
+
+// Simulation physics loop
+function simTick() {
+  const pump = sim.pump;
+  const solA = sim.solA;
+  const solB = sim.solB;
+
+  // Pressure buildup
+  if(pump && !sim.faultActive) {
+    const target = sim.pressureSP;
+    sim.pressure += (target - sim.pressure) * 0.08;
+  } else {
+    sim.pressure *= 0.96;
+  }
+  sim.pressure = Math.max(0, sim.pressure);
+
+  // Flow
+  if(pump && (solA || solB) && !sim.faultActive) {
+    sim.flow += (sim.flowSP - sim.flow) * 0.1;
+  } else {
+    sim.flow *= 0.92;
+  }
+
+  // Position
+  const speed = (sim.flow / 100) * 1.2;
+  if(solA && !solB && pump) {
+    sim.position = Math.min(100, sim.position + speed);
+    if(sim.position >= 100) { sim.position = 100; sim.solA = false; document.getElementById('sol-a').checked = false; updateToggleStates(); addLog('Cylinder fully extended — SOL-A off','ok'); }
+  } else if(solB && !solA && pump) {
+    sim.position = Math.max(0, sim.position - speed);
+    if(sim.position <= 0) { sim.position = 0; sim.solB = false; document.getElementById('sol-b').checked = false; updateToggleStates(); addLog('Cylinder fully retracted — SOL-B off','ok'); }
+  }
+
+  // Force (F = P x A, bore 80mm)
+  const boreArea = Math.PI * Math.pow(0.04, 2); // m²
+  sim.force = sim.pressure * 1e5 * boreArea; // N
+
+  // Temperature drift
+  if(pump) {
+    sim.temp = Math.min(95, sim.temp + 0.01 * (sim.pressure/200));
+  } else {
+    sim.temp = Math.max(25, sim.temp - 0.02);
+  }
+
+  // Over-pressure fault
+  if(sim.pressure > 240) {
+    addLog('FAULT: Over-pressure detected! System shutdown','err');
+    cmdReset();
+    triggerAlarm(0, true);
+  }
+
+  // Mode
+  if(!pump) sim.mode = 'STANDBY';
+  else if(solA) sim.mode = 'EXTENDING';
+  else if(solB) sim.mode = 'RETRACTING';
+  else if(pump) sim.mode = 'PRESSURIZED';
+
+  updateMetrics();
+  drawHydraulic();
+}
+
+function startSimLoop() {
+  if(sim.simRunning) return;
+  sim.simRunning = true;
+  sim.loopId = setInterval(simTick, 50);
+}
+
+// Controls
+function updateSol() {
+  sim.solA = document.getElementById('sol-a').checked;
+  sim.solB = document.getElementById('sol-b').checked;
+  sim.pump = document.getElementById('pump-on').checked;
+  // Interlock: can't have both solenoids on
+  if(sim.solA && sim.solB) {
+    sim.solB = false;
+    document.getElementById('sol-b').checked = false;
+    addLog('INTERLOCK: SOL-A and SOL-B conflict prevented','warn');
+  }
+  updateToggleStates();
+}
+function updateToggleStates() {
+  const sa = sim.solA, sb = sim.solB, pu = sim.pump;
+  const setTog = (id, state) => {
+    const el = document.getElementById(id);
+    if(el) { el.textContent = state ? 'ON' : 'OFF'; el.className = 'toggle-state' + (state?' on':''); }
+  };
+  setTog('st-sola', sa); setTog('st-solb', sb); setTog('st-pump', pu);
+}
+function updateSliders() {
+  sim.pressureSP = +document.getElementById('pressure-sp').value;
+  sim.flowSP = +document.getElementById('flow-rate').value;
+  document.getElementById('psp-val').textContent = sim.pressureSP + ' bar';
+  document.getElementById('fr-val').textContent = sim.flowSP + ' L/min';
+}
+function setValve(v) {
+  sim.valveType = v;
+  document.querySelectorAll('.valve-btn').forEach(b => b.classList.remove('active'));
+  const map = {'4/3-center':'v-1','4/2':'v-2','3/2':'v-3','prop':'v-4'};
+  document.getElementById(map[v]).classList.add('active');
+  addLog('Valve type changed to: ' + v);
+}
+function setCylType() {
+  sim.cylType = document.getElementById('cyl-type').value;
+  addLog('Cylinder type: ' + sim.cylType);
+}
+
+function cmdExtend() {
+  if(!sim.pump) { sim.pump = true; document.getElementById('pump-on').checked = true; }
+  sim.solA = true; sim.solB = false;
+  document.getElementById('sol-a').checked = true;
+  document.getElementById('sol-b').checked = false;
+  updateToggleStates();
+  addLog('CMD: Extend cylinder — SOL-A energized','ok');
+  startSimLoop();
+}
+function cmdRetract() {
+  if(!sim.pump) { sim.pump = true; document.getElementById('pump-on').checked = true; }
+  sim.solB = true; sim.solA = false;
+  document.getElementById('sol-b').checked = true;
+  document.getElementById('sol-a').checked = false;
+  updateToggleStates();
+  addLog('CMD: Retract cylinder — SOL-B energized','ok');
+  startSimLoop();
+}
+function cmdHold() {
+  sim.solA = false; sim.solB = false;
+  document.getElementById('sol-a').checked = false;
+  document.getElementById('sol-b').checked = false;
+  updateToggleStates();
+  addLog('CMD: Hold position — All solenoids de-energized','warn');
+}
+function cmdReset() {
+  sim.pump = false; sim.solA = false; sim.solB = false;
+  sim.pressure = 0; sim.flow = 0; sim.position = 0;
+  sim.faultActive = false; sim.activeFaults = [];
+  document.getElementById('sol-a').checked = false;
+  document.getElementById('sol-b').checked = false;
+  document.getElementById('pump-on').checked = false;
+  updateToggleStates();
+  clearAllFaults();
+  addLog('System reset complete','ok');
+}
+
+// ===================================================
+// CANVAS DRAWING
+// ===================================================
+function drawHydraulic() {
+  const canvas = document.getElementById('hydraulicCanvas');
+  if(!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const W = canvas.width, H = canvas.height;
+  ctx.clearRect(0,0,W,H);
+
+  // Background grid
+  ctx.strokeStyle = 'rgba(100,116,139,0.08)';
+  ctx.lineWidth = 1;
+  for(let x=0;x<W;x+=30) { ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke(); }
+  for(let y=0;y<H;y+=30) { ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke(); }
+
+  const pump = sim.pump;
+  const solA = sim.solA;
+  const solB = sim.solB;
+  const pos = sim.position / 100;
+  const pressureRatio = sim.pressure / sim.pressureSP;
+
+  // Color helpers
+  const pressColor = (on) => on ? `rgba(234,88,12,${0.7+0.3*pressureRatio})` : 'rgba(148,163,184,0.5)';
+  const pipeW = 4;
+
+  // ---- RESERVOIR (bottom left) ----
+  const res = {x:40, y:330, w:80, h:60};
+  ctx.fillStyle = '#ffffff';
+  ctx.strokeStyle = '#94a3b8';
+  ctx.lineWidth = 1.5;
+  roundRect(ctx, res.x, res.y, res.w, res.h, 6);
+  ctx.fill(); ctx.stroke();
+  // Oil level
+  const oilH = 40;
+  ctx.fillStyle = 'rgba(234,179,8,0.3)';
+  roundRect(ctx, res.x+2, res.y+res.h-oilH+2, res.w-4, oilH-4, 4);
+  ctx.fill();
+  label(ctx, 'RESERVOIR', res.x+res.w/2, res.y+res.h+14, 10, '#64748b');
+  label(ctx, 'T', res.x+res.w/2, res.y+res.h/2+4, 13, '#475569');
+
+  // ---- PUMP ----
+  const px = 80, py = 240, pr = 28;
+  drawPump(ctx, px, py, pr, pump);
+  label(ctx, 'PUMP', px, py+pr+14, 10, '#64748b');
+
+  // Reservoir to pump line
+  drawPipe(ctx, res.x+res.w/2, res.y, px, py+pr, pipeW, 'rgba(148,163,184,0.6)');
+
+  // ---- DIRECTIONAL CONTROL VALVE ----
+  const dcv = {x:240, y:220, w:120, h:60};
+  drawDCV(ctx, dcv.x, dcv.y, dcv.w, dcv.h, solA, solB, sim.valveType);
+  label(ctx, 'DIRECTIONAL CONTROL VALVE', dcv.x+dcv.w/2, dcv.y+dcv.h+16, 10, '#64748b');
+  label(ctx, 'DCV', dcv.x+dcv.w/2, dcv.y+dcv.h/2+4, 12, '#475569');
+
+  // Pump to DCV (pressure line)
+  const pumpActive = pump;
+  drawPipe(ctx, px+pr, py, dcv.x, dcv.y+dcv.h/2, pipeW, pressColor(pumpActive));
+
+  // Relief valve
+  const rv = {x:190, y:155};
+  drawReliefValve(ctx, rv.x, rv.y);
+  label(ctx, 'RV', rv.x, rv.y+22, 10, 'rgba(255,61,90,0.7)');
+  drawPipe(ctx, rv.x, rv.y, rv.x, rv.y+65, 2, 'rgba(255,68,68,0.35)');
+
+  // Pressure transducer
+  drawSensor(ctx, 200, 200, 'PT', '#7c3aed');
+
+  // ---- CYLINDER ----
+  const cyl = {x:430, y:170, w:160, h:80};
+  drawCylinder(ctx, cyl.x, cyl.y, cyl.w, cyl.h, pos, sim.cylType, solA, solB);
+  label(ctx, 'HYDRAULIC CYLINDER', cyl.x+cyl.w/2, cyl.y+cyl.h+14, 10, '#64748b');
+
+  // DCV to cylinder (cap end = Port A, left side) — SOL-A pressurizes this for EXTEND
+  const capEnd = {x:cyl.x, y:cyl.y+15};
+  // Route: DCV top-right port → across → down → cap-end port A
+  ctx.strokeStyle = pressColor(solA);
+  ctx.lineWidth = pipeW;
+  ctx.lineCap = 'round';
+  ctx.beginPath();
+  ctx.moveTo(dcv.x+dcv.w, dcv.y+10);
+  ctx.lineTo(cyl.x - 20, dcv.y+10);
+  ctx.lineTo(cyl.x - 20, capEnd.y);
+  ctx.lineTo(capEnd.x, capEnd.y);
+  ctx.stroke();
+
+  // DCV to cylinder (rod end = Port B, right side) — SOL-B pressurizes this for RETRACT
+  const rodEnd = {x:cyl.x+cyl.w, y:cyl.y+cyl.h-15};
+  // Route: DCV bottom-right port → across → down → rod-end port B
+  ctx.strokeStyle = pressColor(solB);
+  ctx.lineWidth = pipeW;
+  ctx.lineCap = 'round';
+  ctx.beginPath();
+  ctx.moveTo(dcv.x+dcv.w, dcv.y+dcv.h-10);
+  ctx.lineTo(cyl.x + cyl.w + 20, dcv.y+dcv.h-10);
+  ctx.lineTo(cyl.x + cyl.w + 20, rodEnd.y);
+  ctx.lineTo(rodEnd.x, rodEnd.y);
+  ctx.stroke();
+
+  // Return line (DCV to tank) — bottom port of DCV goes back to reservoir
+  const retColor = solA ? pressColor(false) : (solB ? pressColor(false) : 'rgba(148,163,184,0.5)');
+  drawPipe(ctx, dcv.x+50, dcv.y+dcv.h, dcv.x+50, res.y, pipeW, retColor);
+
+  // Position sensor — moved further right to avoid rod-end pipe collision
+  const psX = cyl.x + cyl.w + 55;
+  const psY = cyl.y + cyl.h/2;
+  drawSensor(ctx, psX, psY, 'PS', '#475569');
+  ctx.strokeStyle = 'rgba(100,116,139,0.35)';
+  ctx.setLineDash([4,4]);
+  ctx.beginPath();
+  ctx.moveTo(psX-12, psY);
+  ctx.lineTo(cyl.x+cyl.w, psY);
+  ctx.stroke();
+  ctx.setLineDash([]);
+
+  // ---- PLC BOX ----
+  const plc = {x:480, y:320, w:140, h:70};
+  drawPLC(ctx, plc.x, plc.y, plc.w, plc.h, sim);
+
+  // Dashed signal lines
+  ctx.strokeStyle = 'rgba(37,99,235,0.3)';
+  ctx.setLineDash([3,5]);
+  ctx.lineWidth = 1.5;
+  // PLC to DCV (control signals)
+  ctx.beginPath(); ctx.moveTo(plc.x, plc.y+15); ctx.lineTo(dcv.x+dcv.w/2, dcv.y+dcv.h); ctx.stroke();
+  // PLC to PS (feedback signal)
+  ctx.beginPath(); ctx.moveTo(plc.x+plc.w, plc.y+20); ctx.lineTo(psX, psY); ctx.stroke();
+  ctx.setLineDash([]);
+
+  // ---- FLOW METER ----
+  drawFlowMeter(ctx, 155, 235, sim.flow);
+  label(ctx, 'FM', 155, 235+20, 10, '#64748b');
+
+  // ---- Pressure gauge ----
+  drawGauge(ctx, 340, 140, sim.pressure, sim.pressureSP);
+  label(ctx, 'P', 340, 175, 10, '#64748b');
+}
+
+function roundRect(ctx, x, y, w, h, r) {
+  ctx.beginPath();
+  ctx.moveTo(x+r,y);
+  ctx.lineTo(x+w-r,y);
+  ctx.arcTo(x+w,y,x+w,y+r,r);
+  ctx.lineTo(x+w,y+h-r);
+  ctx.arcTo(x+w,y+h,x+w-r,y+h,r);
+  ctx.lineTo(x+r,y+h);
+  ctx.arcTo(x,y+h,x,y+h-r,r);
+  ctx.lineTo(x,y+r);
+  ctx.arcTo(x,y,x+r,y,r);
+  ctx.closePath();
+}
+
+function drawPipe(ctx, x1, y1, x2, y2, w, color) {
+  ctx.strokeStyle = color;
+  ctx.lineWidth = w;
+  ctx.lineCap = 'round';
+  ctx.beginPath();
+  if(Math.abs(x2-x1) > 5 && Math.abs(y2-y1) > 5) {
+    ctx.moveTo(x1,y1);
+    ctx.lineTo(x2,y1);
+    ctx.lineTo(x2,y2);
+  } else {
+    ctx.moveTo(x1,y1);
+    ctx.lineTo(x2,y2);
+  }
+  ctx.stroke();
+}
+
+function drawPump(ctx, cx, cy, r, active) {
+  const grd = ctx.createRadialGradient(cx,cy,0,cx,cy,r);
+  grd.addColorStop(0, active ? 'rgba(37,99,235,0.25)' : 'rgba(148,163,184,0.4)');
+  grd.addColorStop(1, 'rgba(248,250,252,0.9)');
+  ctx.beginPath(); ctx.arc(cx,cy,r,0,Math.PI*2);
+  ctx.fillStyle = grd; ctx.fill();
+  ctx.strokeStyle = active ? '#2563eb' : '#94a3b8';
+  ctx.lineWidth = 2; ctx.stroke();
+  // Arrow
+  ctx.fillStyle = active ? '#2563eb' : '#94a3b8';
+  ctx.beginPath();
+  ctx.moveTo(cx-10,cy-8); ctx.lineTo(cx+12,cy); ctx.lineTo(cx-10,cy+8); ctx.closePath();
+  ctx.fill();
+  if(active) {
+    ctx.shadowColor = 'rgba(37,99,235,0.4)'; ctx.shadowBlur = 10;
+    ctx.beginPath(); ctx.arc(cx,cy,r,0,Math.PI*2);
+    ctx.strokeStyle = 'rgba(37,99,235,0.3)'; ctx.lineWidth = 4; ctx.stroke();
+    ctx.shadowBlur = 0;
+  }
+}
+
+function drawDCV(ctx, x, y, w, h, solA, solB, type) {
+  // Body
+  ctx.fillStyle = '#ffffff';
+  ctx.strokeStyle = '#cbd5e1';
+  ctx.lineWidth = 1.5;
+  roundRect(ctx, x, y, w, h, 5); ctx.fill(); ctx.stroke();
+
+  // Position indicator
+  let posX = x + w/2;
+  if(solA) posX = x + w*0.25;
+  if(solB) posX = x + w*0.75;
+
+  ctx.fillStyle = solA ? 'rgba(37,99,235,0.15)' : (solB ? 'rgba(220,38,38,0.12)' : 'rgba(217,119,6,0.12)');
+  ctx.strokeStyle = solA ? '#2563eb' : (solB ? '#dc2626' : '#d97706');
+  roundRect(ctx, posX-22, y+4, 44, h-8, 3); ctx.fill(); ctx.stroke();
+
+  // Arrow inside
+  ctx.fillStyle = solA ? '#2563eb' : (solB ? '#dc2626' : '#94a3b8');
+  ctx.beginPath();
+  if(solA) {
+    ctx.moveTo(posX-10,y+h/2); ctx.lineTo(posX+10,y+h/2-10); ctx.lineTo(posX+10,y+h/2+10); ctx.closePath();
+  } else if(solB) {
+    ctx.moveTo(posX+10,y+h/2); ctx.lineTo(posX-10,y+h/2-10); ctx.lineTo(posX-10,y+h/2+10); ctx.closePath();
+  } else {
+    ctx.moveTo(posX-8,y+h/2); ctx.lineTo(posX+8,y+h/2); ctx.moveTo(posX-3,y+h/2-6); ctx.lineTo(posX+3,y+h/2-6);
+  }
+  ctx.fill();
+
+  // Solenoid indicators — SOL-A = blue, SOL-B = red
+  const solaColor = solA ? '#2563eb' : '#cbd5e1';
+  const solbColor = solB ? '#dc2626' : '#cbd5e1';
+  ctx.fillStyle = solaColor; ctx.beginPath(); ctx.arc(x+14,y+h/2,6,0,Math.PI*2); ctx.fill();
+  ctx.fillStyle = solbColor; ctx.beginPath(); ctx.arc(x+w-14,y+h/2,6,0,Math.PI*2); ctx.fill();
+  if(solA) { ctx.shadowColor=solaColor; ctx.shadowBlur=12; ctx.fill(); ctx.shadowBlur=0; }
+  if(solB) { ctx.fillStyle=solbColor; ctx.beginPath(); ctx.arc(x+w-14,y+h/2,6,0,Math.PI*2); ctx.fill(); ctx.shadowColor=solbColor; ctx.shadowBlur=12; ctx.fill(); ctx.shadowBlur=0; }
+}
+
+function drawCylinder(ctx, x, y, w, h, pos, type, solA, solB) {
+  // Barrel
+  ctx.fillStyle = '#ffffff';
+  ctx.strokeStyle = '#cbd5e1';
+  ctx.lineWidth = 2;
+  roundRect(ctx, x, y, w, h, 4); ctx.fill(); ctx.stroke();
+
+  // Cap-end oil (left chamber) — orange/pressurized when extending (SOL-A), blue/return when retracting
+  const capColor = solA ? 'rgba(234,179,8,0.35)' : (solB ? 'rgba(37,99,235,0.2)' : 'rgba(226,232,240,0.5)');
+  ctx.fillStyle = capColor;
+  roundRect(ctx, x+2, y+2, (w-4)*pos - 2, h-4, 3); ctx.fill();
+
+  // Rod-end oil (right chamber) — orange/pressurized when retracting (SOL-B), blue/return when extending
+  const rodColor = solB ? 'rgba(234,179,8,0.35)' : (solA ? 'rgba(37,99,235,0.2)' : 'rgba(226,232,240,0.5)');
+  const pistonX = x + (w-4)*pos + 2;
+  if(pistonX < x+w-4) {
+    ctx.fillStyle = rodColor;
+    roundRect(ctx, pistonX+8, y+2, (x+w-4)-pistonX-8, h-4, 3); ctx.fill();
+  }
+
+  // Piston
+  const pw = 8;
+  const pistonPos = x + Math.max(4, Math.min((w-4)*pos, w-pw-4));
+  const grd = ctx.createLinearGradient(pistonPos,y,pistonPos+pw,y);
+  grd.addColorStop(0,'#94a3b8'); grd.addColorStop(0.5,'#f1f5f9'); grd.addColorStop(1,'#94a3b8');
+  ctx.fillStyle = grd;
+  roundRect(ctx, pistonPos, y+4, pw, h-8, 2); ctx.fill();
+  ctx.strokeStyle = '#64748b'; ctx.lineWidth = 1; ctx.stroke();
+
+  // Rod (extending right)
+  const rodLength = (w*0.5) * pos;
+  ctx.fillStyle = '#94a3b8';
+  ctx.fillRect(x+w, y+h/2-5, rodLength+20, 10);
+  ctx.fillStyle = '#e2e8f0';
+  ctx.fillRect(x+w, y+h/2-3, rodLength+20, 6);
+
+  // Port A (cap-end, LEFT side) — blue label
+  ctx.fillStyle = 'rgba(37,99,235,0.8)';
+  ctx.beginPath(); ctx.arc(x+10, y, 5, 0, Math.PI*2); ctx.fill();
+  ctx.strokeStyle = '#93c5fd'; ctx.lineWidth=1; ctx.stroke();
+  label(ctx,'A', x+10, y-12, 9, '#2563eb');
+
+  // Port B (rod-end, RIGHT side) — red label
+  ctx.fillStyle = 'rgba(220,38,38,0.8)';
+  ctx.beginPath(); ctx.arc(x+w-10, y, 5, 0, Math.PI*2); ctx.fill();
+  ctx.strokeStyle = '#fca5a5'; ctx.lineWidth=1; ctx.stroke();
+  label(ctx,'B', x+w-10, y-12, 9, '#dc2626');
+
+  // Position text
+  label(ctx, Math.round(pos*100)+'%', x+w/2, y+h/2+5, 14, '#1e293b');
+}
+
+function drawReliefValve(ctx, x, y) {
+  ctx.fillStyle = '#fff1f2';
+  ctx.strokeStyle = '#fca5a5';
+  ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.arc(x,y,10,0,Math.PI*2); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = '#dc2626';
+  ctx.font = 'bold 10px Share Tech Mono';
+  ctx.textAlign='center'; ctx.textBaseline='middle';
+  ctx.fillText('RV',x,y);
+}
+
+function drawSensor(ctx, x, y, name, color) {
+  ctx.fillStyle = '#ffffff';
+  ctx.strokeStyle = color;
+  ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.arc(x,y,10,0,Math.PI*2); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = color;
+  ctx.font = 'bold 9px Share Tech Mono';
+  ctx.textAlign='center'; ctx.textBaseline='middle';
+  ctx.fillText(name,x,y);
+}
+
+function drawFlowMeter(ctx, x, y, flow) {
+  ctx.fillStyle = '#ffffff';
+  ctx.strokeStyle = 'rgba(77,166,255,0.5)';
+  ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.rect(x-14,y-14,28,28); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = '#2563eb';
+  ctx.font = '8px Share Tech Mono'; ctx.textAlign='center'; ctx.textBaseline='middle';
+  ctx.fillText(Math.round(flow),x,y);
+}
+
+function drawGauge(ctx, cx, cy, val, max) {
+  const r = 20;
+  ctx.beginPath(); ctx.arc(cx,cy,r,Math.PI,2*Math.PI);
+  ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 4; ctx.stroke();
+  const pct = Math.min(1, val/max);
+  const start = Math.PI, end = Math.PI + Math.PI*pct;
+  const gc = pct > 0.85 ? '#dc2626' : (pct > 0.6 ? '#d97706' : '#2563eb');
+  ctx.beginPath(); ctx.arc(cx,cy,r,start,end);
+  ctx.strokeStyle = gc; ctx.lineWidth = 4;
+  ctx.shadowColor = gc; ctx.shadowBlur = 8; ctx.stroke(); ctx.shadowBlur=0;
+  label(ctx, Math.round(val)+' bar', cx, cy+8, 9, gc);
+}
+
+function drawPLC(ctx, x, y, w, h, sim) {
+  ctx.fillStyle = '#ffffff';
+  ctx.strokeStyle = '#93c5fd';
+  ctx.lineWidth = 1.5;
+  roundRect(ctx,x,y,w,h,5); ctx.fill(); ctx.stroke();
+  label(ctx,'PLC CONTROLLER',x+w/2,y+12,9,'#2563eb');
+
+  const indicators = [
+    {lbl:'SOL-A', on:sim.solA, col:'#2563eb'},
+    {lbl:'SOL-B', on:sim.solB, col:'#dc2626'},
+    {lbl:'PUMP',  on:sim.pump, col:'#64748b'},
+    {lbl:'FAULT', on:sim.faultActive, col:'#d97706'},
+  ];
+  indicators.forEach((ind,i) => {
+    const ix = x+14 + (i%2)*65, iy = y+28 + Math.floor(i/2)*22;
+    ctx.beginPath(); ctx.arc(ix,iy,5,0,Math.PI*2);
+    ctx.fillStyle = ind.on ? ind.col : '#e2e8f0'; ctx.fill();
+    if(ind.on) { ctx.shadowColor=ind.col; ctx.shadowBlur=8; ctx.fill(); ctx.shadowBlur=0; }
+    ctx.fillStyle = ind.on ? ind.col : '#94a3b8';
+    ctx.font = '8px Share Tech Mono'; ctx.textAlign='left'; ctx.textBaseline='middle';
+    ctx.fillText(ind.lbl, ix+8, iy);
+  });
+  ctx.textAlign='center';
+}
+
+function label(ctx, txt, x, y, size, color) {
+  ctx.fillStyle = color;
+  ctx.font = `${size}px Share Tech Mono`;
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText(txt, x, y);
+}
+
+// ===================================================
+// LADDER LOGIC DRAWING
+// ===================================================
+function drawLadder() {
+  const canvas = document.getElementById('ladderCanvas');
+  if(!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const W=860, H=480;
+  const cssWidth = Math.max(320, canvas.getBoundingClientRect().width || 820);
+  const pixelRatio = Math.min(3, window.devicePixelRatio || 1);
+  const pixelWidth = Math.round(cssWidth * pixelRatio);
+  const pixelHeight = Math.round(cssWidth * H / W * pixelRatio);
+  canvas.style.width = '100%';
+  canvas.style.height = (cssWidth * H / W) + 'px';
+  if (canvas.width !== pixelWidth || canvas.height !== pixelHeight) {
+    canvas.width = pixelWidth;
+    canvas.height = pixelHeight;
+  }
+  ctx.setTransform(canvas.width / W, 0, 0, canvas.height / H, 0, 0);
+  ctx.clearRect(0,0,W,H);
+  ctx.fillStyle = '#f8fafc';
+  ctx.fillRect(0,0,W,H);
+
+  const rungs = [
+    { label: 'RUNG 1: Pump Motor Control', contacts: [
+      {type:'NC',name:'E-STOP',x:120},
+      {type:'NO',name:'BTN_START',x:240},
+    ], coil: {name:'PUMP_MTR', x:720, color:'#d0d0d0'} },
+    { label: 'RUNG 2: Extend Cylinder', contacts: [
+      {type:'NO',name:'PUMP_RUN',x:120},
+      {type:'NO',name:'BTN_EXT',x:240},
+      {type:'NC',name:'LS_MAX',x:360},
+    ], coil: {name:'SOL_A', x:720, color:'#4da6ff'} },
+    { label: 'RUNG 3: Retract Cylinder', contacts: [
+      {type:'NO',name:'PUMP_RUN',x:120},
+      {type:'NO',name:'BTN_RET',x:240},
+      {type:'NC',name:'LS_MIN',x:360},
+    ], coil: {name:'SOL_B', x:720, color:'#ff4444'} },
+    { label: 'RUNG 4: Over-Pressure Alarm', contacts: [
+      {type:'NO',name:'P>220bar',x:120},
+    ], coil: {name:'ALM_PRES', x:720, color:'#ffd700'} },
+    { label: 'RUNG 5: Valve Conflict Fault', contacts: [
+      {type:'NO',name:'SOL_A',x:120},
+      {type:'NO',name:'SOL_B',x:240},
+    ], coil: {name:'SYS_FAULT', x:720, color:'#ff8c00'} },
+  ];
+
+  const busL = 40, busR = 800;
+  rungs.forEach((rung,i) => {
+    const y = 60 + i*88;
+    // Rung label
+    ctx.fillStyle = 'rgba(37,99,235,0.8)';
+    ctx.font = '600 12px Poppins, sans-serif';
+    ctx.textAlign = 'left';
+    ctx.fillText(rung.label, busL, y-30);
+
+    // Power rails
+    ctx.strokeStyle = '#94a3b8';
+    ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.moveTo(busL,y-8); ctx.lineTo(busL,y+28); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(busR,y-8); ctx.lineTo(busR,y+28); ctx.stroke();
+
+    // Horizontal line
+    ctx.strokeStyle = '#94a3b8';
+    ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(busL,y+10); ctx.lineTo(busR,y+10); ctx.stroke();
+
+    // Contacts
+    rung.contacts.forEach(c => {
+      drawContact(ctx, c.x, y+10, c.type, c.name);
+    });
+
+    // Coil
+    drawCoil(ctx, rung.coil.x, y+10, rung.coil.name, rung.coil.color);
+  });
+}
+
+window.addEventListener('resize', () => {
+  if (document.getElementById('tab-ladder')?.classList.contains('active')) drawLadder();
+});
+
+function drawContact(ctx, x, y, type, name) {
+  const cw = 20, hw = 10;
+  ctx.strokeStyle = type==='NO' ? 'rgba(192,192,192,0.85)' : 'rgba(255,68,68,0.9)';
+  ctx.lineWidth = 2;
+  // Left bar
+  ctx.beginPath(); ctx.moveTo(x-cw,y); ctx.lineTo(x-hw,y); ctx.stroke();
+  // Right bar
+  ctx.beginPath(); ctx.moveTo(x+hw,y); ctx.lineTo(x+cw,y); ctx.stroke();
+  // Left vertical
+  ctx.beginPath(); ctx.moveTo(x-hw,y-12); ctx.lineTo(x-hw,y+12); ctx.stroke();
+  // Right vertical
+  ctx.beginPath(); ctx.moveTo(x+hw,y-12); ctx.lineTo(x+hw,y+12); ctx.stroke();
+  // NC diagonal
+  if(type==='NC') {
+    ctx.beginPath(); ctx.moveTo(x-hw-2,y-14); ctx.lineTo(x+hw+2,y+14); ctx.stroke();
+  }
+  // Name
+  ctx.fillStyle = type==='NO' ? '#2563eb' : '#dc2626';
+  ctx.font = '500 11px Poppins, sans-serif'; ctx.textAlign='center';
+  ctx.fillText(name, x, y-18);
+}
+
+function drawCoil(ctx, x, y, name, color) {
+  ctx.strokeStyle = color;
+  ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.arc(x+18,y,14,0,Math.PI*2); ctx.stroke();
+  ctx.fillStyle = `${color}22`;
+  ctx.fill();
+  // Brackets
+  ctx.beginPath(); ctx.moveTo(x,y); ctx.lineTo(x+5,y); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(x+31,y); ctx.lineTo(x+40,y); ctx.stroke();
+  ctx.fillStyle = color;
+  ctx.font = '500 11px Poppins, sans-serif'; ctx.textAlign='center';
+  ctx.fillText(name, x+18, y+34);
+  ctx.fillStyle = '#94a3b8';
+  ctx.fillText('( )', x+18, y-22);
+}
+
+// ===================================================
+// FAULT SIMULATION
+// ===================================================
+function triggerFault(n) {
+  document.querySelectorAll('.fault-card').forEach(c=>c.classList.remove('active'));
+  document.getElementById('fc-'+n)?.classList.add('active');
+  const alarms = document.querySelectorAll('.alarm-item');
+  const faultMessages = {
+    1: ['FAULT: Over-Pressure! System shutdown','err', 0],
+    2: ['WARN: Slow flow — check filter/pump','warn', null],
+    3: ['FAULT: Position sensor fault — AI error','err', 3],
+    4: ['FAULT: Solenoid valve fault — no response','err', 4],
+    5: ['WARN: High oil temperature 83°C','warn', 2],
+    6: ['WARN: Internal cylinder leak detected','warn', null],
+  };
+  const [msg, type, alarmIdx] = faultMessages[n];
+  addLog(msg, type);
+  sim.faultActive = true;
+  if(alarmIdx !== null) {
+    alarms[alarmIdx]?.classList.remove('inactive-alarm');
+    alarms[alarmIdx]?.classList.add('active-alarm');
+    alarms[alarmIdx]?.querySelector('.alarm-led')?.classList.remove('off');
+    alarms[alarmIdx]?.querySelector('.alarm-led')?.classList.add('red');
+  }
+  if(n===1) { sim.pressure = 245; alarms[0].classList.add('active-alarm'); alarms[0].querySelector('.alarm-led').classList.add('red'); }
+  if(n===5) { sim.temp = 83; }
+}
+function clearAllFaults() {
+  sim.faultActive = false; sim.activeFaults = [];
+  document.querySelectorAll('.fault-card').forEach(c=>c.classList.remove('active'));
+  document.querySelectorAll('.alarm-item').forEach(a => {
+    a.classList.remove('active-alarm'); a.classList.add('inactive-alarm');
+    a.querySelector('.alarm-led')?.classList.remove('red');
+    a.querySelector('.alarm-led')?.classList.add('off');
+  });
+  addLog('All alarms cleared','ok');
+}
+function triggerAlarm(idx, active) {
+  const alarms = document.querySelectorAll('.alarm-item');
+  if(active) {
+    alarms[idx]?.classList.add('active-alarm');
+    alarms[idx]?.querySelector('.alarm-led')?.classList.add('red');
+  }
+}
+
+// ===================================================
+// QUIZ
+// ===================================================
+const questions = [
+  { q: "What law governs hydraulic pressure transmission in a confined fluid?", opts:["Newton's Third Law","Pascal's Law","Boyle's Law","Bernoulli's Principle"], ans:1, exp:"Pascal's Law states that pressure applied at any point in a confined fluid is transmitted equally in all directions." },
+  { q: "In a PLC, what does 'SOL-A' typically control in an extend sequence?", opts:["Return line valve","Cap-end solenoid for extending","Rod-end solenoid for retracting","Relief valve bypass"], ans:1, exp:"SOL-A (Solenoid A) shifts the DCV to route hydraulic flow to the cap end of the cylinder, causing extension." },
+  { q: "What is the purpose of a relief valve in a hydraulic system?", opts:["Increases system pressure","Measures flow rate","Limits maximum system pressure","Controls cylinder speed"], ans:2, exp:"A relief valve opens to bypass oil back to tank when pressure exceeds its set value, protecting the system from damage." },
+  { q: "What IEC 61131-3 language uses visual relay-contact symbols?", opts:["Structured Text","Function Block Diagram","Ladder Diagram","Sequential Function Chart"], ans:2, exp:"Ladder Diagram (LD) represents PLC logic using coil and contact symbols that resemble relay logic circuits." },
+  { q: "A cylinder that uses pressure on both sides for bidirectional motion is called:", opts:["Single-acting","Double-acting","Telescopic","Differential"], ans:1, exp:"A double-acting cylinder has hydraulic connections to both cap end and rod end, giving full powered motion in both directions." },
+  { q: "What happens in a PLC if both SOL-A and SOL-B are simultaneously energized?", opts:["Cylinder moves faster","Nothing — it's normal","A valve conflict fault occurs","Pressure increases"], ans:2, exp:"Simultaneous energization of both solenoids is a fault condition. PLCs must include interlocks to prevent this." },
+  { q: "Which formula correctly calculates hydraulic force output?", opts:["F = Flow × Velocity","F = Pressure ÷ Area","F = Pressure × Bore Area","F = Speed × Time"], ans:2, exp:"Force = Pressure × Area. With pressure in Pascals and area in m², the result is in Newtons." },
+  { q: "In a hydraulic circuit, the directional control valve (DCV) is responsible for:", opts:["Setting maximum pressure","Routing fluid flow direction","Measuring oil temperature","Filtering contamination"], ans:1, exp:"The DCV (Directional Control Valve) determines which port receives pressurized oil, controlling extend or retract movement." },
+];
+
+let quizState = {};
+function renderQuiz() {
+  const wrap = document.getElementById('quiz-container');
+  if(wrap.children.length > 0) return;
+  quizState = {};
+  wrap.innerHTML = questions.map((q,i) => `
+    <div class="quiz-question" id="qq-${i}">
+      <div class="q-num">QUESTION ${i+1} / ${questions.length}</div>
+      <div class="q-text">${q.q}</div>
+      <div class="options">
+        ${q.opts.map((o,j) => `
+          <label class="opt" id="opt-${i}-${j}">
+            <input type="radio" name="q${i}" value="${j}" onchange="selectOpt(${i},${j})">
+            <span class="opt-label">${o}</span>
+          </label>`).join('')}
+      </div>
+      <button class="check-btn" onclick="checkAnswer(${i})">Check Answer</button>
+      <div class="q-feedback" id="fb-${i}" style="display:none;"></div>
+    </div>
+  `).join('') + `<div class="score-banner" id="score-banner" style="display:none;">
+    <h2 id="score-val">0 / ${questions.length}</h2>
+    <p id="score-msg"></p>
+    <button class="reset-quiz-btn" onclick="resetQuiz()">↺ Retake Quiz</button>
+  </div>`;
+}
+
+function selectOpt(qi, oi) { quizState['sel-'+qi] = oi; }
+
+function checkAnswer(qi) {
+  const sel = quizState['sel-'+qi];
+  if(sel === undefined) return;
+  const q = questions[qi];
+  const correct = sel === q.ans;
+  quizState['done-'+qi] = true;
+  quizState['correct-'+qi] = correct;
+
+  for(let j=0;j<q.opts.length;j++) {
+    const el = document.getElementById(`opt-${qi}-${j}`);
+    if(j===q.ans) el.classList.add('correct');
+    else if(j===sel && !correct) el.classList.add('wrong');
+  }
+  const fb = document.getElementById('fb-'+qi);
+  fb.style.display='block';
+  fb.className = 'q-feedback ' + (correct?'correct':'wrong');
+  fb.innerHTML = (correct ? '✅ Correct! ' : '❌ Incorrect. ') + q.exp;
+
+  // Check if all done
+  if(questions.every((_,i) => quizState['done-'+i])) {
+    const score = questions.filter((_,i)=>quizState['correct-'+i]).length;
+    const banner = document.getElementById('score-banner');
+    document.getElementById('score-val').textContent = score + ' / ' + questions.length;
+    const pct = Math.round(score/questions.length*100);
+    document.getElementById('score-msg').textContent = pct>=80 ? '🏆 Excellent! You have strong knowledge of hydraulic PLC systems.' : pct>=60 ? '👍 Good work! Review the topics you missed.' : '📚 Keep studying — revisit the Learn and Simulation tabs.';
+    banner.style.display='block';
+    banner.scrollIntoView({behavior:'smooth'});
+  }
+}
+
+function resetQuiz() {
+  quizState = {};
+  document.getElementById('quiz-container').innerHTML = '';
+  renderQuiz();
+}
+
+// ===== INIT =====
+window.addEventListener('load', () => {
+  startSimLoop();
+  addLog('PLC Hydraulic Simulation ready — select Simulation tab to start');
+});
+</script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const fullscreen = document.getElementById('fullscreen');
+  const help = document.getElementById('help');
+  fullscreen?.addEventListener('click', async () => {
+    try {
+      if (document.fullscreenElement) await document.exitFullscreen();
+      else await document.documentElement.requestFullscreen();
+    } catch (_) {}
+  });
+    const backdrop = document.getElementById('guideBackdrop');
+  const dialog = backdrop?.querySelector('.guide-dialog');
+  const closeGuide = () => { if (!backdrop) return; backdrop.classList.remove('open'); backdrop.hidden = true; help?.focus(); };
+  help?.addEventListener('click', () => { if (!backdrop) return; backdrop.hidden = false; backdrop.classList.add('open'); dialog?.focus(); });
+  document.getElementById('guideClose')?.addEventListener('click', closeGuide);
+  document.getElementById('guideOk')?.addEventListener('click', closeGuide);
+  backdrop?.addEventListener('click', e => { if (e.target === backdrop) closeGuide(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && backdrop?.classList.contains('open')) closeGuide(); });
+});
+</script>
+<div class="guide-backdrop" id="guideBackdrop" hidden>
+  <section class="guide-dialog" role="dialog" aria-modal="true" aria-labelledby="guideTitle" tabindex="-1">
+    <div class="guide-heading"><h2 id="guideTitle">Hydraulic Actuator Simulation Guide</h2><button class="guide-close" id="guideClose" type="button" aria-label="Close guide">×</button></div>
+    <div class="guide-content">
+      <p>Use the simulation controls to operate and inspect the hydraulic actuator:</p>
+      <ul>
+        <li><strong>Extend / Retract:</strong> move the cylinder in either direction. The position, flow paths, and PLC indicators update as it moves.</li>
+        <li><strong>Hold:</strong> stop the actuator at its current position. Use <strong>Reset</strong> to return to the starting state.</li>
+        <li><strong>Pump and valve controls:</strong> switch system components and select a valve state to see how oil flow and actuator motion respond.</li>
+        <li><strong>Simulation display:</strong> follow the cylinder, pressure and temperature readings, alarms, and ladder logic while operating the system.</li>
+        <li><strong>Faults:</strong> choose a fault scenario to see its effect, then clear the alarms to resume normal operation.</li>
+        <li><strong>Fullscreen:</strong> use the ⛶ button in the header to expand or close the simulation view.</li>
+      </ul>
+    </div>
+    <button class="guide-ok" id="guideOk" type="button">Got it</button>
+  </section>
+</div>
+<style>
+#tour{position:fixed;inset:0;z-index:10000}
+#tour[hidden]{display:none!important}#tourShade{position:absolute;inset:0;background:transparent}
+#tourHole{position:fixed;border-radius:10px;box-shadow:0 0 0 9999px rgba(11,21,38,.62);border:2px solid #d8a51d;pointer-events:none;transition:all .22s;display:none}
+#tourCard{position:fixed;width:min(360px,calc(100vw - 20px));background:#fff;color:#334155;border-radius:11px;box-shadow:0 14px 40px #0006;overflow:hidden;font:400 14px/1.55 "Poppins",sans-serif}
+#tourCard .tour-title{background:#1b3b82;color:#fff;padding:12px 16px;font-weight:600;font-size:16px;border-bottom:3px solid #d8a51d}
+#tourCard .tour-body{padding:14px 16px;min-height:58px}#tourCard .tour-footer{display:flex;justify-content:space-between;align-items:center;padding:0 16px 14px;color:#64748b;font-size:13px}
+#tourCard .tour-buttons{display:flex;gap:6px}#tourCard button{font:500 13px "Poppins",sans-serif;padding:6px 10px;border:1px solid #cbd5e1;border-radius:6px;background:#f8fafc;color:#1e293b;cursor:pointer}#tourCard #tourNext{background:#1b3b82;color:#fff;border-color:#1b3b82}#tourCard button:disabled{opacity:.45;cursor:default}
+#helpDialog{width:min(560px,calc(100vw - 28px));max-height:85vh;padding:0;border:0;border-radius:10px;color:#374151;box-shadow:0 18px 52px #0005;font:400 14px/1.55 "Poppins",sans-serif}
+#helpDialog::backdrop{background:rgba(11,21,38,.62)}#helpDialog .dialog-title{display:flex;justify-content:space-between;align-items:center;background:#1b3b82;color:#fff;padding:12px 16px;font-size:16px;font-weight:600;border-bottom:3px solid #d8a51d}
+#helpDialog .dialog-title button{background:none;border:0;color:#fff;font-size:24px;cursor:pointer}#helpDialog .dialog-body{padding:14px 18px;overflow:auto}#helpDialog .dialog-body p{margin:0 0 12px}#helpDialog .dialog-body ol{padding-left:20px;margin:0}#helpDialog .dialog-body li{margin:8px 0}
+#tourStart{font:600 13px "Poppins",sans-serif;padding:8px 12px;border:1px solid #d8a51d;border-radius:6px;background:#fff;color:#1b3b82;cursor:pointer}
+/* Responsive layouts for narrow and wide viewports */
+html{min-width:320px}body{min-width:320px;width:100%;overflow-x:hidden}
+.tabs-nav{padding:0 clamp(8px,2vw,24px);gap:2px;flex-wrap:wrap}
+.tab-btn{flex:1 1 auto;padding:clamp(9px,1.2vw,12px) clamp(10px,1.6vw,20px);white-space:normal}
+.sim-layout{grid-template-columns:minmax(230px,.9fr) minmax(0,2fr) minmax(230px,.8fr);gap:clamp(10px,1.3vw,16px)}
+.canvas-wrap,.controls-panel,.metrics-panel{min-width:0}
+#hydraulicCanvas,#ladderCanvas{display:block;width:100%;max-width:100%;height:auto}
+.ladder-canvas-wrap{max-width:100%;overflow-x:auto}
+@media(max-width:1180px){.sim-layout{grid-template-columns:minmax(220px,.85fr) minmax(0,1.5fr)}.metrics-panel{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));align-items:start}.metrics-panel>.card{grid-column:1/-1}}
+@media(max-width:760px){.sim-layout{grid-template-columns:minmax(0,1fr)}.metrics-panel{grid-column:auto;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr))}.metrics-panel>.card{grid-column:1/-1}.tab-panel{padding:clamp(10px,3vw,20px)}.controls-panel{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));align-items:start}}
+@media(max-width:480px){header.simulation-header{height:auto;min-height:3.25rem;padding:6px 8px}.simulation-header .brand{gap:6px}.simulation-header .brand-logo{width:clamp(64px,20vw,96px);height:2.2rem}.simulation-header h1{font-size:clamp(.78rem,3.5vw,1rem);white-space:normal}.simulation-header .header-actions button{width:1.8rem;height:1.8rem}.tab-btn{font-size:11px;letter-spacing:.3px}.card,.canvas-wrap{padding:clamp(10px,3vw,18px)}}
+</style>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const byId = id => document.getElementById(id);
+  const help = byId('help'), helpDialog = byId('helpDialog');
+  const tour = byId('tour'), hole = byId('tourHole'), card = byId('tourCard');
+  let stepIndex = 0;
+  const steps = [
+    {tab:'sim',sel:null,title:'Welcome to the Hydraulic Actuator Simulation',body:'This short tour introduces the hydraulic system and its controls. Use Next and Back to move through the tour, or Skip to close it.'},
+    {tab:'sim',sel:'.controls-panel > .card:first-child',title:'PLC outputs and setpoints',body:'Switch the pump motor and solenoid valves, then adjust the system pressure setpoint and flow rate. These inputs control how the hydraulic circuit behaves.'},
+    {tab:'sim',sel:'.controls-panel > .card:nth-child(2)',title:'Actuator controls',body:'Use Extend and Retract to move the cylinder, Hold to stop it, and Reset to return the system to its initial state. Valve configuration and speed settings are available here too.'},
+    {tab:'sim',sel:'.canvas-wrap',title:'Hydraulic circuit',body:'Watch pressurized oil and return flow through the pump, directional valve, and cylinder as the actuator moves.'},
+    {tab:'sim',sel:'.metrics-panel',title:'Live readings and event log',body:'Track system pressure, cylinder position, flow, output force, oil temperature, and recent simulation events.'},
+    {tab:'ladder',sel:'#tab-ladder .ladder-canvas-wrap',title:'PLC ladder logic',body:'The ladder diagram shows the control logic for the pump, cylinder movement, limits, pressure alarm, and valve interlock.'},
+    {tab:'sim',sel:'#fullscreen',title:'Fullscreen',body:'Use the ⛶ button in the header to expand or close fullscreen.'},
+    {tab:'sim',sel:'#help',title:'Help',body:'Click ? any time to reopen the instructions and start this guided tour again.'}
+  ];
+  const showHelp = () => { if (!helpDialog.open) helpDialog.showModal(); };
+  const closeHelp = () => { if (helpDialog.open) helpDialog.close(); };
+  help?.addEventListener('click', showHelp);
+  byId('helpClose')?.addEventListener('click', closeHelp);
+  helpDialog?.addEventListener('click', e => { if (e.target === helpDialog) closeHelp(); });
+  function endTour(){ tour.hidden = true; }
+  function showStep(){
+    const step=steps[stepIndex];
+    if(typeof switchTab==='function' && step.tab) switchTab(step.tab);
+    const el=step.sel ? document.querySelector(step.sel) : null;
+    if(el){el.scrollIntoView({block:'nearest',behavior:'auto'});const r=el.getBoundingClientRect(),pad=6;Object.assign(hole.style,{left:(r.left-pad)+'px',top:(r.top-pad)+'px',width:(r.width+pad*2)+'px',height:(r.height+pad*2)+'px',display:'block'});}
+    else hole.style.display='none';
+    byId('tourTitle').textContent=step.title;byId('tourBody').textContent=step.body;byId('tourCount').textContent=(stepIndex+1)+' / '+steps.length;
+    byId('tourBack').disabled=stepIndex===0;byId('tourNext').textContent=stepIndex===steps.length-1?'Finish':'Next';
+    const w=Math.min(360,innerWidth-20),h=card.offsetHeight||190;let x=(innerWidth-w)/2,y=(innerHeight-h)/2;
+    if(el){const r=el.getBoundingClientRect();x=r.right+14;if(x+w>innerWidth-10)x=r.left-w-14;if(x<10){x=Math.max(10,Math.min(innerWidth-w-10,r.left));y=r.bottom+14;if(y+h>innerHeight-10)y=r.top-h-14;}else y=r.top;}
+    x=Math.max(10,Math.min(innerWidth-w-10,x));y=Math.max(10,Math.min(innerHeight-h-10,y));card.style.left=x+'px';card.style.top=y+'px';
+  }
+  function startTour(){closeHelp();stepIndex=0;tour.hidden=false;showStep();}
+  byId('tourStart')?.addEventListener('click',startTour);
+  byId('tourNext')?.addEventListener('click',()=>{if(stepIndex>=steps.length-1){endTour();return;}stepIndex++;showStep();});
+  byId('tourBack')?.addEventListener('click',()=>{if(stepIndex>0){stepIndex--;showStep();}});
+  byId('tourSkip')?.addEventListener('click',endTour);
+  addEventListener('resize',()=>{if(!tour.hidden)showStep();});
+  addEventListener('keydown',e=>{if(tour.hidden)return;if(e.key==='Escape')endTour();else if(e.key==='ArrowRight'||e.key==='Enter')byId('tourNext').click();else if(e.key==='ArrowLeft')byId('tourBack').click();},true);
+});
+</script>
+<div id="tour" hidden><div id="tourShade"></div><div id="tourHole"></div><div id="tourCard" role="dialog" aria-live="polite"><div class="tour-title" id="tourTitle"></div><div class="tour-body" id="tourBody"></div><div class="tour-footer"><span id="tourCount"></span><span class="tour-buttons"><button id="tourSkip" type="button">Skip</button><button id="tourBack" type="button">Back</button><button id="tourNext" type="button">Next</button></span></div></div></div>
+<dialog id="helpDialog"><div class="dialog-title">Hydraulic Actuator PLC Simulation<button id="helpClose" type="button" aria-label="Close help">×</button></div><div class="dialog-body"><p><button id="tourStart" type="button">▶ Start the guided tour</button> &nbsp;New here? The tour introduces the controls and simulation displays.</p><ol><li><b>PLC outputs and setpoints:</b> switch the pump and solenoid valves, and adjust pressure and flow settings.</li><li><b>Actuator controls:</b> extend, retract, hold, or reset the cylinder and select valve configuration.</li><li><b>Hydraulic circuit:</b> watch the oil flow paths and actuator as the system runs.</li><li><b>Live readings:</b> monitor pressure, position, flow, force, temperature, and event log.</li><li><b>Ladder logic and PLC code:</b> inspect the control sequence and its program representation.</li><li><b>Fullscreen:</b> the ⛶ button expands or closes the simulation view.</li></ol></div></dialog>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
