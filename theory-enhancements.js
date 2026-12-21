@@ -40,7 +40,8 @@
 
     initProgressBar();
     initImageLightbox();
-    if (!prefersReducedMotion) initScrollReveal(sections);
+    if (prefersReducedMotion) sections.forEach(el => el.classList.add('reveal-on-scroll', 'revealed'));
+    else initScrollReveal(sections);
     listenForReadCelebration();
 
     // ── Dark mode toggle, injected next to the logo ──────────
@@ -295,18 +296,34 @@ function initProgressBar() {
     // ── Gentle fade-up as each section enters the viewport ──
     function initScrollReveal(sectionEls) {
         if (!sectionEls.length) return;
+        const reveal = el => el.classList.add('reveal-on-scroll', 'revealed');
         sectionEls.forEach(el => el.classList.add('reveal-on-scroll'));
+
+        // Keep lesson content visible in older browsers and when the observer
+        // cannot calculate an intersection (for example during late layout shifts).
+        if (!('IntersectionObserver' in window)) {
+            sectionEls.forEach(reveal);
+            return;
+        }
 
         const observer = new IntersectionObserver(entries => {
             entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('revealed');
+                if (entry.isIntersecting || entry.intersectionRatio > 0) {
+                    reveal(entry.target);
                     observer.unobserve(entry.target);
                 }
             });
-        }, { threshold: 0.08, rootMargin: '0px 0px -60px 0px' });
+        }, { threshold: 0, rootMargin: '0px 0px 120px 0px' });
 
         sectionEls.forEach(el => observer.observe(el));
+
+        // Fail open: a missed observer callback must never leave lesson text hidden.
+        window.setTimeout(() => {
+            sectionEls.forEach(el => {
+                if (el.isConnected && !el.classList.contains('revealed')) reveal(el);
+            });
+            observer.disconnect();
+        }, 2500);
     }
 
     // ── Click any diagram to view it larger ──
@@ -392,3 +409,5 @@ function initProgressBar() {
         return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     }
 })();
+
+
