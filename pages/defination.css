@@ -124,7 +124,22 @@ header {
 
 .logo-container:hover { opacity: 0.85; }
 
-.logo-container img { height: calc(3.125 * var(--u)); width: auto; max-width: none; flex-shrink: 0; object-fit: contain; display: block; margin: 0; }
+/* Logo: assets/Scientech logo-2.png is 1199x629 but the artwork only
+   fills 1075x232 of it (about 200px of empty transparent space above
+   and below), so at header height it looked tiny. The image is shown
+   at its natural proportion, scaled so the ARTWORK is as big as the
+   logo in the simulations, and the empty margins are trimmed with
+   negative margins (clipped by .logo-container). */
+.logo-container { overflow: hidden; }
+.logo-container img {
+    height: calc(6.5 * var(--u));      /* artwork = 6.5 * 232/629 = 2.4 u high, ~11.1 u wide */
+    width: auto;
+    max-width: none;
+    flex-shrink: 0;
+    object-fit: contain;
+    display: block;
+    margin: 0 calc(-0.63 * var(--u)) 0 calc(-0.65 * var(--u));
+}
 .logo-container i { font-size: 1.4rem; color: #ffffff; }
 
 /* Wraps .logo-container + the theme toggle side by side - injected

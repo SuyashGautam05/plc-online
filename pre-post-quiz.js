@@ -100,7 +100,7 @@
             .ppq-header-btn {
                 display: inline-flex; align-items: center; gap: 6px;
                 padding: 8px 16px; border-radius: 20px; border: none;
-                font-family: Georgia, 'Times New Roman', serif; font-size: 0.82rem; font-weight: 700;
+                font-family: 'Poppins', sans-serif; font-size: 0.82rem; font-weight: 700;
                 cursor: pointer; transition: all 0.2s; white-space: nowrap;
                 background: ${NAVY}; color: #fff;
             }
@@ -114,7 +114,7 @@
                 background: rgba(15, 23, 42, 0.72);
                 display: flex; align-items: center; justify-content: center;
                 padding: 24px;
-                font-family: Georgia, 'Times New Roman', serif;
+                font-family: 'Poppins', sans-serif;
             }
             .ppq-card {
                 background: #ffffff; border-radius: 14px;
@@ -197,7 +197,7 @@
             .ppq-toast {
                 position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(20px);
                 background: #212529; color: #fff; padding: 12px 20px; border-radius: 8px;
-                font-family: Georgia, serif; font-size: 0.88rem; z-index: 999995;
+                font-family: 'Poppins', sans-serif; font-size: 0.88rem; z-index: 999995;
                 opacity: 0; transition: all 0.3s; pointer-events: none; max-width: 90vw; text-align: center;
             }
             .ppq-toast.ppq-show { opacity: 1; transform: translateX(-50%) translateY(0); }
