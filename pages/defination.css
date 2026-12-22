@@ -78,7 +78,7 @@ body {
 ::-webkit-scrollbar-thumb { background: var(--border-color); border-radius: var(--r-pill); border: 3px solid var(--primary-color); }
 ::-webkit-scrollbar-thumb:hover { background: var(--accent-color); }
 
-img { width: 100%; height: auto; display: block; }
+img { max-width: 100%; height: auto; display: block; }
 
 /* Wide - this is the "use complete space" change. 1100px -> 1400px. */
 .container {
@@ -636,16 +636,6 @@ main {
     border-radius: 3px;
 }
 
-.theory-section ul li img, .theory-section ol li img {
-    max-width: 100%; width: 100%; height: auto;
-    margin: 16px 0;
-    border-radius: var(--r-2);
-    border: 1px solid var(--border-color);
-    box-shadow: var(--shadow);
-    transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease);
-}
-.theory-section ol li img { width: min(320px, 100%); height: auto; }
-
 .theory-section ul ul, .theory-section ol ol,
 .theory-section ul ol, .theory-section ol ul {
     margin-left: clamp(18px, 2.5vw, 28px);
@@ -653,22 +643,36 @@ main {
 }
 .theory-section li > ul, .theory-section li > ol { margin-top: 10px; }
 
-.theory-section > img {
-    border-radius: var(--r-2);
-    border: 1px solid var(--border-color);
-    box-shadow: var(--shadow);
-    margin: 22px 0 30px;
-    width: 100%;
-    max-width: 100%;
-    height: auto;
+/* ============================================================
+   THEORY IMAGES - one rule for every image in a lesson.
+   Why a catch-all: theory-enhancements.js wraps each h2 into a
+   <section class="lesson-section">, and some pages put <img>
+   directly inside <ul>/<ol>, so ".theory-section > img" and
+   ".theory-section ul li img" never matched most images.
+   - width:auto + max-width -> never stretched, never upscaled
+   - height:auto            -> aspect ratio always kept
+   - object-fit:contain     -> safe even if a width/height
+                               attribute is ever added
+   - !important only where old inline styles (width:528px,
+     margin-left:30px, height:672px ...) are still in the HTML
+   ============================================================ */
+.theory-section img {
+    display: block;
+    width: auto !important;
+    height: auto !important;
+    max-width: min(100%, 72rem) !important;
+    margin: clamp(14px, 2vw, 26px) auto !important;
+    padding: 0 !important;
+    align-self: auto !important;
     object-fit: contain;
+    background: var(--white);
+    border: 1px solid var(--border-color) !important;
+    border-radius: var(--r-2) !important;
+    box-shadow: var(--shadow);
     transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease);
-    padding: 30px;
 }
 
-.theory-section > img:hover,
-.theory-section ul li img:hover,
-.theory-section ol li img:hover {
+.theory-section img:hover {
     transform: translateY(-3px);
     box-shadow: var(--shadow-lg);
 }
@@ -902,8 +906,11 @@ footer { text-align: center; padding: 24px 0; margin-top: 40px; border-top: 1px 
 }
 #img-lightbox.open { display: flex; }
 #img-lightbox img {
+    width: auto;
+    height: auto;
     max-width: 90vw;
     max-height: 90vh;
+    object-fit: contain;
     border-radius: var(--r-2);
     box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
     cursor: default;
