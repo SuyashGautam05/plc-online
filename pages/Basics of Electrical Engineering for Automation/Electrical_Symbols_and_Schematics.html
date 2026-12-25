@@ -9,6 +9,17 @@
     <title>PLC Software</title>
     <link rel="stylesheet" href="../defination.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Electrical symbol SVGs (inline) */
+        .es-sym{display:block;width:100%;max-width:28rem;height:auto;margin:clamp(14px,2vw,26px) auto;background:#fff;border:1px solid var(--border-color,#d1d5db);border-radius:var(--r-2,12px);box-shadow:var(--shadow,0 2px 8px rgba(0,0,0,.08))}
+        .es-sym.es-wide{max-width:40rem}
+        .es-sym .l,.es-sym .lg{fill:none;stroke:#173681;stroke-width:6;stroke-linecap:round;stroke-linejoin:round}
+        .es-sym .lg{stroke:#e1ac3d}
+        .es-sym .f{fill:#173681;stroke:none}
+        .es-sym .fg{fill:#e1ac3d;stroke:none}
+        .es-sym .t{font-family:'Poppins',sans-serif;font-weight:600;font-size:28px;fill:#173681}
+        .es-sym .gd{fill:#b8851c}
+    </style>
 </head>
 
 <body>
@@ -59,87 +70,68 @@
                         <li><b>Power & Ground</b>
                             <ul>
                                 <li><b>Battery: </b> long and short parallel lines</li>
-                                    <img src="../../assets/Battery.png" alt="Battery Symbol"
-                                        style="border-radius: 20px;margin-left: 137px;margin-bottom: 30px;border: 2px solid black; margin-top: 20px;">
+                                    <svg class="es-sym" viewBox="0 0 480 280" role="img" aria-label="Battery symbol"><path class="l" d="M70,140H190"/><path class="l" d="M190,65V215"/><path class="l" d="M225,105V175"/><path class="l" d="M260,65V215"/><path class="l" d="M295,105V175"/><path class="l" d="M295,140H410"/></svg>
                                 <li><b>AC source: </b> circle with a sine wave (~)</li>
-                                    <img src="../../assets/AC source.png" alt="AC source Symbol"
-                                        style="border-radius: 20px;margin-left: 137px;margin-bottom: 30px;border: 2px solid black; margin-top: 20px;">
+                                    <svg class="es-sym" viewBox="0 0 480 280" role="img" aria-label="AC source symbol"><circle cx="70" cy="140" r="10" fill="#fff" stroke="#173681" stroke-width="5"/><circle cx="410" cy="140" r="10" fill="#fff" stroke="#173681" stroke-width="5"/><path class="l" d="M80,140H170"/><path class="l" d="M310,140H400"/><circle class="l" cx="240" cy="140" r="70"/><path class="lg" d="M195,140C205,95 228,95 240,140C252,185 275,185 285,140"/></svg>
                                 <li><b>Ground (earth): </b> three descending horizontal lines</li>
-                                    <img src="../../assets/Ground.png" alt="Ground Symbol"
-                                        style="border-radius: 20px;margin-left: 137px;margin-bottom: 30px;border: 2px solid black; margin-top: 20px;">
+                                    <svg class="es-sym" viewBox="0 0 480 280" role="img" aria-label="Ground (earth) symbol"><circle class="l" cx="240" cy="140" r="120"/><path class="l" d="M240,50V145"/><path class="l" d="M160,145H320"/><path class="l" d="M185,175H295"/><path class="l" d="M210,205H270"/></svg>
                                 <li><b>Chassis ground: </b> angled lines under a point</li>
-                                    <img src="../../assets/Chassis ground.png" alt="Chassis ground Symbol"
-                                        style="border-radius: 20px;margin-left: 137px;margin-bottom: 30px;border: 2px solid black; margin-top: 20px;">
+                                    <svg class="es-sym" viewBox="0 0 480 280" role="img" aria-label="Chassis ground symbol"><path class="l" d="M240,45V125"/><path class="l" d="M145,125H335"/><path class="l" d="M190,125L155,200"/><path class="l" d="M245,125L210,200"/><path class="l" d="M300,125L265,200"/></svg>
                             </ul>
                         </li>
 
                         <li><b>Passive Components</b>
                             <ul>
                                 <li><b>Resistor: </b> zigzag line (US) or rectangle (IEC)</li>
-                                    <img src="../../assets/Resistor.png" alt="Resistor Symbol"
-                                        style="border-radius: 20px;margin-bottom: 30px;margin-left: 137px;border: 2px solid black; margin-top: 20px;">
+                                    <svg class="es-sym" viewBox="0 0 480 280" role="img" aria-label="Resistor symbol"><path class="l" d="M60,140H130L152,90L190,190L228,90L266,190L304,90L330,140H420"/></svg>
                                 <li><b>Variable resistor / Potentiometer: </b> resistor with an arrow</li>
-                                    <img src="../../assets/Variable resistor_Potentiometer.png" alt="Variable resistor_Potentiometer Symbol"
-                                        style="border-radius: 20px;margin-bottom: 30px;margin-left: 137px;border: 2px solid black; margin-top: 20px;">
+                                    <svg class="es-sym" viewBox="0 0 480 280" role="img" aria-label="Variable resistor / potentiometer symbol"><circle cx="60" cy="95" r="10" fill="#fff" stroke="#173681" stroke-width="5"/><circle cx="420" cy="95" r="10" fill="#fff" stroke="#173681" stroke-width="5"/><circle cx="236" cy="250" r="10" fill="#fff" stroke="#b8851c" stroke-width="5"/><path class="l" d="M70,95H122L144,45L178,140L212,45L246,140L280,45L304,95H410"/><path class="lg" d="M236,240V172"/><polygon class="fg" points="236,148 219,180 253,180"/></svg>
                                 <li><b>Capacitor: </b>
-                                    <img src="../../assets/Capacitor.png" alt="Capacitor Symbol"
-                                        style="border-radius: 20px;margin-bottom: 30px;margin-left: 137px;border: 2px solid black; margin-top: 20px;">
+                                    <svg class="es-sym" viewBox="0 0 480 280" role="img" aria-label="Polarized and non-polarized capacitor symbols"><path class="l" d="M130,40V118"/><path class="l" d="M75,118H185"/><path class="l" d="M78,170Q130,128 182,170"/><path class="l" d="M130,150V240"/><path class="lg" d="M62,82H98M80,64V100"/><path class="l" d="M350,40V118"/><path class="l" d="M290,118H410"/><path class="l" d="M290,162H410"/><path class="l" d="M350,162V240"/></svg>
                                     <ul>
                                         <li>Non-polarized: two equal parallel lines</li>
                                         <li>Polarized: one straight line, one curved</li>
                                     </ul>
                                 </li>
                                 <li><b>Inductor: </b> coiled loops</li>
-                                <img src="../../assets/Inductor.png" alt="Inductor Symbol"
-                                        style="border-radius: 20px;margin-bottom: 30px;margin-left: 137px;border: 2px solid black; margin-top: 20px;">
+                                <svg class="es-sym" viewBox="0 0 480 280" role="img" aria-label="Inductor symbol"><circle cx="60" cy="150" r="10" fill="#fff" stroke="#173681" stroke-width="5"/><circle cx="420" cy="150" r="10" fill="#fff" stroke="#173681" stroke-width="5"/><path class="l" d="M70,150H125"/><path class="l" d="M125,150C125,60 180,60 180,150"/><path class="l" d="M180,150C180,60 235,60 235,150"/><path class="l" d="M235,150C235,60 290,60 290,150"/><path class="l" d="M290,150C290,60 345,60 345,150"/><path class="l" d="M345,150H410"/></svg>
                             </ul>
                         </li>
 
                         <li><b>Switches & Protection</b>
                             <ul>
                                 <li><b>Switch (SPST): </b> break in a line with a lever</li>
-                                <img src="../../assets/Switch.png" alt="Switch Symbol"
-                                    style="border-radius: 20px;margin-bottom: 30px;margin-left: 137px;border: 2px solid black; margin-top: 20px;">
+                                <svg class="es-sym" viewBox="0 0 480 280" role="img" aria-label="SPST switch symbol"><circle cx="200" cy="170" r="14" fill="#fff" stroke="#173681" stroke-width="5"/><circle cx="305" cy="170" r="14" fill="#fff" stroke="#173681" stroke-width="5"/><path class="l" d="M60,170H186"/><path class="l" d="M319,170H420"/><path class="lg" d="M296,160L185,92"/></svg>
                                 <li><b>Push button: </b> momentary switch symbol</li>
-                                <img src="../../assets/Push button.png" alt="Push button Symbol"
-                                    style="border-radius: 20px;margin-bottom: 30px;margin-left: 137px;border: 2px solid black; margin-top: 20px;">
+                                <svg class="es-sym" viewBox="0 0 480 280" role="img" aria-label="Push button symbols"><path class="l" d="M80,115H141"/><circle cx="150" cy="115" r="9" fill="#fff" stroke="#173681" stroke-width="5"/><circle cx="330" cy="115" r="9" fill="#fff" stroke="#173681" stroke-width="5"/><path class="l" d="M339,115H400"/><path class="l" d="M140,82H340"/><path class="lg" d="M240,82V35"/><path class="l" d="M80,225H141"/><circle cx="150" cy="225" r="9" fill="#fff" stroke="#173681" stroke-width="5"/><circle cx="330" cy="225" r="9" fill="#fff" stroke="#173681" stroke-width="5"/><path class="l" d="M339,225H400"/><path class="l" d="M141,240H339"/><path class="lg" d="M240,240V190"/></svg>
                                 <li><b>Fuse: </b> small rectangle or curved line</li>
-                                <img src="../../assets/Fuse.png" alt="Fuse Symbol"
-                                    style="border-radius: 20px;margin-bottom: 30px;margin-left: 137px;border: 2px solid black; margin-top: 20px;">
+                                <svg class="es-sym" viewBox="0 0 480 280" role="img" aria-label="Fuse symbol"><path class="l" d="M50,140H430"/><rect class="l" x="130" y="95" width="220" height="90" fill="#fff"/><path class="l" d="M50,140H130"/><path class="l" d="M350,140H430"/><path class="lg" d="M130,140H350"/><path class="l" d="M155,95V185"/><path class="l" d="M325,95V185"/></svg>
                                 <li><b>Circuit breaker: </b> switch-like with protection marking</li>
-                                <img src="../../assets/Circuit breaker.png" alt="Circuit breaker Symbol"
-                                    style="border-radius: 20px;margin-bottom: 30px;margin-left: 137px;border: 2px solid black; margin-top: 20px;">
+                                <svg class="es-sym" viewBox="0 0 480 280" role="img" aria-label="Circuit breaker symbol"><path class="l" d="M150,35V78"/><path class="l" d="M150,78Q184,101 150,124"/><path class="l" d="M150,140V172H176V204H150V245"/><path class="l" d="M240,35V78"/><path class="l" d="M240,78Q274,101 240,124"/><path class="l" d="M240,140V172H266V204H240V245"/><path class="l" d="M330,35V78"/><path class="l" d="M330,78Q364,101 330,124"/><path class="l" d="M330,140V172H356V204H330V245"/><path class="lg" d="M180,101H210"/><path class="lg" d="M270,101H300"/></svg>
                             </ul>
                         </li>
 
                         <li><b>Active Components</b>
                             <ul>
                                 <li><b>Diode: </b> Triangle pointing to a line</li>
-                                <img src="../../assets/Diode.png" alt="Diode Symbol"
-                                    style="border-radius: 20px;margin-bottom: 30px;margin-left: 137px;border: 2px solid black; margin-top: 20px;">
+                                <svg class="es-sym" viewBox="0 0 480 280" role="img" aria-label="Diode symbol"><circle cx="60" cy="140" r="11" fill="#173681"/><circle cx="420" cy="140" r="11" fill="#173681"/><path class="l" d="M60,140H190"/><path class="l" d="M190,65V215L310,140Z"/><path class="l" d="M310,65V215"/><path class="l" d="M310,140H420"/></svg>
                                 <li><b>LED: </b> Diode with arrows pointing outward</li>
-                                <img src="../../assets/LED.png" alt="LED Symbol"
-                                    style="border-radius: 20px;margin-bottom: 30px;margin-left: 137px;border: 2px solid black; margin-top: 20px;">
+                                <svg class="es-sym" viewBox="0 0 480 280" role="img" aria-label="LED symbol"><path class="l" d="M70,160H175"/><path class="l" d="M175,95V225L275,160Z"/><path class="l" d="M275,95V225"/><path class="l" d="M275,160H410"/><path class="lg" d="M215,90 L249.3,51.9"/><polygon class="fg" points="260,40 254.6,56.7 243.9,47.1"/><path class="lg" d="M255,100 L289.3,61.9"/><polygon class="fg" points="300,50 294.6,66.7 283.9,57.1"/></svg>
                                 <li><b>Transistor (BJT): </b> NPN or PNP with arrow</li>
-                                <img src="../../assets/Transistor_2.png" alt="Transistor Symbol"
-                                    style="border-radius: 20px;margin-left: 137px;margin-bottom: 30px;border: 2px solid black; margin-top: 20px;">
+                                <svg class="es-sym es-wide" viewBox="0 0 700 390" role="img" aria-label="PNP and NPN transistor symbols"><circle class="l" cx="225" cy="155" r="72"/><path class="l" d="M110,155H193"/><rect class="f" x="187" y="117" width="12" height="76"/><path class="l" d="M199,135L253,101V50"/><path class="l" d="M199,175L253,209V260"/><polygon class="fg" points="205.8,179.3 225.7,207.7 240.0,184.9"/><text class="t" x="103" y="165" text-anchor="end">Base</text><text class="t" x="253" y="39" text-anchor="middle">Collector</text><text class="t" x="253" y="301" text-anchor="middle">Emitter</text><text class="t" x="253" y="351" text-anchor="middle"><tspan class="gd">P</tspan>-n-<tspan class="gd">P</tspan></text><circle class="l" cx="525" cy="155" r="72"/><path class="l" d="M410,155H493"/><rect class="f" x="487" y="117" width="12" height="76"/><path class="l" d="M499,135L553,101V50"/><path class="l" d="M499,175L553,209V260"/><polygon class="fg" points="550.5,207.4 516.2,201.7 530.5,179.0"/><text class="t" x="403" y="165" text-anchor="end">Base</text><text class="t" x="553" y="39" text-anchor="middle">Collector</text><text class="t" x="553" y="301" text-anchor="middle">Emitter</text><text class="t" x="553" y="351" text-anchor="middle">n-<tspan class="gd">P</tspan>-n</text></svg>
                                 <li><b>Operational amplifier (Op-Amp): </b> Triangle with + and - inputs</li>
-                                <img src="../../assets/Operational amplifier.png" alt="Operational amplifier Symbol"
-                                    style="border-radius: 20px;margin-bottom: 30px;margin-left: 137px;border: 2px solid black; margin-top: 20px;">
+                                <svg class="es-sym" viewBox="0 0 480 280" role="img" aria-label="Operational amplifier symbol"><path class="l" d="M50,85H125"/><path class="l" d="M50,195H125"/><path class="l" d="M125,40V240L350,140Z"/><path class="l" d="M350,140H430"/><path class="lg" d="M148,98H174M161,85V111"/><path class="lg" d="M148,206H174"/><text class="t" x="392" y="118" text-anchor="middle">Vout</text></svg>
                             </ul>
                         </li>
 
                         <li><b>Loads & Outputs</b>
                             <ul>
                                 <li><b>Lamp/ Bulb: </b>  Circle with filament cross</li>
-                                <img src="../../assets/Lamp_Bulb.png" alt="Lamp_Bulb Symbol"
-                                    style="border-radius: 20px;margin-bottom: 30px;margin-left: 137px;border: 2px solid black; margin-top: 20px;">
+                                <svg class="es-sym" viewBox="0 0 480 280" role="img" aria-label="Lamp / bulb symbol"><path class="l" d="M70,140H174"/><path class="l" d="M306,140H410"/><circle class="l" cx="240" cy="140" r="66"/><path class="l" d="M193,93L287,187"/><path class="l" d="M287,93L193,187"/></svg>
                                 <li><b>Motor: </b> Circle with “M”</li>
-                                <img src="../../assets/Motor.png" alt="Motor Symbol"
-                                    style="border-radius: 20px;margin-left: 137px;margin-bottom: 30px;border: 2px solid black; margin-top: 20px;">
+                                <svg class="es-sym" viewBox="0 0 480 280" role="img" aria-label="Motor symbol"><path class="l" d="M60,140H150"/><path class="l" d="M330,140H420"/><circle class="l" cx="240" cy="140" r="90"/><text x="240" y="172" text-anchor="middle" style="font-size:96px;font-weight:600;font-family:'Poppins',sans-serif;fill:#173681">M</text><path class="lg" d="M200,198H280"/></svg>
                                 <li><b>Relay: </b> Coil symbol + switch contacts</li>
-                                <img src="../../assets/Relay_2.png" alt="Relay_2 Symbol"
-                                    style="border-radius: 20px;margin-left: 137px;margin-bottom: 30px;border: 2px solid black; margin-top: 20px;">
+                                <svg class="es-sym" viewBox="0 0 480 280" role="img" aria-label="Relay symbol"><circle cx="105" cy="35" r="10" fill="#fff" stroke="#173681" stroke-width="5"/><path class="l" d="M105,45V75"/><path class="l" d="M105,75C150,75 150,103 105,103"/><path class="l" d="M105,103C150,103 150,131 105,131"/><path class="l" d="M105,131C150,131 150,159 105,159"/><path class="l" d="M105,159C150,159 150,187 105,187"/><path class="l" d="M105,187C150,187 150,215 105,215"/><path class="l" d="M105,215V245"/><circle cx="105" cy="255" r="10" fill="#fff" stroke="#173681" stroke-width="5"/><path class="l" d="M160,70V220"/><path class="l" d="M174,70V220"/><path class="l" d="M188,70V220"/><path class="l" d="M245,255V80H282"/><polygon class="f" points="292,80 270,69 270,91"/><path class="l" d="M385,255V80H348"/><polygon class="f" points="338,80 360,69 360,91"/><path class="lg" d="M315,170L300,92"/><circle cx="315" cy="170" r="10" fill="#fff" stroke="#173681" stroke-width="5"/><path class="l" d="M315,180V245"/><circle cx="315" cy="255" r="10" fill="#fff" stroke="#173681" stroke-width="5"/></svg>
                             </ul>
                         </li>
                     </ol>
