@@ -9,6 +9,10 @@
     <title>PLC Software</title>
     <link rel="stylesheet" href="../defination.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .theory-section svg.sw{display:block;width:100%;max-width:min(100%,72rem);height:auto;margin:clamp(14px,2vw,26px) auto;background:#fff;border:1px solid var(--border-color);border-radius:var(--r-2);box-shadow:var(--shadow)}
+        .theory-section svg.sw text{font-family:'Poppins',sans-serif}
+    </style>
 </head>
 
 <body>
@@ -37,6 +41,7 @@
                         An actuator is a device that converts electrical, pneumatic, or hydraulic energy into physical
                         movement or mechanical action.
                     </p>
+                    <img src="../../assets/What is actuator_.png" alt="What is an actuator: types and example of a PLC controlling a pneumatic actuator">
                     <h2>Functional Block diagram of Actuator</h2>
                     <p>Typically, an actuator consists of: </p>
                     <ul>
@@ -55,16 +60,15 @@
                             actuator is called the load. Characteristics like Force/Torque and Speed are carefully tuned
                             before interfacing an actuator with the load.</li>
                     </ul>
-                    <img style="margin-left: 20px; border: 2px solid black; margin-bottom: 30px; align-self: center;height: auto; width: 528px;border-radius: 20px;"
-                        src="../../assets/Functional Block diagram of Actuator.png" alt="Functional Block diagram of Actuator Illustration">
+                    <svg class="sw" style="max-width:min(100%,860px)" viewBox="0 0 860 640" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Functional block diagram of an actuator: energy source, power converter inside the actuator, load, controller and feedback"><rect x="0" y="0" width="860" height="640" fill="#fff"/><rect x="40" y="30" width="330" height="90" rx="14" fill="#fff" stroke="#173681" stroke-width="4"/><polygon points="78,48 100,48 92,72 108,72 80,108 86,82 70,82" fill="#e1ac3d"/><text x="125" y="86" style="font-family:'Poppins',sans-serif" font-size="30" font-weight="700" fill="#173681">Energy Source</text><line x1="205" y1="125" x2="205.0" y2="171.0" stroke="#173681" stroke-width="6"/><polygon points="205.0,185.0 195.5,165.2 214.5,165.2" fill="#173681"/><rect x="40" y="195" width="470" height="290" rx="6" fill="#f4f6fb" stroke="#173681" stroke-width="8"/><rect x="90" y="250" width="270" height="110" rx="14" fill="#fff" stroke="#e1ac3d" stroke-width="4"/><g fill="none" stroke="#e1ac3d" stroke-width="6" stroke-linecap="round"><path d="M118 290a24 24 0 0 1 44-6"/><path d="M162 284l1 -16m-1 16l-16 -1"/><path d="M162 322a24 24 0 0 1 -44 6"/><path d="M118 328l-1 16m1 -16l16 1"/></g><text x="185" y="300" style="font-family:'Poppins',sans-serif" font-size="28" font-weight="700" fill="#173681">Power</text><text x="185" y="334" style="font-family:'Poppins',sans-serif" font-size="28" font-weight="700" fill="#173681">Converter</text><text x="490" y="470" text-anchor="end" style="font-family:'Poppins',sans-serif" font-size="30" font-weight="700" fill="#173681">Actuator</text><line x1="520" y1="340" x2="576.0" y2="340.0" stroke="#e1ac3d" stroke-width="7"/><polygon points="590.0,340.0 570.2,349.5 570.2,330.5" fill="#e1ac3d"/><rect x="600" y="270" width="230" height="140" rx="14" fill="#fff" stroke="#173681" stroke-width="4"/><g fill="#173681"><circle cx="655" cy="355" r="22"/><circle cx="696" cy="318" r="13"/></g><g stroke="#173681" stroke-width="8" stroke-dasharray="7 7" fill="none"><circle cx="655" cy="355" r="30"/><circle cx="696" cy="318" r="19"/></g><circle cx="655" cy="355" r="9" fill="#fff"/><circle cx="696" cy="318" r="6" fill="#fff"/><text x="735" y="350" style="font-family:'Poppins',sans-serif" font-size="30" font-weight="700" fill="#173681">Load</text><polyline points="715,412 715,560 400,560" fill="none" stroke="#173681" stroke-width="5"/><line x1="420" y1="560" x2="374.0" y2="560.0" stroke="#173681" stroke-width="5"/><polygon points="360.0,560.0 379.8,550.5 379.8,569.5" fill="#173681"/><text x="560" y="535" text-anchor="middle" style="font-family:'Poppins',sans-serif" font-size="30" font-weight="700" fill="#173681">Feedback</text><rect x="40" y="510" width="320" height="100" rx="14" fill="#fff" stroke="#173681" stroke-width="4"/><rect x="64" y="535" width="50" height="50" rx="6" fill="#173681"/><rect x="78" y="549" width="22" height="22" fill="#fff"/><g stroke="#173681" stroke-width="4"><line x1="74" y1="528" x2="74" y2="535"/><line x1="74" y1="585" x2="74" y2="592"/><line x1="89" y1="528" x2="89" y2="535"/><line x1="89" y1="585" x2="89" y2="592"/><line x1="104" y1="528" x2="104" y2="535"/><line x1="104" y1="585" x2="104" y2="592"/></g><text x="130" y="571" style="font-family:'Poppins',sans-serif" font-size="30" font-weight="700" fill="#173681">Controller</text><line x1="205" y1="505" x2="205.0" y2="469.0" stroke="#e1ac3d" stroke-width="7"/><polygon points="205.0,455.0 214.5,474.8 195.5,474.8" fill="#e1ac3d"/></svg>
+                    <img src="../../assets/Functional Block diagram of Actuator_.png" alt="Functional block diagram of an actuator">
                     <h2>Example:</h2>
                     <ul>
                         <li>An electric motor opens a door.</li>
                         <li>A solenoid valve controls water flow.</li>
                         <li>A hydraulic actuator lifts heavy loads.</li>
                     </ul>
-                    <img style="margin-left: 20px; border: 2px solid black;margin-bottom: 30px;  align-self: center;height: auto; width: auto;border-radius: 20px;"
-                        src="../../assets/actuator example.gif" alt="Actuator Example Illustration">
+                    <svg class="sw" style="max-width:min(100%,620px)" viewBox="0 0 640 520" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Actuator example: an electric motor with a belt drive opens a door"><rect width="640" height="520" fill="#fff"/><polygon points="330,70 130,150 330,230 530,150" fill="#eef0f6" stroke="#173681" stroke-width="4" stroke-linejoin="round"/><polygon points="130,150 330,230 330,430 130,350" fill="#c9d0e2" stroke="#173681" stroke-width="4" stroke-linejoin="round"/><polygon points="330,230 530,150 530,350 330,430" fill="#dde2ee" stroke="#173681" stroke-width="4" stroke-linejoin="round"/><polygon points="152,171 308,233 308,405 152,343" fill="#5c6785"/><polygon points="152,171 308,233 308,260 152,198" fill="#4a5473"/><polygon points="130,350 330,430 330,444 130,364" fill="#b8852a"/><polygon points="130,350 330,430 210,478 10,398" fill="#e1ac3d" stroke="#173681" stroke-width="4" stroke-linejoin="round"/><polygon points="10,398 210,478 210,490 10,410" fill="#b8852a" stroke="#173681" stroke-width="3" stroke-linejoin="round"/><polygon points="545,215 595,195 595,265 545,285" fill="#173681"/><polygon points="545,215 595,195 575,187 525,207" fill="#3a56a0"/><polygon points="525,207 545,215 545,285 525,277" fill="#10265c"/><circle cx="530" cy="300" r="20" fill="#fff" stroke="#173681" stroke-width="5"/><circle cx="530" cy="300" r="6" fill="#173681"/><ellipse cx="430" cy="380" rx="34" ry="34" fill="#fff" stroke="#173681" stroke-width="5"/><circle cx="430" cy="380" r="9" fill="#173681"/><path d="M510 288 L416 347 M548 314 L450 408" stroke="#173681" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M548 314 A20 20 0 0 0 510 288" fill="none" stroke="#173681" stroke-width="6"/><path d="M416 347 A34 34 0 0 0 450 408" fill="none" stroke="#173681" stroke-width="6"/><text x="625" y="110" style="font-family:'Poppins',sans-serif" font-size="26" font-weight="700" fill="#173681" text-anchor="end">Motor</text><line x1="585" y1="122" x2="572" y2="185" stroke="#173681" stroke-width="3"/><text x="600" y="440" style="font-family:'Poppins',sans-serif" font-size="26" font-weight="700" fill="#173681" text-anchor="end">Belt drive</text><text x="40" y="510" style="font-family:'Poppins',sans-serif" font-size="26" font-weight="700" fill="#173681">Door</text></svg>
                     <h2>Applications of Actuators</h2>
                     <ul>
                         <li>Robotics.</li>
@@ -73,6 +77,8 @@
                         <li>Medical equipment.</li>
                         <li>Home automation (automatic doors, blinds).</li>
                     </ul>
+                    <img src="../../assets/Applications of Actuators_3.png" alt="Applications of actuators">
+                    <img src="../../assets/b554ab4d-b906-4296-be1a-d62f0f2fd1a2_.png" alt="Applications: industrial sector and commercial and domestic use">
                     <!-- <h2>Scope of Industrial Automation</h2>
                     <p>The scope of industrial automation is broad and includes:</p>
                     <ol>
