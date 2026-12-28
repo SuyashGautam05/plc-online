@@ -11,6 +11,10 @@
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
     />
+    <style>
+        .theory-section svg.sw{display:block;width:100%;max-width:min(100%,72rem);height:auto;margin:clamp(14px,2vw,26px) auto;background:#fff;border:1px solid var(--border-color);border-radius:var(--r-2);box-shadow:var(--shadow)}
+        .theory-section svg.sw text{font-family:'Poppins',sans-serif}
+    </style>
   </head>
 
   <body>
@@ -49,6 +53,7 @@
               maintenance and access to large amounts of peripheral inputs and
               outputs.
             </p>
+            <img src="../../assets/What is PLC Architcture.png" alt="PLC system architecture">
 
             <h2>Main Components of a PLC</h2>
             <p>Their are mainly 6 major part of a PLC that are :</p>
@@ -61,8 +66,8 @@
               <li>Programming device</li>
             </ul>
 
-            <img style="margin-left: 123px;margin-bottom: 30px; border: 2px solid black; align-self: center;height: auto; width: 435px;border-radius: 20px;"
-                src="../../assets/Main Components of a PLC.png" alt="Main Components of a PLC">
+            <svg class="sw" viewBox="0 0 960 660" role="img" aria-label="PLC block diagram: programming device, CPU with power supply and memory, I/O system module, input devices and output devices" xmlns="http://www.w3.org/2000/svg"><rect width="960" height="660" fill="#fff"/><defs><marker id="asA" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M1,1 L13,7 L1,13 z" fill="#222"/></marker><linearGradient id="asg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f1c867"/><stop offset="1" stop-color="#e1ac3d"/></linearGradient></defs><rect x="285" y="15" width="350" height="58" rx="10" fill="#173681" stroke="#222" stroke-width="2"/><text x="460.0" y="53.45" text-anchor="middle" font-size="27" font-weight="600" fill="#fff">Programming Device</text><rect x="52" y="118" width="808" height="198" fill="#fff" stroke="#222" stroke-width="2.5"/><text x="68" y="302" font-size="25" font-weight="500" fill="#222">PLC</text><text x="535" y="270" font-size="26" font-weight="500" fill="#222">I/O Bus</text><rect x="68" y="150" width="198" height="58" rx="10" fill="url(#asg)" stroke="#222" stroke-width="2"/><text x="167.0" y="187.75" text-anchor="middle" font-size="25" font-weight="600" fill="#222">Power Supply</text><rect x="640" y="150" width="196" height="58" rx="10" fill="url(#asg)" stroke="#222" stroke-width="2"/><text x="738.0" y="187.75" text-anchor="middle" font-size="25" font-weight="600" fill="#222">Memory</text><ellipse cx="460" cy="182" rx="85" ry="34" fill="#173681" stroke="#222" stroke-width="2"/><text x="460" y="192" text-anchor="middle" font-size="27" font-weight="700" fill="#fff">CPU</text><line x1="283" y1="182" x2="372" y2="182" stroke="#222" stroke-width="3" marker-end="url(#asA)"/><line x1="550" y1="182" x2="630" y2="182" stroke="#222" stroke-width="3" marker-end="url(#asA)" marker-start="url(#asA)"/><line x1="460" y1="76" x2="460" y2="146" stroke="#222" stroke-width="3" marker-end="url(#asA)" marker-start="url(#asA)"/><line x1="460" y1="217" x2="460" y2="293" stroke="#222" stroke-width="3" marker-end="url(#asA)" marker-start="url(#asA)"/><rect x="320" y="296" width="282" height="58" rx="10" fill="url(#asg)" stroke="#222" stroke-width="2"/><text x="461.0" y="333.75" text-anchor="middle" font-size="25" font-weight="600" fill="#222">I/O System Module</text><line x1="350" y1="446" x2="350" y2="358" stroke="#222" stroke-width="3" marker-end="url(#asA)"/><line x1="567" y1="358" x2="567" y2="446" stroke="#222" stroke-width="3" marker-end="url(#asA)"/><rect x="208" y="448" width="198" height="56" rx="10" fill="#cfd8ee" stroke="#222" stroke-width="2"/><text x="307.0" y="485.1" text-anchor="middle" font-size="26" font-weight="600" fill="#173681">Input Device</text><rect x="536" y="448" width="212" height="56" rx="10" fill="#cfd8ee" stroke="#222" stroke-width="2"/><text x="642.0" y="485.1" text-anchor="middle" font-size="26" font-weight="600" fill="#173681">Output Device</text><rect x="147" y="478" width="344" height="162" fill="#e3e5ea" stroke="#222" stroke-width="2.5"/><rect x="505" y="478" width="272" height="162" fill="#e3e5ea" stroke="#222" stroke-width="2.5"/><rect x="208" y="448" width="198" height="56" rx="10" fill="#cfd8ee" stroke="#222" stroke-width="2"/><text x="307.0" y="485.1" text-anchor="middle" font-size="26" font-weight="600" fill="#173681">Input Device</text><rect x="536" y="448" width="212" height="56" rx="10" fill="#cfd8ee" stroke="#222" stroke-width="2"/><text x="642.0" y="485.1" text-anchor="middle" font-size="26" font-weight="600" fill="#173681">Output Device</text><text x="319" y="544" text-anchor="middle" font-size="24" fill="#222">Switches, Push Buttons,</text><text x="319" y="582" text-anchor="middle" font-size="24" fill="#222">Sensors, Limit Switch,</text><text x="319" y="620" text-anchor="middle" font-size="24" fill="#222">Pressure Switch, etc.</text><text x="641" y="544" text-anchor="middle" font-size="24" fill="#222">Actuators, Motor,</text><text x="641" y="582" text-anchor="middle" font-size="24" fill="#222">Solenoid Coil,</text><text x="641" y="620" text-anchor="middle" font-size="24" fill="#222">Valve, etc.</text></svg>
+            <img src="../../assets/Main Component of PLC.png" alt="Main components of a PLC">
 
             <h2>Description of each part of a PLC :</h2>
             <ul>
