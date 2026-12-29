@@ -11,6 +11,10 @@
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
     />
+      <style>
+      .theory-section svg.sw{display:block;width:100%;max-width:min(100%,46rem);height:auto;margin:clamp(14px,2vw,26px) auto;background:#fff;border:1px solid var(--border-color);border-radius:var(--r-2);box-shadow:var(--shadow)}
+      .theory-section svg.sw text{font-family:'Poppins',sans-serif}
+    </style>
   </head>
 
   <body>
@@ -63,6 +67,11 @@
               by a SET instruction.
             </p>
 
+            <img
+              src="../../assets/Intro setRest.png"
+              alt="Introduction of Set and Reset"
+            />
+
             <h2>How do Set and Reset work?</h2>
 
             <table class="comparison-table">
@@ -112,8 +121,37 @@
               does not change. If Output Y is FALSE then it stays FALSE….
             </p>
 
-            <img style="margin-left: 92px;margin-bottom: 30px; border: 2px solid black; align-self: center;height: auto; width: 528px;border-radius: 20px;"
-                    src="../../assets/Example of Set and Reset Bit.png" alt="Example of Set and Reset Bit">
+            <svg class="sw" viewBox="0 0 1000 510" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ladder logic latch: input A drives a SET coil and input B drives a RESET coil for output Y, both inputs false so Y does not change">
+              <rect x="0" y="0" width="1000" height="510" rx="0" fill="#fff" stroke="none" stroke-width="0"/>
+              <line x1="60" y1="30" x2="60" y2="470" stroke="#e1ac3d" stroke-width="9" stroke-linecap="butt"/>
+              <line x1="940" y1="30" x2="940" y2="470" stroke="#222" stroke-width="9" stroke-linecap="butt"/>
+              <line x1="60" y1="160" x2="170" y2="160" stroke="#222" stroke-width="6" stroke-linecap="butt"/>
+              <line x1="210" y1="160" x2="720" y2="160" stroke="#222" stroke-width="6" stroke-linecap="butt"/>
+              <line x1="800" y1="160" x2="940" y2="160" stroke="#222" stroke-width="6" stroke-linecap="butt"/>
+              <text x="190" y="66" font-size="28" font-weight="700" fill="#222" text-anchor="middle">INPUT</text>
+              <text x="190" y="102" font-size="28" font-weight="700" fill="#222" text-anchor="middle">A</text>
+              <text x="760" y="66" font-size="28" font-weight="700" fill="#222" text-anchor="middle">OUTPUT</text>
+              <text x="760" y="102" font-size="28" font-weight="700" fill="#222" text-anchor="middle">Y</text>
+              <line x1="170" y1="116" x2="170" y2="204" stroke="#222" stroke-width="9" stroke-linecap="butt"/>
+              <line x1="210" y1="116" x2="210" y2="204" stroke="#222" stroke-width="9" stroke-linecap="butt"/>
+              <path d="M740,120 Q708,160 740,200" fill="none" stroke="#222" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M780,120 Q812,160 780,200" fill="none" stroke="#222" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+              <text x="760" y="173" font-size="36" font-weight="700" fill="#222" text-anchor="middle">S</text>
+              <line x1="60" y1="160" x2="170" y2="160" stroke="#e1ac3d" stroke-width="9" stroke-linecap="butt"/>
+              <line x1="60" y1="380" x2="170" y2="380" stroke="#222" stroke-width="6" stroke-linecap="butt"/>
+              <line x1="210" y1="380" x2="720" y2="380" stroke="#222" stroke-width="6" stroke-linecap="butt"/>
+              <line x1="800" y1="380" x2="940" y2="380" stroke="#222" stroke-width="6" stroke-linecap="butt"/>
+              <text x="190" y="286" font-size="28" font-weight="700" fill="#222" text-anchor="middle">INPUT</text>
+              <text x="190" y="322" font-size="28" font-weight="700" fill="#222" text-anchor="middle">B</text>
+              <text x="760" y="286" font-size="28" font-weight="700" fill="#222" text-anchor="middle">OUTPUT</text>
+              <text x="760" y="322" font-size="28" font-weight="700" fill="#222" text-anchor="middle">Y</text>
+              <line x1="170" y1="336" x2="170" y2="424" stroke="#222" stroke-width="9" stroke-linecap="butt"/>
+              <line x1="210" y1="336" x2="210" y2="424" stroke="#222" stroke-width="9" stroke-linecap="butt"/>
+              <path d="M740,340 Q708,380 740,420" fill="none" stroke="#222" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M780,340 Q812,380 780,420" fill="none" stroke="#222" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+              <text x="760" y="393" font-size="36" font-weight="700" fill="#222" text-anchor="middle">R</text>
+              <line x1="60" y1="380" x2="170" y2="380" stroke="#e1ac3d" stroke-width="9" stroke-linecap="butt"/>
+            </svg>
 
             <p>
               If Input A goes TRUE momentarily then the SET symbol changes the
@@ -126,8 +164,42 @@
               latched TRUE…
             </p>
 
-            <img style="margin-left: 92px;margin-bottom: 30px; border: 2px solid black; align-self: center;height: auto; width: 528px;border-radius: 20px;"
-                    src="../../assets/Example of Set and Reset Bit_2.png" alt="Example of Set and Reset Bit_2">
+            <svg class="sw" viewBox="0 0 1000 570" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ladder logic latch: input A drives a SET coil and input B drives a RESET coil for output Y - Ladder Latch (Set or Latch)">
+              <rect x="0" y="0" width="1000" height="570" rx="0" fill="#fff" stroke="none" stroke-width="0"/>
+              <line x1="60" y1="30" x2="60" y2="470" stroke="#e1ac3d" stroke-width="9" stroke-linecap="butt"/>
+              <line x1="940" y1="30" x2="940" y2="470" stroke="#222" stroke-width="9" stroke-linecap="butt"/>
+              <line x1="60" y1="160" x2="170" y2="160" stroke="#222" stroke-width="6" stroke-linecap="butt"/>
+              <line x1="210" y1="160" x2="720" y2="160" stroke="#222" stroke-width="6" stroke-linecap="butt"/>
+              <line x1="800" y1="160" x2="940" y2="160" stroke="#222" stroke-width="6" stroke-linecap="butt"/>
+              <text x="190" y="66" font-size="28" font-weight="700" fill="#222" text-anchor="middle">INPUT</text>
+              <text x="190" y="102" font-size="28" font-weight="700" fill="#222" text-anchor="middle">A</text>
+              <text x="760" y="66" font-size="28" font-weight="700" fill="#222" text-anchor="middle">OUTPUT</text>
+              <text x="760" y="102" font-size="28" font-weight="700" fill="#222" text-anchor="middle">Y</text>
+              <rect x="150" y="106" width="80" height="108" rx="8" fill="#fdf0d0" stroke="#e1ac3d" stroke-width="4"/>
+              <line x1="170" y1="116" x2="170" y2="204" stroke="#173681" stroke-width="9" stroke-linecap="butt"/>
+              <line x1="210" y1="116" x2="210" y2="204" stroke="#173681" stroke-width="9" stroke-linecap="butt"/>
+              <circle cx="760" cy="160" r="42" fill="#fdf0d0" stroke="#e1ac3d" stroke-width="4"/>
+              <path d="M740,120 Q708,160 740,200" fill="none" stroke="#173681" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M780,120 Q812,160 780,200" fill="none" stroke="#173681" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+              <text x="760" y="173" font-size="36" font-weight="700" fill="#173681" text-anchor="middle">S</text>
+              <line x1="60" y1="160" x2="170" y2="160" stroke="#e1ac3d" stroke-width="9" stroke-linecap="butt"/>
+              <line x1="210" y1="160" x2="720" y2="160" stroke="#e1ac3d" stroke-width="9" stroke-linecap="butt"/>
+              <line x1="800" y1="160" x2="940" y2="160" stroke="#e1ac3d" stroke-width="9" stroke-linecap="butt"/>
+              <line x1="60" y1="380" x2="170" y2="380" stroke="#222" stroke-width="6" stroke-linecap="butt"/>
+              <line x1="210" y1="380" x2="720" y2="380" stroke="#222" stroke-width="6" stroke-linecap="butt"/>
+              <line x1="800" y1="380" x2="940" y2="380" stroke="#222" stroke-width="6" stroke-linecap="butt"/>
+              <text x="190" y="286" font-size="28" font-weight="700" fill="#222" text-anchor="middle">INPUT</text>
+              <text x="190" y="322" font-size="28" font-weight="700" fill="#222" text-anchor="middle">B</text>
+              <text x="760" y="286" font-size="28" font-weight="700" fill="#222" text-anchor="middle">OUTPUT</text>
+              <text x="760" y="322" font-size="28" font-weight="700" fill="#222" text-anchor="middle">Y</text>
+              <line x1="170" y1="336" x2="170" y2="424" stroke="#222" stroke-width="9" stroke-linecap="butt"/>
+              <line x1="210" y1="336" x2="210" y2="424" stroke="#222" stroke-width="9" stroke-linecap="butt"/>
+              <path d="M740,340 Q708,380 740,420" fill="none" stroke="#222" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M780,340 Q812,380 780,420" fill="none" stroke="#222" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+              <text x="760" y="393" font-size="36" font-weight="700" fill="#222" text-anchor="middle">R</text>
+              <line x1="60" y1="380" x2="170" y2="380" stroke="#e1ac3d" stroke-width="9" stroke-linecap="butt"/>
+              <text x="500" y="540" font-size="26" font-weight="700" fill="#173681" text-anchor="middle">Ladder Latch (Set or Latch)</text>
+            </svg>
 
             <p>
               Only when Input B changes state to TRUE will the RESET symbol
@@ -135,8 +207,42 @@
               Y is now unlatched….
             </p>
 
-            <img style="margin-left: 92px;margin-bottom: 30px; border: 2px solid black; align-self: center;height: auto; width: 528px;border-radius: 20px;"
-                    src="../../assets/Example of Set and Reset Bit_3.png" alt="Example of Set and Reset Bit_3">
+            <svg class="sw" viewBox="0 0 1000 570" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ladder logic latch: input A drives a SET coil and input B drives a RESET coil for output Y - Ladder Latch (Reset or Unlatch)">
+              <rect x="0" y="0" width="1000" height="570" rx="0" fill="#fff" stroke="none" stroke-width="0"/>
+              <line x1="60" y1="30" x2="60" y2="470" stroke="#e1ac3d" stroke-width="9" stroke-linecap="butt"/>
+              <line x1="940" y1="30" x2="940" y2="470" stroke="#222" stroke-width="9" stroke-linecap="butt"/>
+              <line x1="60" y1="160" x2="170" y2="160" stroke="#222" stroke-width="6" stroke-linecap="butt"/>
+              <line x1="210" y1="160" x2="720" y2="160" stroke="#222" stroke-width="6" stroke-linecap="butt"/>
+              <line x1="800" y1="160" x2="940" y2="160" stroke="#222" stroke-width="6" stroke-linecap="butt"/>
+              <text x="190" y="66" font-size="28" font-weight="700" fill="#222" text-anchor="middle">INPUT</text>
+              <text x="190" y="102" font-size="28" font-weight="700" fill="#222" text-anchor="middle">A</text>
+              <text x="760" y="66" font-size="28" font-weight="700" fill="#222" text-anchor="middle">OUTPUT</text>
+              <text x="760" y="102" font-size="28" font-weight="700" fill="#222" text-anchor="middle">Y</text>
+              <line x1="170" y1="116" x2="170" y2="204" stroke="#222" stroke-width="9" stroke-linecap="butt"/>
+              <line x1="210" y1="116" x2="210" y2="204" stroke="#222" stroke-width="9" stroke-linecap="butt"/>
+              <path d="M740,120 Q708,160 740,200" fill="none" stroke="#222" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M780,120 Q812,160 780,200" fill="none" stroke="#222" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+              <text x="760" y="173" font-size="36" font-weight="700" fill="#222" text-anchor="middle">S</text>
+              <line x1="60" y1="160" x2="170" y2="160" stroke="#e1ac3d" stroke-width="9" stroke-linecap="butt"/>
+              <line x1="60" y1="380" x2="170" y2="380" stroke="#222" stroke-width="6" stroke-linecap="butt"/>
+              <line x1="210" y1="380" x2="720" y2="380" stroke="#222" stroke-width="6" stroke-linecap="butt"/>
+              <line x1="800" y1="380" x2="940" y2="380" stroke="#222" stroke-width="6" stroke-linecap="butt"/>
+              <text x="190" y="286" font-size="28" font-weight="700" fill="#222" text-anchor="middle">INPUT</text>
+              <text x="190" y="322" font-size="28" font-weight="700" fill="#222" text-anchor="middle">B</text>
+              <text x="760" y="286" font-size="28" font-weight="700" fill="#222" text-anchor="middle">OUTPUT</text>
+              <text x="760" y="322" font-size="28" font-weight="700" fill="#222" text-anchor="middle">Y</text>
+              <rect x="150" y="326" width="80" height="108" rx="8" fill="#fdf0d0" stroke="#e1ac3d" stroke-width="4"/>
+              <line x1="170" y1="336" x2="170" y2="424" stroke="#173681" stroke-width="9" stroke-linecap="butt"/>
+              <line x1="210" y1="336" x2="210" y2="424" stroke="#173681" stroke-width="9" stroke-linecap="butt"/>
+              <circle cx="760" cy="380" r="42" fill="#fdf0d0" stroke="#e1ac3d" stroke-width="4"/>
+              <path d="M740,340 Q708,380 740,420" fill="none" stroke="#173681" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M780,340 Q812,380 780,420" fill="none" stroke="#173681" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+              <text x="760" y="393" font-size="36" font-weight="700" fill="#173681" text-anchor="middle">R</text>
+              <line x1="60" y1="380" x2="170" y2="380" stroke="#e1ac3d" stroke-width="9" stroke-linecap="butt"/>
+              <line x1="210" y1="380" x2="720" y2="380" stroke="#e1ac3d" stroke-width="9" stroke-linecap="butt"/>
+              <line x1="800" y1="380" x2="940" y2="380" stroke="#e1ac3d" stroke-width="9" stroke-linecap="butt"/>
+              <text x="500" y="540" font-size="26" font-weight="700" fill="#173681" text-anchor="middle">Ladder Latch (Reset or Unlatch)</text>
+            </svg>
           </div>
         </div>
       </main>
