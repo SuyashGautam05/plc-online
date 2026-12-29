@@ -9,6 +9,40 @@
     <title>PLC Software</title>
     <link rel="stylesheet" href="../defination.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+      .theory-section svg.sw{display:block;width:100%;max-width:min(100%,46rem);height:auto;margin:clamp(14px,2vw,26px) auto;background:#fff;border:1px solid var(--border-color);border-radius:var(--r-2);box-shadow:var(--shadow)}
+      .theory-section svg.sw.wide{max-width:min(100%,60rem)}
+      .theory-section svg.sw text{font-family:'Poppins',sans-serif}
+      @keyframes scE1{0%{opacity:1}21.25%{opacity:1}22.75%{opacity:0}100%{opacity:0}}.theory-section svg.sw .scE1{animation:scE1 8s linear infinite}
+      @keyframes scE2{0%{opacity:1}21.25%{opacity:1}22.75%{opacity:0}100%{opacity:0}}.theory-section svg.sw .scE2{animation:scE2 8s linear infinite}
+      @keyframes scE3{0%{opacity:1}21.25%{opacity:1}22.75%{opacity:0}100%{opacity:0}}.theory-section svg.sw .scE3{animation:scE3 8s linear infinite}
+      @keyframes scE4{0%{opacity:1}21.25%{opacity:1}22.75%{opacity:0}100%{opacity:0}}.theory-section svg.sw .scE4{animation:scE4 8s linear infinite}
+      @keyframes scE5{0%{opacity:0}92.25%{opacity:0}93.75%{opacity:1}100%{opacity:1}}.theory-section svg.sw .scE5{animation:scE5 8s linear infinite}
+      @keyframes scE6{0%{opacity:0}19.75%{opacity:0}21.25%{opacity:1}37.5%{opacity:1}39%{opacity:0}100%{opacity:0}}.theory-section svg.sw .scE6{animation:scE6 8s linear infinite}
+      @keyframes scE7{0%{opacity:0}19.75%{opacity:0}21.25%{opacity:1}37.5%{opacity:1}39%{opacity:0}100%{opacity:0}}.theory-section svg.sw .scE7{animation:scE7 8s linear infinite}
+      @keyframes scE8{0%{opacity:0}81%{opacity:0}82.5%{opacity:1}90%{opacity:1}91.5%{opacity:0}100%{opacity:0}}.theory-section svg.sw .scE8{animation:scE8 8s linear infinite}
+      @keyframes scE9{0%{opacity:0}36%{opacity:0}37.5%{opacity:1}47.5%{opacity:1}49%{opacity:0}72.25%{opacity:0}73.75%{opacity:1}78.75%{opacity:1}80.25%{opacity:0}100%{opacity:0}}.theory-section svg.sw .scE9{animation:scE9 8s linear infinite}
+      @keyframes scE10{0%{opacity:0}46%{opacity:0}47.5%{opacity:1}61.25%{opacity:1}62.75%{opacity:0}100%{opacity:0}}.theory-section svg.sw .scE10{animation:scE10 8s linear infinite}
+      @keyframes scE11{0%{opacity:0}59.75%{opacity:0}61.25%{opacity:1}73.75%{opacity:1}75.25%{opacity:0}100%{opacity:0}}.theory-section svg.sw .scE11{animation:scE11 8s linear infinite}
+      @keyframes scE12{0%{transform:translate(250px,110px);opacity:0}3.125%{transform:translate(250px,110px);opacity:0}3.75%{transform:translate(250px,110px);opacity:1}8.75%{transform:translate(310px,110px);opacity:1}13.75%{transform:translate(310px,190px);opacity:1}20%{transform:translate(380px,190px);opacity:1}20.625%{transform:translate(380px,190px);opacity:0}100%{transform:translate(380px,190px);opacity:0}}.theory-section svg.sw .scE12{animation:scE12 8s linear infinite}
+      @keyframes scE13{0%{transform:translate(250px,270px);opacity:0}3.125%{transform:translate(250px,270px);opacity:0}3.75%{transform:translate(250px,270px);opacity:1}8.75%{transform:translate(310px,270px);opacity:1}13.75%{transform:translate(310px,190px);opacity:1}20%{transform:translate(380px,190px);opacity:1}20.625%{transform:translate(380px,190px);opacity:0}100%{transform:translate(380px,190px);opacity:0}}.theory-section svg.sw .scE13{animation:scE13 8s linear infinite}
+      @keyframes scE14{0%{transform:translate(250px,560px);opacity:0}3.125%{transform:translate(250px,560px);opacity:0}3.75%{transform:translate(250px,560px);opacity:1}8.75%{transform:translate(310px,560px);opacity:1}13.75%{transform:translate(310px,640px);opacity:1}20%{transform:translate(380px,640px);opacity:1}20.625%{transform:translate(380px,640px);opacity:0}100%{transform:translate(380px,640px);opacity:0}}.theory-section svg.sw .scE14{animation:scE14 8s linear infinite}
+      @keyframes scE15{0%{transform:translate(250px,720px);opacity:0}3.125%{transform:translate(250px,720px);opacity:0}3.75%{transform:translate(250px,720px);opacity:1}8.75%{transform:translate(310px,720px);opacity:1}13.75%{transform:translate(310px,640px);opacity:1}20%{transform:translate(380px,640px);opacity:1}20.625%{transform:translate(380px,640px);opacity:0}100%{transform:translate(380px,640px);opacity:0}}.theory-section svg.sw .scE15{animation:scE15 8s linear infinite}
+      @keyframes scE16{0%{transform:translate(500px,190px);opacity:0}21.875%{transform:translate(500px,190px);opacity:0}22.5%{transform:translate(500px,190px);opacity:1}28.75%{transform:translate(600px,190px);opacity:1}36.25%{transform:translate(600px,326px);opacity:1}36.875%{transform:translate(600px,326px);opacity:0}100%{transform:translate(600px,326px);opacity:0}}.theory-section svg.sw .scE16{animation:scE16 8s linear infinite}
+      @keyframes scE17{0%{transform:translate(500px,640px);opacity:0}21.875%{transform:translate(500px,640px);opacity:0}22.5%{transform:translate(500px,640px);opacity:1}31.25%{transform:translate(700px,640px);opacity:1}37.5%{transform:translate(700px,504px);opacity:1}38.125%{transform:translate(700px,504px);opacity:0}100%{transform:translate(700px,504px);opacity:0}}.theory-section svg.sw .scE17{animation:scE17 8s linear infinite}
+      @keyframes scE18{0%{transform:translate(744px,415px);opacity:0}39.375%{transform:translate(744px,415px);opacity:0}40%{transform:translate(744px,415px);opacity:1}47.5%{transform:translate(880px,415px);opacity:1}48.125%{transform:translate(880px,415px);opacity:0}100%{transform:translate(880px,415px);opacity:0}}.theory-section svg.sw .scE18{animation:scE18 8s linear infinite}
+      @keyframes scE19{0%{transform:translate(880px,415px);opacity:0}46.875%{transform:translate(880px,415px);opacity:0}47.5%{transform:translate(880px,415px);opacity:1}51.25%{transform:translate(880px,150px);opacity:1}58.75%{transform:translate(934px,150px);opacity:1}59.375%{transform:translate(934px,150px);opacity:0}100%{transform:translate(934px,150px);opacity:0}}.theory-section svg.sw .scE19{animation:scE19 8s linear infinite}
+      @keyframes scE20{0%{transform:translate(880px,415px);opacity:0}46.875%{transform:translate(880px,415px);opacity:0}47.5%{transform:translate(880px,415px);opacity:1}51.25%{transform:translate(880px,330px);opacity:1}58.75%{transform:translate(934px,330px);opacity:1}59.375%{transform:translate(934px,330px);opacity:0}100%{transform:translate(934px,330px);opacity:0}}.theory-section svg.sw .scE20{animation:scE20 8s linear infinite}
+      @keyframes scE21{0%{transform:translate(880px,415px);opacity:0}46.875%{transform:translate(880px,415px);opacity:0}47.5%{transform:translate(880px,415px);opacity:1}51.25%{transform:translate(880px,520px);opacity:1}58.75%{transform:translate(934px,520px);opacity:1}59.375%{transform:translate(934px,520px);opacity:0}100%{transform:translate(934px,520px);opacity:0}}.theory-section svg.sw .scE21{animation:scE21 8s linear infinite}
+      @keyframes scE22{0%{transform:translate(880px,415px);opacity:0}46.875%{transform:translate(880px,415px);opacity:0}47.5%{transform:translate(880px,415px);opacity:1}51.25%{transform:translate(880px,700px);opacity:1}58.75%{transform:translate(934px,700px);opacity:1}59.375%{transform:translate(934px,700px);opacity:0}100%{transform:translate(934px,700px);opacity:0}}.theory-section svg.sw .scE22{animation:scE22 8s linear infinite}
+      @keyframes scE23{0%{transform:translate(934px,150px);opacity:0}61.875%{transform:translate(934px,150px);opacity:0}62.5%{transform:translate(934px,150px);opacity:1}66.25%{transform:translate(880px,150px);opacity:1}70%{transform:translate(880px,415px);opacity:1}73.75%{transform:translate(746px,415px);opacity:1}74.375%{transform:translate(746px,415px);opacity:0}100%{transform:translate(746px,415px);opacity:0}}.theory-section svg.sw .scE23{animation:scE23 8s linear infinite}
+      @keyframes scE24{0%{transform:translate(600px,326px);opacity:0}75.625%{transform:translate(600px,326px);opacity:0}76.25%{transform:translate(600px,326px);opacity:1}80%{transform:translate(600px,190px);opacity:1}85%{transform:translate(500px,190px);opacity:1}85.625%{transform:translate(500px,190px);opacity:0}100%{transform:translate(500px,190px);opacity:0}}.theory-section svg.sw .scE24{animation:scE24 8s linear infinite}
+      @keyframes scE25{0%{transform:translate(376px,190px);opacity:0}86.875%{transform:translate(376px,190px);opacity:0}87.5%{transform:translate(376px,190px);opacity:1}90%{transform:translate(310px,190px);opacity:1}93.75%{transform:translate(310px,110px);opacity:1}97.5%{transform:translate(250px,110px);opacity:1}98.125%{transform:translate(250px,110px);opacity:0}100%{transform:translate(250px,110px);opacity:0}}.theory-section svg.sw .scE25{animation:scE25 8s linear infinite}
+      @keyframes scE26{0%{opacity:1}40%{opacity:1}41.875%{opacity:0}100%{opacity:0}}.theory-section svg.sw .scE26{animation:scE26 8s linear infinite}
+      @keyframes scE27{0%{opacity:0}38.125%{opacity:0}40%{opacity:1}61.25%{opacity:1}63.125%{opacity:0}100%{opacity:0}}.theory-section svg.sw .scE27{animation:scE27 8s linear infinite}
+      @keyframes scE28{0%{opacity:0}59.375%{opacity:0}61.25%{opacity:1}100%{opacity:1}}.theory-section svg.sw .scE28{animation:scE28 8s linear infinite}
+      @media (prefers-reduced-motion:reduce){.theory-section svg.sw [class^="scE"]{animation-play-state:paused!important;animation-delay:-4.2s!important}}
+    </style>
 </head>
 
 <body>
@@ -38,19 +72,219 @@
                         to acquire data, process information, and provide supervisory control. A typical SCADA system
                         consists of multiple layers that work together to ensure efficient operation.
                     </p>
-                    <img
-              style="
-                margin-left: 2px;
-                margin-bottom: 30px;
-                border: 2px solid black;
-                align-self: center;
-                height: auto;
-                width: auto;
-                border-radius: 20px;
-              "
-              src="../../assets/SCADA Architecture_2.png"
-              alt="SCADA Architecture_2"
-                />
+                    <svg class="sw wide" viewBox="0 0 1200 880" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="SCADA architecture: field instruments connect to PLCs, PLCs connect to the SCADA supervisory server, and the server serves HMI clients such as desktop, laptop, phone and tablet">
+                      <defs><linearGradient id="tkg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#cbd5e1"/><stop offset=".45" stop-color="#f1f5f9"/><stop offset="1" stop-color="#94a3b8"/></linearGradient></defs>
+                      <rect x="0" y="0" width="1200" height="880" rx="0" fill="#fff" stroke="none" stroke-width="0"/>
+                      <text x="44" y="415" font-size="28" font-weight="700" fill="#173681" text-anchor="middle" transform="rotate(-90 44 415)">Field Instruments</text>
+                      <text x="1166" y="415" font-size="26" font-weight="700" fill="#173681" text-anchor="middle" transform="rotate(90 1166 415)">Human Machine Interface (HMI) / Client</text>
+                      <g transform="translate(110,62)"><rect x="0" y="72" width="104" height="16" rx="4" fill="#374151" stroke="none" stroke-width="0"/><rect x="8" y="66" width="40" height="8" rx="0" fill="#4b5563" stroke="none" stroke-width="0"/><circle cx="42" cy="56" r="17" fill="#374151" stroke="#9ca3af" stroke-width="3"/><line x1="42" y1="56" x2="72" y2="18" stroke="#374151" stroke-width="13" stroke-linecap="round"/><circle cx="72" cy="18" r="11" fill="#374151" stroke="#9ca3af" stroke-width="3"/><line x1="72" y1="18" x2="102" y2="40" stroke="#374151" stroke-width="10" stroke-linecap="round"/><path d="M102,40 l12,-6 M102,40 l12,12" fill="none" stroke="#374151" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></g>
+                      <g transform="translate(110,222)"><rect x="0" y="72" width="104" height="16" rx="4" fill="#374151" stroke="none" stroke-width="0"/><rect x="8" y="66" width="40" height="8" rx="0" fill="#4b5563" stroke="none" stroke-width="0"/><circle cx="42" cy="56" r="17" fill="#374151" stroke="#9ca3af" stroke-width="3"/><line x1="42" y1="56" x2="72" y2="18" stroke="#374151" stroke-width="13" stroke-linecap="round"/><circle cx="72" cy="18" r="11" fill="#374151" stroke="#9ca3af" stroke-width="3"/><line x1="72" y1="18" x2="102" y2="40" stroke="#374151" stroke-width="10" stroke-linecap="round"/><path d="M102,40 l12,-6 M102,40 l12,12" fill="none" stroke="#374151" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></g>
+                      <g transform="translate(110,512)"><rect x="0" y="72" width="104" height="16" rx="4" fill="#374151" stroke="none" stroke-width="0"/><rect x="8" y="66" width="40" height="8" rx="0" fill="#4b5563" stroke="none" stroke-width="0"/><circle cx="42" cy="56" r="17" fill="#374151" stroke="#9ca3af" stroke-width="3"/><line x1="42" y1="56" x2="72" y2="18" stroke="#374151" stroke-width="13" stroke-linecap="round"/><circle cx="72" cy="18" r="11" fill="#374151" stroke="#9ca3af" stroke-width="3"/><line x1="72" y1="18" x2="102" y2="40" stroke="#374151" stroke-width="10" stroke-linecap="round"/><path d="M102,40 l12,-6 M102,40 l12,12" fill="none" stroke="#374151" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></g>
+                      <g transform="translate(110,672)"><rect x="0" y="72" width="104" height="16" rx="4" fill="#374151" stroke="none" stroke-width="0"/><rect x="8" y="66" width="40" height="8" rx="0" fill="#4b5563" stroke="none" stroke-width="0"/><circle cx="42" cy="56" r="17" fill="#374151" stroke="#9ca3af" stroke-width="3"/><line x1="42" y1="56" x2="72" y2="18" stroke="#374151" stroke-width="13" stroke-linecap="round"/><circle cx="72" cy="18" r="11" fill="#374151" stroke="#9ca3af" stroke-width="3"/><line x1="72" y1="18" x2="102" y2="40" stroke="#374151" stroke-width="10" stroke-linecap="round"/><path d="M102,40 l12,-6 M102,40 l12,12" fill="none" stroke="#374151" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></g>
+                      <line x1="310" y1="110" x2="310" y2="270" stroke="#173681" stroke-width="5" stroke-linecap="butt"/>
+                      <line x1="310" y1="190" x2="372" y2="190" stroke="#173681" stroke-width="5" stroke-linecap="butt"/>
+                      <polygon points="380,190 363,200.2 363,179.8" fill="#173681"/>
+                      <line x1="250" y1="110" x2="310" y2="110" stroke="#173681" stroke-width="5" stroke-linecap="butt"/>
+                      <polygon points="240,110 257,99.8 257,120.2" fill="#173681"/>
+                      <line x1="250" y1="270" x2="310" y2="270" stroke="#173681" stroke-width="5" stroke-linecap="butt"/>
+                      <polygon points="240,270 257,259.8 257,280.2" fill="#173681"/>
+                      <rect x="380" y="156" width="120" height="68" rx="5" fill="#64748b" stroke="#334155" stroke-width="2.5"/>
+                      <rect x="386" y="162" width="26.4" height="56" rx="3" fill="#334155" stroke="none" stroke-width="0"/>
+                      <circle cx="399.2" cy="179.8" r="4" fill="#e1ac3d" stroke="#222" stroke-width="4"/>
+                      <circle cx="399.2" cy="196.8" r="4" fill="#7fb2ee" stroke="#222" stroke-width="4"/>
+                      <rect x="413.6" y="162" width="18" height="56" rx="2" fill="#e2e8f0" stroke="#475569" stroke-width="1.5"/>
+                      <rect x="416.6" y="166" width="12" height="6" rx="1" fill="#e1ac3d" stroke="none" stroke-width="0"/>
+                      <rect x="435.6" y="162" width="18" height="56" rx="2" fill="#e2e8f0" stroke="#475569" stroke-width="1.5"/>
+                      <rect x="438.6" y="166" width="12" height="6" rx="1" fill="#7fb2ee" stroke="none" stroke-width="0"/>
+                      <rect x="457.6" y="162" width="18" height="56" rx="2" fill="#e2e8f0" stroke="#475569" stroke-width="1.5"/>
+                      <rect x="460.6" y="166" width="12" height="6" rx="1" fill="#e1ac3d" stroke="none" stroke-width="0"/>
+                      <text x="440" y="256" font-size="28" font-weight="700" fill="#173681" text-anchor="middle">PLC</text>
+                      <line x1="310" y1="560" x2="310" y2="720" stroke="#173681" stroke-width="5" stroke-linecap="butt"/>
+                      <line x1="310" y1="640" x2="372" y2="640" stroke="#173681" stroke-width="5" stroke-linecap="butt"/>
+                      <polygon points="380,640 363,650.2 363,629.8" fill="#173681"/>
+                      <line x1="250" y1="560" x2="310" y2="560" stroke="#173681" stroke-width="5" stroke-linecap="butt"/>
+                      <polygon points="240,560 257,549.8 257,570.2" fill="#173681"/>
+                      <line x1="250" y1="720" x2="310" y2="720" stroke="#173681" stroke-width="5" stroke-linecap="butt"/>
+                      <polygon points="240,720 257,709.8 257,730.2" fill="#173681"/>
+                      <rect x="380" y="606" width="120" height="68" rx="5" fill="#64748b" stroke="#334155" stroke-width="2.5"/>
+                      <rect x="386" y="612" width="26.4" height="56" rx="3" fill="#334155" stroke="none" stroke-width="0"/>
+                      <circle cx="399.2" cy="629.8" r="4" fill="#e1ac3d" stroke="#222" stroke-width="4"/>
+                      <circle cx="399.2" cy="646.8" r="4" fill="#7fb2ee" stroke="#222" stroke-width="4"/>
+                      <rect x="413.6" y="612" width="18" height="56" rx="2" fill="#e2e8f0" stroke="#475569" stroke-width="1.5"/>
+                      <rect x="416.6" y="616" width="12" height="6" rx="1" fill="#e1ac3d" stroke="none" stroke-width="0"/>
+                      <rect x="435.6" y="612" width="18" height="56" rx="2" fill="#e2e8f0" stroke="#475569" stroke-width="1.5"/>
+                      <rect x="438.6" y="616" width="12" height="6" rx="1" fill="#7fb2ee" stroke="none" stroke-width="0"/>
+                      <rect x="457.6" y="612" width="18" height="56" rx="2" fill="#e2e8f0" stroke="#475569" stroke-width="1.5"/>
+                      <rect x="460.6" y="616" width="12" height="6" rx="1" fill="#e1ac3d" stroke="none" stroke-width="0"/>
+                      <text x="440" y="706" font-size="28" font-weight="700" fill="#173681" text-anchor="middle">PLC</text>
+                      <line x1="500" y1="190" x2="600" y2="190" stroke="#173681" stroke-width="5" stroke-linecap="butt"/>
+                      <line x1="600" y1="190" x2="600" y2="310" stroke="#173681" stroke-width="5" stroke-linecap="butt"/>
+                      <polygon points="600,326 589.8,309 610.2,309" fill="#173681"/>
+                      <polygon points="490,190 507,179.8 507,200.2" fill="#173681"/>
+                      <line x1="500" y1="640" x2="700" y2="640" stroke="#173681" stroke-width="5" stroke-linecap="butt"/>
+                      <line x1="700" y1="640" x2="700" y2="520" stroke="#173681" stroke-width="5" stroke-linecap="butt"/>
+                      <polygon points="700,504 710.2,521 689.8,521" fill="#173681"/>
+                      <polygon points="490,640 507,629.8 507,650.2" fill="#173681"/>
+                      <path d="M539.6,150 a8.4,8.4 0 0 1 16.8,0" fill="none" stroke="#173681" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                      <path d="M531.2,150 a16.8,16.8 0 0 1 33.6,0" fill="none" stroke="#173681" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                      <path d="M522.8,150 a25.2,25.2 0 0 1 50.4,0" fill="none" stroke="#173681" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                      <rect x="592" y="132" width="46" height="44" rx="6" fill="#374151" stroke="none" stroke-width="0"/>
+                      <rect x="602" y="146" width="26" height="30" rx="0" fill="#374151" stroke="#fff" stroke-width="0"/>
+                      <rect x="600" y="148" width="30" height="22" rx="0" fill="#1f2937" stroke="none" stroke-width="0"/>
+                      <rect x="603" y="158" width="2.5" height="12" rx="0" fill="#e1ac3d" stroke="none" stroke-width="0"/>
+                      <rect x="607" y="158" width="2.5" height="12" rx="0" fill="#e1ac3d" stroke="none" stroke-width="0"/>
+                      <rect x="611" y="158" width="2.5" height="12" rx="0" fill="#e1ac3d" stroke="none" stroke-width="0"/>
+                      <rect x="615" y="158" width="2.5" height="12" rx="0" fill="#e1ac3d" stroke="none" stroke-width="0"/>
+                      <rect x="619" y="158" width="2.5" height="12" rx="0" fill="#e1ac3d" stroke="none" stroke-width="0"/>
+                      <rect x="623" y="158" width="2.5" height="12" rx="0" fill="#e1ac3d" stroke="none" stroke-width="0"/>
+                      <path d="M539.6,698 a8.4,8.4 0 0 1 16.8,0" fill="none" stroke="#173681" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                      <path d="M531.2,698 a16.8,16.8 0 0 1 33.6,0" fill="none" stroke="#173681" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                      <path d="M522.8,698 a25.2,25.2 0 0 1 50.4,0" fill="none" stroke="#173681" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                      <rect x="592" y="664" width="46" height="44" rx="6" fill="#374151" stroke="none" stroke-width="0"/>
+                      <rect x="602" y="678" width="26" height="30" rx="0" fill="#374151" stroke="#fff" stroke-width="0"/>
+                      <rect x="600" y="680" width="30" height="22" rx="0" fill="#1f2937" stroke="none" stroke-width="0"/>
+                      <rect x="603" y="690" width="2.5" height="12" rx="0" fill="#e1ac3d" stroke="none" stroke-width="0"/>
+                      <rect x="607" y="690" width="2.5" height="12" rx="0" fill="#e1ac3d" stroke="none" stroke-width="0"/>
+                      <rect x="611" y="690" width="2.5" height="12" rx="0" fill="#e1ac3d" stroke="none" stroke-width="0"/>
+                      <rect x="615" y="690" width="2.5" height="12" rx="0" fill="#e1ac3d" stroke="none" stroke-width="0"/>
+                      <rect x="619" y="690" width="2.5" height="12" rx="0" fill="#e1ac3d" stroke="none" stroke-width="0"/>
+                      <rect x="623" y="690" width="2.5" height="12" rx="0" fill="#e1ac3d" stroke="none" stroke-width="0"/>
+                      <rect x="560" y="330" width="84" height="170" rx="6" fill="#1f2937" stroke="#0f172a" stroke-width="2.5"/>
+                      <rect x="568" y="342" width="68" height="12" rx="2" fill="#374151" stroke="none" stroke-width="0"/>
+                      <line x1="574" y1="348" x2="630" y2="348" stroke="#4b5563" stroke-width="3" stroke-linecap="butt"/>
+                      <rect x="568" y="362" width="68" height="12" rx="2" fill="#374151" stroke="none" stroke-width="0"/>
+                      <line x1="574" y1="368" x2="630" y2="368" stroke="#7fb2ee" stroke-width="3" stroke-linecap="butt"/>
+                      <rect x="568" y="382" width="68" height="12" rx="2" fill="#374151" stroke="none" stroke-width="0"/>
+                      <line x1="574" y1="388" x2="630" y2="388" stroke="#4b5563" stroke-width="3" stroke-linecap="butt"/>
+                      <rect x="568" y="402" width="68" height="12" rx="2" fill="#374151" stroke="none" stroke-width="0"/>
+                      <line x1="574" y1="408" x2="630" y2="408" stroke="#4b5563" stroke-width="3" stroke-linecap="butt"/>
+                      <rect x="568" y="422" width="68" height="12" rx="2" fill="#374151" stroke="none" stroke-width="0"/>
+                      <line x1="574" y1="428" x2="630" y2="428" stroke="#7fb2ee" stroke-width="3" stroke-linecap="butt"/>
+                      <rect x="568" y="442" width="68" height="12" rx="2" fill="#374151" stroke="none" stroke-width="0"/>
+                      <line x1="574" y1="448" x2="630" y2="448" stroke="#4b5563" stroke-width="3" stroke-linecap="butt"/>
+                      <rect x="568" y="462" width="68" height="12" rx="2" fill="#374151" stroke="none" stroke-width="0"/>
+                      <line x1="574" y1="468" x2="630" y2="468" stroke="#4b5563" stroke-width="3" stroke-linecap="butt"/>
+                      <circle cx="602" cy="488" r="5" fill="#e1ac3d" stroke="#222" stroke-width="4"/>
+                      <rect x="656" y="330" width="84" height="170" rx="6" fill="#1f2937" stroke="#0f172a" stroke-width="2.5"/>
+                      <rect x="664" y="342" width="68" height="12" rx="2" fill="#374151" stroke="none" stroke-width="0"/>
+                      <line x1="670" y1="348" x2="726" y2="348" stroke="#4b5563" stroke-width="3" stroke-linecap="butt"/>
+                      <rect x="664" y="362" width="68" height="12" rx="2" fill="#374151" stroke="none" stroke-width="0"/>
+                      <line x1="670" y1="368" x2="726" y2="368" stroke="#7fb2ee" stroke-width="3" stroke-linecap="butt"/>
+                      <rect x="664" y="382" width="68" height="12" rx="2" fill="#374151" stroke="none" stroke-width="0"/>
+                      <line x1="670" y1="388" x2="726" y2="388" stroke="#4b5563" stroke-width="3" stroke-linecap="butt"/>
+                      <rect x="664" y="402" width="68" height="12" rx="2" fill="#374151" stroke="none" stroke-width="0"/>
+                      <line x1="670" y1="408" x2="726" y2="408" stroke="#4b5563" stroke-width="3" stroke-linecap="butt"/>
+                      <rect x="664" y="422" width="68" height="12" rx="2" fill="#374151" stroke="none" stroke-width="0"/>
+                      <line x1="670" y1="428" x2="726" y2="428" stroke="#7fb2ee" stroke-width="3" stroke-linecap="butt"/>
+                      <rect x="664" y="442" width="68" height="12" rx="2" fill="#374151" stroke="none" stroke-width="0"/>
+                      <line x1="670" y1="448" x2="726" y2="448" stroke="#4b5563" stroke-width="3" stroke-linecap="butt"/>
+                      <rect x="664" y="462" width="68" height="12" rx="2" fill="#374151" stroke="none" stroke-width="0"/>
+                      <line x1="670" y1="468" x2="726" y2="468" stroke="#4b5563" stroke-width="3" stroke-linecap="butt"/>
+                      <circle cx="698" cy="488" r="5" fill="#e1ac3d" stroke="#222" stroke-width="4"/>
+                      <path d="M470,432.6 v21 a35,9.8 0 0 0 70,0 v-21" fill="#173681" stroke="#0f2559" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                      <path d="M470,453.6 v21 a35,9.8 0 0 0 70,0 v-21" fill="#173681" stroke="#0f2559" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                      <path d="M470,474.6 v21 a35,9.8 0 0 0 70,0 v-21" fill="#173681" stroke="#0f2559" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                      <ellipse cx="505" cy="432.6" rx="35" ry="9.8" fill="#6d8fd6" stroke="#0f2559" stroke-width="2.5"/>
+                      <text x="588" y="548" font-size="27" font-weight="700" fill="#173681" text-anchor="middle">SCADA</text>
+                      <text x="588" y="580" font-size="27" font-weight="700" fill="#173681" text-anchor="middle">Supervisory</text>
+                      <text x="588" y="612" font-size="27" font-weight="700" fill="#173681" text-anchor="middle">(Server)</text>
+                      <line x1="752" y1="415" x2="880" y2="415" stroke="#173681" stroke-width="5" stroke-linecap="butt"/>
+                      <polygon points="744,415 761,404.8 761,425.2" fill="#173681"/>
+                      <line x1="880" y1="150" x2="880" y2="700" stroke="#173681" stroke-width="5" stroke-linecap="butt"/>
+                      <line x1="880" y1="150" x2="930" y2="150" stroke="#173681" stroke-width="5" stroke-linecap="butt"/>
+                      <polygon points="938,150 921,160.2 921,139.8" fill="#173681"/>
+                      
+                      <line x1="880" y1="330" x2="930" y2="330" stroke="#173681" stroke-width="5" stroke-linecap="butt"/>
+                      <polygon points="938,330 921,340.2 921,319.8" fill="#173681"/>
+                      
+                      <line x1="880" y1="520" x2="930" y2="520" stroke="#173681" stroke-width="5" stroke-linecap="butt"/>
+                      <polygon points="938,520 921,530.2 921,509.8" fill="#173681"/>
+                      
+                      <line x1="880" y1="700" x2="930" y2="700" stroke="#173681" stroke-width="5" stroke-linecap="butt"/>
+                      <polygon points="938,700 921,710.2 921,689.8" fill="#173681"/>
+                      
+                      <rect x="950" y="90" width="170" height="104" rx="10" fill="#374151" stroke="none" stroke-width="0"/>
+                      <rect x="958" y="98" width="154" height="88" rx="4" fill="#e8f0fb" stroke="none" stroke-width="0"/>
+                      <rect x="1028" y="194" width="14" height="20" rx="0" fill="#6b7280" stroke="none" stroke-width="0"/>
+                      <rect x="997" y="212" width="76" height="10" rx="5" fill="#4b5563" stroke="none" stroke-width="0"/>
+                      <rect x="970.3" y="120" width="30.8" height="44" rx="4" fill="#fff" stroke="#173681" stroke-width="2.5"/>
+                      <rect x="972.3" y="142" width="26.8" height="20" rx="2" fill="#7fb2ee" stroke="none" stroke-width="0"/>
+                      <line x1="1001.1" y1="133.2" x2="1027.3" y2="133.2" stroke="#475569" stroke-width="3" stroke-linecap="butt"/>
+                      <circle cx="1047.3" cy="133.2" r="11.4" fill="#fff" stroke="#173681" stroke-width="2.5"/>
+                      <line x1="1047.3" y1="133.2" x2="1053.5" y2="126.2" stroke="#173681" stroke-width="2.5" stroke-linecap="butt"/>
+                      <rect x="1038.1" y="157.4" width="10.8" height="15.4" rx="0" fill="#3d63b8" stroke="none" stroke-width="0"/>
+                      <rect x="1053.5" y="148.6" width="10.8" height="24.2" rx="0" fill="#e1ac3d" stroke="none" stroke-width="0"/>
+                      <rect x="1068.9" y="155.2" width="10.8" height="17.6" rx="0" fill="#3d63b8" stroke="none" stroke-width="0"/>
+                      <rect x="1084.3" y="142" width="10.8" height="30.8" rx="0" fill="#e1ac3d" stroke="none" stroke-width="0"/>
+                      <rect x="960" y="236" width="150" height="16" rx="4" fill="#9ca3af" stroke="#6b7280" stroke-width="2"/>
+                      <rect x="962" y="270" width="146" height="96" rx="8" fill="#374151" stroke="none" stroke-width="0"/>
+                      <rect x="970" y="278" width="130" height="80" rx="3" fill="#e8f0fb" stroke="none" stroke-width="0"/>
+                      <rect x="980.4" y="298" width="26" height="40" rx="4" fill="#fff" stroke="#173681" stroke-width="2.5"/>
+                      <rect x="982.4" y="318" width="22" height="18" rx="2" fill="#7fb2ee" stroke="none" stroke-width="0"/>
+                      <line x1="1006.4" y1="310" x2="1028.5" y2="310" stroke="#475569" stroke-width="3" stroke-linecap="butt"/>
+                      <circle cx="1045.4" cy="310" r="10.4" fill="#fff" stroke="#173681" stroke-width="2.5"/>
+                      <line x1="1045.4" y1="310" x2="1050.6" y2="303.6" stroke="#173681" stroke-width="2.5" stroke-linecap="butt"/>
+                      <rect x="1037.6" y="332" width="9.1" height="14" rx="0" fill="#3d63b8" stroke="none" stroke-width="0"/>
+                      <rect x="1050.6" y="324" width="9.1" height="22" rx="0" fill="#e1ac3d" stroke="none" stroke-width="0"/>
+                      <rect x="1063.6" y="330" width="9.1" height="16" rx="0" fill="#3d63b8" stroke="none" stroke-width="0"/>
+                      <rect x="1076.6" y="318" width="9.1" height="28" rx="0" fill="#e1ac3d" stroke="none" stroke-width="0"/>
+                      <path d="M944,366 h182 l-14,20 h-154z" fill="#9ca3af" stroke="#6b7280" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                      <rect x="990" y="470" width="70" height="126" rx="12" fill="#1f2937" stroke="none" stroke-width="0"/>
+                      <rect x="996" y="486" width="58" height="92" rx="3" fill="#e8f0fb" stroke="none" stroke-width="0"/>
+                      <rect x="1000.6" y="509" width="11.6" height="46" rx="4" fill="#fff" stroke="#173681" stroke-width="2.5"/>
+                      <rect x="1002.6" y="532" width="7.6" height="21" rx="2" fill="#7fb2ee" stroke="none" stroke-width="0"/>
+                      <line x1="1012.2" y1="522.8" x2="1022.1" y2="522.8" stroke="#475569" stroke-width="3" stroke-linecap="butt"/>
+                      <circle cx="1029.6" cy="522.8" r="12" fill="#fff" stroke="#173681" stroke-width="2.5"/>
+                      <line x1="1029.6" y1="522.8" x2="1032" y2="515.4" stroke="#173681" stroke-width="2.5" stroke-linecap="butt"/>
+                      <rect x="1026.2" y="548.1" width="4.1" height="16.1" rx="0" fill="#3d63b8" stroke="none" stroke-width="0"/>
+                      <rect x="1032" y="538.9" width="4.1" height="25.3" rx="0" fill="#e1ac3d" stroke="none" stroke-width="0"/>
+                      <rect x="1037.8" y="545.8" width="4.1" height="18.4" rx="0" fill="#3d63b8" stroke="none" stroke-width="0"/>
+                      <rect x="1043.6" y="532" width="4.1" height="32.2" rx="0" fill="#e1ac3d" stroke="none" stroke-width="0"/>
+                      <rect x="950" y="640" width="164" height="120" rx="12" fill="#1f2937" stroke="none" stroke-width="0"/>
+                      <rect x="960" y="650" width="144" height="100" rx="3" fill="#e8f0fb" stroke="none" stroke-width="0"/>
+                      <rect x="971.5" y="675" width="28.8" height="50" rx="4" fill="#fff" stroke="#173681" stroke-width="2.5"/>
+                      <rect x="973.5" y="700" width="24.8" height="23" rx="2" fill="#7fb2ee" stroke="none" stroke-width="0"/>
+                      <line x1="1000.3" y1="690" x2="1024.8" y2="690" stroke="#475569" stroke-width="3" stroke-linecap="butt"/>
+                      <circle cx="1043.5" cy="690" r="13" fill="#fff" stroke="#173681" stroke-width="2.5"/>
+                      <line x1="1043.5" y1="690" x2="1049.3" y2="682" stroke="#173681" stroke-width="2.5" stroke-linecap="butt"/>
+                      <rect x="1034.9" y="717.5" width="10.1" height="17.5" rx="0" fill="#3d63b8" stroke="none" stroke-width="0"/>
+                      <rect x="1049.3" y="707.5" width="10.1" height="27.5" rx="0" fill="#e1ac3d" stroke="none" stroke-width="0"/>
+                      <rect x="1063.7" y="715" width="10.1" height="20" rx="0" fill="#3d63b8" stroke="none" stroke-width="0"/>
+                      <rect x="1078.1" y="700" width="10.1" height="35" rx="0" fill="#e1ac3d" stroke="none" stroke-width="0"/>
+                      <circle cx="430" cy="48" r="12" fill="#e1ac3d" stroke="#fff" stroke-width="3"/>
+                      <text x="454" y="57" font-size="25" font-weight="700" fill="#173681" text-anchor="start">Data</text>
+                      <circle cx="560" cy="48" r="12" fill="#173681" stroke="#fff" stroke-width="3"/>
+                      <text x="584" y="57" font-size="25" font-weight="700" fill="#173681" text-anchor="start">Command</text>
+                      <g class="scE1"><rect x="100" y="54" width="134" height="110" rx="14" fill="none" stroke="#e1ac3d" stroke-width="6"/></g>
+                      <g class="scE2"><rect x="100" y="214" width="134" height="110" rx="14" fill="none" stroke="#e1ac3d" stroke-width="6"/></g>
+                      <g class="scE3"><rect x="100" y="504" width="134" height="110" rx="14" fill="none" stroke="#e1ac3d" stroke-width="6"/></g>
+                      <g class="scE4"><rect x="100" y="664" width="134" height="110" rx="14" fill="none" stroke="#e1ac3d" stroke-width="6"/></g>
+                      <g class="scE5"><rect x="100" y="54" width="134" height="110" rx="14" fill="none" stroke="#e1ac3d" stroke-width="6"/></g>
+                      <g class="scE6"><rect x="368" y="146" width="144" height="88" rx="14" fill="none" stroke="#e1ac3d" stroke-width="6"/></g>
+                      <g class="scE7"><rect x="368" y="596" width="144" height="88" rx="14" fill="none" stroke="#e1ac3d" stroke-width="6"/></g>
+                      <g class="scE8"><rect x="368" y="146" width="144" height="88" rx="14" fill="none" stroke="#e1ac3d" stroke-width="6"/></g>
+                      <g class="scE9"><rect x="548" y="318" width="204" height="194" rx="14" fill="none" stroke="#e1ac3d" stroke-width="6"/></g>
+                      <g class="scE10"><rect x="938" y="80" width="196" height="690" rx="18" fill="none" stroke="#e1ac3d" stroke-width="6"/></g>
+                      <g class="scE11"><rect x="938" y="80" width="196" height="200" rx="18" fill="none" stroke="#e1ac3d" stroke-width="6"/></g>
+                      <g class="scE12"><circle r="12" fill="#e1ac3d" stroke="#fff" stroke-width="3.5"/></g>
+                      <g class="scE13"><circle r="12" fill="#e1ac3d" stroke="#fff" stroke-width="3.5"/></g>
+                      <g class="scE14"><circle r="12" fill="#e1ac3d" stroke="#fff" stroke-width="3.5"/></g>
+                      <g class="scE15"><circle r="12" fill="#e1ac3d" stroke="#fff" stroke-width="3.5"/></g>
+                      <g class="scE16"><circle r="12" fill="#e1ac3d" stroke="#fff" stroke-width="3.5"/></g>
+                      <g class="scE17"><circle r="12" fill="#e1ac3d" stroke="#fff" stroke-width="3.5"/></g>
+                      <g class="scE18"><circle r="12" fill="#e1ac3d" stroke="#fff" stroke-width="3.5"/></g>
+                      <g class="scE19"><circle r="12" fill="#e1ac3d" stroke="#fff" stroke-width="3.5"/></g>
+                      <g class="scE20"><circle r="12" fill="#e1ac3d" stroke="#fff" stroke-width="3.5"/></g>
+                      <g class="scE21"><circle r="12" fill="#e1ac3d" stroke="#fff" stroke-width="3.5"/></g>
+                      <g class="scE22"><circle r="12" fill="#e1ac3d" stroke="#fff" stroke-width="3.5"/></g>
+                      <g class="scE23"><circle r="12" fill="#173681" stroke="#fff" stroke-width="3.5"/></g>
+                      <g class="scE24"><circle r="12" fill="#173681" stroke="#fff" stroke-width="3.5"/></g>
+                      <g class="scE25"><circle r="12" fill="#173681" stroke="#fff" stroke-width="3.5"/></g>
+                      <g class="scE26"><rect x="30" y="796" width="1140" height="62" rx="14" fill="#fff" stroke="#173681" stroke-width="3.5"/><text x="600" y="837" font-size="25" font-weight="700" fill="#173681" text-anchor="middle">Field instruments send data to the PLCs, and the PLCs pass it to the SCADA server</text></g>
+                      <g class="scE27"><rect x="30" y="796" width="1140" height="62" rx="14" fill="#fff" stroke="#173681" stroke-width="3.5"/><text x="600" y="837" font-size="25" font-weight="700" fill="#173681" text-anchor="middle">The SCADA server shares the data with every HMI client</text></g>
+                      <g class="scE28"><rect x="30" y="796" width="1140" height="62" rx="14" fill="#fff" stroke="#173681" stroke-width="3.5"/><text x="600" y="837" font-size="25" font-weight="700" fill="#173681" text-anchor="middle">An operator command goes back through the server and PLC to the field instrument</text></g>
+                    </svg>
+                    <img src="../../assets/SCADA Architecture.webp" alt="SCADA System Architecture">
                     <h2>Field Level (Sensors and Actuators)</h2>
                     <p>
                         The field level consists of sensors and actuators installed in the industrial process. Sensors
