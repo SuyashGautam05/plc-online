@@ -11,7 +11,42 @@
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
     />
-  </head>
+    <style>
+      .comparison-table thead{background:#173681}
+      .comparison-table th{background:#173681;color:#fff}
+    </style>
+      <style>
+      .theory-section svg.sw{display:block;width:100%;max-width:min(100%,46rem);height:auto;margin:clamp(14px,2vw,26px) auto;background:#fff;border:1px solid var(--border-color);border-radius:var(--r-2);box-shadow:var(--shadow)}
+      .theory-section svg.sw.wide{max-width:min(100%,60rem)}
+      .theory-section svg.sw text{font-family:'Poppins',sans-serif}
+      @keyframes pbA1{0%{opacity:0}30%{opacity:0}33.333%{opacity:1}56.667%{opacity:1}60%{opacity:0}100%{opacity:0}}.theory-section svg.sw .pbA1{animation:pbA1 6s linear infinite}
+      @keyframes pbA2{0%{transform:translate(215px,245px);opacity:0}2.5%{transform:translate(215px,245px);opacity:0}3.333%{transform:translate(215px,245px);opacity:1}11.667%{transform:translate(215px,305px);opacity:1}26.667%{transform:translate(410px,305px);opacity:1}31.667%{transform:translate(410px,345px);opacity:1}32.5%{transform:translate(410px,345px);opacity:0}100%{transform:translate(410px,345px);opacity:0}}.theory-section svg.sw .pbA2{animation:pbA2 6s linear infinite}
+      @keyframes pbA3{0%{transform:translate(470px,245px);opacity:0}7.5%{transform:translate(470px,245px);opacity:0}8.333%{transform:translate(470px,245px);opacity:1}30%{transform:translate(470px,345px);opacity:1}30.833%{transform:translate(470px,345px);opacity:0}100%{transform:translate(470px,345px);opacity:0}}.theory-section svg.sw .pbA3{animation:pbA3 6s linear infinite}
+      @keyframes pbA4{0%{transform:translate(785px,245px);opacity:0}12.5%{transform:translate(785px,245px);opacity:0}13.333%{transform:translate(785px,245px);opacity:1}20%{transform:translate(785px,305px);opacity:1}36.667%{transform:translate(530px,305px);opacity:1}41.667%{transform:translate(530px,345px);opacity:1}42.5%{transform:translate(530px,345px);opacity:0}100%{transform:translate(530px,345px);opacity:0}}.theory-section svg.sw .pbA4{animation:pbA4 6s linear infinite}
+      @keyframes pbA5{0%{transform:translate(590px,440px);opacity:0}49.167%{transform:translate(590px,440px);opacity:0}50%{transform:translate(590px,440px);opacity:1}58.333%{transform:translate(590px,598px);opacity:1}61.218%{transform:translate(640px,598px);opacity:1}76.603%{transform:translate(640px,640px);opacity:1}77.436%{transform:translate(640px,640px);opacity:0}100%{transform:translate(640px,640px);opacity:0}}.theory-section svg.sw .pbA5{animation:pbA5 6s linear infinite}
+      @keyframes pbA6{0%{transform:translate(590px,440px);opacity:0}49.167%{transform:translate(590px,440px);opacity:0}50%{transform:translate(590px,440px);opacity:1}58.333%{transform:translate(590px,598px);opacity:1}68.141%{transform:translate(760px,598px);opacity:1}80.449%{transform:translate(760px,640px);opacity:1}81.282%{transform:translate(760px,640px);opacity:0}100%{transform:translate(760px,640px);opacity:0}}.theory-section svg.sw .pbA6{animation:pbA6 6s linear infinite}
+      @keyframes pbA7{0%{transform:translate(590px,440px);opacity:0}49.167%{transform:translate(590px,440px);opacity:0}50%{transform:translate(590px,440px);opacity:1}58.333%{transform:translate(590px,598px);opacity:1}75.064%{transform:translate(880px,598px);opacity:1}84.295%{transform:translate(880px,640px);opacity:1}85.128%{transform:translate(880px,640px);opacity:0}100%{transform:translate(880px,640px);opacity:0}}.theory-section svg.sw .pbA7{animation:pbA7 6s linear infinite}
+      @keyframes pbA8{0%{transform:translate(170px,245px);opacity:0}5.833%{transform:translate(170px,245px);opacity:0}6.667%{transform:translate(170px,245px);opacity:1}30%{transform:translate(170px,598px);opacity:1}30.833%{transform:translate(170px,598px);opacity:0}100%{transform:translate(170px,598px);opacity:0}}.theory-section svg.sw .pbA8{animation:pbA8 6s linear infinite}
+      @keyframes pbA9{0%{transform:translate(170px,598px);opacity:0}29.167%{transform:translate(170px,598px);opacity:0}30%{transform:translate(170px,598px);opacity:1}34.487%{transform:translate(100px,598px);opacity:1}47.692%{transform:translate(100px,640px);opacity:1}48.526%{transform:translate(100px,640px);opacity:0}100%{transform:translate(100px,640px);opacity:0}}.theory-section svg.sw .pbA9{animation:pbA9 6s linear infinite}
+      @keyframes pbA10{0%{transform:translate(170px,598px);opacity:0}29.167%{transform:translate(170px,598px);opacity:0}30%{transform:translate(170px,598px);opacity:1}33.846%{transform:translate(230px,598px);opacity:1}47.308%{transform:translate(230px,640px);opacity:1}48.141%{transform:translate(230px,640px);opacity:0}100%{transform:translate(230px,640px);opacity:0}}.theory-section svg.sw .pbA10{animation:pbA10 6s linear infinite}
+      @keyframes pbA11{0%{transform:translate(170px,598px);opacity:0}29.167%{transform:translate(170px,598px);opacity:0}30%{transform:translate(170px,598px);opacity:1}42.179%{transform:translate(360px,598px);opacity:1}52.308%{transform:translate(360px,640px);opacity:1}53.141%{transform:translate(360px,640px);opacity:0}100%{transform:translate(360px,640px);opacity:0}}.theory-section svg.sw .pbA11{animation:pbA11 6s linear infinite}
+      @keyframes pbB12{0%{opacity:0}40.833%{opacity:0}43.333%{opacity:1}61.667%{opacity:1}64.167%{opacity:0}100%{opacity:0}}.theory-section svg.sw .pbB12{animation:pbB12 6s linear infinite}
+      @keyframes pbB13{0%{opacity:0}40.833%{opacity:0}43.333%{opacity:1}61.667%{opacity:1}64.167%{opacity:0}100%{opacity:0}}.theory-section svg.sw .pbB13{animation:pbB13 6s linear infinite}
+      @keyframes pbB14{0%{opacity:0}40.833%{opacity:0}43.333%{opacity:1}61.667%{opacity:1}64.167%{opacity:0}100%{opacity:0}}.theory-section svg.sw .pbB14{animation:pbB14 6s linear infinite}
+      @keyframes pbB15{0%{opacity:0}40.833%{opacity:0}43.333%{opacity:1}61.667%{opacity:1}64.167%{opacity:0}100%{opacity:0}}.theory-section svg.sw .pbB15{animation:pbB15 6s linear infinite}
+      @keyframes pbB16{0%{transform:translate(500px,260px);opacity:0}4.167%{transform:translate(500px,260px);opacity:0}5%{transform:translate(500px,260px);opacity:1}20%{transform:translate(500px,400px);opacity:1}30%{transform:translate(500px,560px);opacity:1}30.833%{transform:translate(500px,560px);opacity:0}100%{transform:translate(500px,560px);opacity:0}}.theory-section svg.sw .pbB16{animation:pbB16 6s linear infinite}
+      @keyframes pbB17{0%{transform:translate(500px,560px);opacity:0}29.167%{transform:translate(500px,560px);opacity:0}30%{transform:translate(500px,560px);opacity:1}43.333%{transform:translate(260px,560px);opacity:1}48.333%{transform:translate(260px,646px);opacity:1}49.167%{transform:translate(260px,646px);opacity:0}100%{transform:translate(260px,646px);opacity:0}}.theory-section svg.sw .pbB17{animation:pbB17 6s linear infinite}
+      @keyframes pbB18{0%{transform:translate(500px,560px);opacity:0}29.167%{transform:translate(500px,560px);opacity:0}30%{transform:translate(500px,560px);opacity:1}34.444%{transform:translate(420px,560px);opacity:1}46.111%{transform:translate(420px,646px);opacity:1}46.944%{transform:translate(420px,646px);opacity:0}100%{transform:translate(420px,646px);opacity:0}}.theory-section svg.sw .pbB18{animation:pbB18 6s linear infinite}
+      @keyframes pbB19{0%{transform:translate(500px,560px);opacity:0}29.167%{transform:translate(500px,560px);opacity:0}30%{transform:translate(500px,560px);opacity:1}34.444%{transform:translate(580px,560px);opacity:1}46.111%{transform:translate(580px,646px);opacity:1}46.944%{transform:translate(580px,646px);opacity:0}100%{transform:translate(580px,646px);opacity:0}}.theory-section svg.sw .pbB19{animation:pbB19 6s linear infinite}
+      @keyframes pbB20{0%{transform:translate(500px,560px);opacity:0}29.167%{transform:translate(500px,560px);opacity:0}30%{transform:translate(500px,560px);opacity:1}43.333%{transform:translate(740px,560px);opacity:1}48.333%{transform:translate(740px,646px);opacity:1}49.167%{transform:translate(740px,646px);opacity:0}100%{transform:translate(740px,646px);opacity:0}}.theory-section svg.sw .pbB20{animation:pbB20 6s linear infinite}
+      @keyframes pbB21{0%{transform:translate(260px,646px);opacity:0}62.5%{transform:translate(260px,646px);opacity:0}63.333%{transform:translate(260px,646px);opacity:1}71.667%{transform:translate(260px,560px);opacity:1}85%{transform:translate(500px,560px);opacity:1}85.833%{transform:translate(500px,560px);opacity:0}100%{transform:translate(500px,560px);opacity:0}}.theory-section svg.sw .pbB21{animation:pbB21 6s linear infinite}
+      @keyframes pbB22{0%{transform:translate(420px,646px);opacity:0}62.5%{transform:translate(420px,646px);opacity:0}63.333%{transform:translate(420px,646px);opacity:1}71.667%{transform:translate(420px,560px);opacity:1}76.111%{transform:translate(500px,560px);opacity:1}76.944%{transform:translate(500px,560px);opacity:0}100%{transform:translate(500px,560px);opacity:0}}.theory-section svg.sw .pbB22{animation:pbB22 6s linear infinite}
+      @keyframes pbB23{0%{transform:translate(580px,646px);opacity:0}62.5%{transform:translate(580px,646px);opacity:0}63.333%{transform:translate(580px,646px);opacity:1}71.667%{transform:translate(580px,560px);opacity:1}76.111%{transform:translate(500px,560px);opacity:1}76.944%{transform:translate(500px,560px);opacity:0}100%{transform:translate(500px,560px);opacity:0}}.theory-section svg.sw .pbB23{animation:pbB23 6s linear infinite}
+      @keyframes pbB24{0%{transform:translate(740px,646px);opacity:0}62.5%{transform:translate(740px,646px);opacity:0}63.333%{transform:translate(740px,646px);opacity:1}71.667%{transform:translate(740px,560px);opacity:1}85%{transform:translate(500px,560px);opacity:1}85.833%{transform:translate(500px,560px);opacity:0}100%{transform:translate(500px,560px);opacity:0}}.theory-section svg.sw .pbB24{animation:pbB24 6s linear infinite}
+      @keyframes pbB25{0%{transform:translate(500px,560px);opacity:0}84.167%{transform:translate(500px,560px);opacity:0}85%{transform:translate(500px,560px);opacity:1}93.333%{transform:translate(500px,400px);opacity:1}99.167%{transform:translate(500px,300px);opacity:1}100%{transform:translate(500px,300px);opacity:0}}.theory-section svg.sw .pbB25{animation:pbB25 6s linear infinite}
+      @media (prefers-reduced-motion:reduce){.theory-section svg.sw [class^="pbA"]{animation-play-state:paused!important;animation-delay:-1.3s!important}.theory-section svg.sw [class^="pbB"]{animation-play-state:paused!important;animation-delay:-2.9s!important}}
+    </style>
+</head>
 
   <body>
     <div class="container">
@@ -48,50 +83,236 @@
             </p>
 
             <img
-              style="
-                margin-left: 2px;
-                margin-bottom: 30px;
-                border: 2px solid black;
-                align-self: center;
-                height: auto;
-                width: auto;
-                border-radius: 20px;
-              "
-              src="../../assets/Profibus_2.png"
-              alt="Profibus_2"
-                />
-                <img
-              style="
-                margin-left: 2px;
-                margin-bottom: 30px;
-                border: 2px solid black;
-                align-self: center;
-                height: auto;
-                width: auto;
-                border-radius: 20px;
-              "
-              src="../../assets/Profibus_3.png"
-              alt="Profibus_3"
-                />
+              src="../../assets/Profibus.webp"
+              alt="Profibus"
+            />
+
+            <svg class="sw wide" viewBox="0 0 1000 440" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Profibus stands for Process Field Bus: an industrial communication protocol that is an open standard and OSI compliant">
+              <defs><linearGradient id="tkg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#cbd5e1"/><stop offset=".45" stop-color="#f1f5f9"/><stop offset="1" stop-color="#94a3b8"/></linearGradient></defs>
+              <rect x="0" y="0" width="1000" height="440" rx="0" fill="#fff" stroke="none" stroke-width="0"/>
+              <rect x="10" y="10" width="980" height="420" rx="24" fill="#fff" stroke="#173681" stroke-width="6"/>
+              <rect x="40" y="50" width="330" height="110" rx="55" fill="#173681" stroke="none" stroke-width="0"/>
+              <text x="205" y="126" font-size="62" font-weight="700" fill="#fff" text-anchor="middle">Profibus</text>
+              <line x1="395" y1="105" x2="470" y2="105" stroke="#173681" stroke-width="9" stroke-linecap="butt"/>
+              <polygon points="494,105 460,125.4 460,84.6" fill="#173681"/>
+              <rect x="515" y="50" width="445" height="110" rx="55" fill="#e1ac3d" stroke="none" stroke-width="0"/>
+              <text x="737" y="122" font-size="46" font-weight="700" fill="#173681" text-anchor="middle">Process Field Bus</text>
+              <rect x="20" y="215" width="310" height="185" rx="26" fill="#dbe5f7" stroke="#173681" stroke-width="5"/>
+              <text x="175" y="266" font-size="32" font-weight="700" fill="#173681" text-anchor="middle">Industrial</text>
+              <text x="175" y="316" font-size="32" font-weight="700" fill="#173681" text-anchor="middle">Communication</text>
+              <text x="175" y="366" font-size="32" font-weight="700" fill="#173681" text-anchor="middle">Protocol</text>
+              <rect x="345" y="215" width="310" height="185" rx="26" fill="#dbe5f7" stroke="#173681" stroke-width="5"/>
+              <text x="500" y="291" font-size="32" font-weight="700" fill="#173681" text-anchor="middle">Open</text>
+              <text x="500" y="341" font-size="32" font-weight="700" fill="#173681" text-anchor="middle">standard</text>
+              <rect x="670" y="215" width="310" height="185" rx="26" fill="#dbe5f7" stroke="#173681" stroke-width="5"/>
+              <text x="825" y="291" font-size="32" font-weight="700" fill="#173681" text-anchor="middle">OSI</text>
+              <text x="825" y="341" font-size="32" font-weight="700" fill="#173681" text-anchor="middle">Compliant</text>
+            </svg>
+                <svg class="sw wide" viewBox="0 0 1000 760" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Three PLCs connect through a ProfiHub to a Profibus segment with three devices; one PLC also connects to a ControlNet segment with three devices">
+              <defs><linearGradient id="tkg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#cbd5e1"/><stop offset=".45" stop-color="#f1f5f9"/><stop offset="1" stop-color="#94a3b8"/></linearGradient></defs>
+              <rect x="0" y="0" width="1000" height="760" rx="0" fill="#fff" stroke="none" stroke-width="0"/>
+              <rect x="70" y="18" width="200" height="56" rx="12" fill="#173681" stroke="none" stroke-width="0"/>
+              <text x="170" y="57" font-size="34" font-weight="700" fill="#fff" text-anchor="middle">PLC A</text>
+              <rect x="45" y="95" width="250" height="150" rx="10" fill="#f3f4f6" stroke="#173681" stroke-width="5"/>
+              <rect x="57" y="107" width="70" height="126" rx="6" fill="#173681" stroke="none" stroke-width="0"/>
+              <rect x="67" y="119" width="50" height="30" rx="3" fill="#dbe5f7" stroke="none" stroke-width="0"/>
+              <circle cx="72" cy="179" r="6" fill="#e1ac3d" stroke="#222" stroke-width="4"/>
+              <circle cx="92" cy="179" r="6" fill="#e1ac3d" stroke="#222" stroke-width="4"/>
+              <circle cx="112" cy="179" r="6" fill="#e1ac3d" stroke="#222" stroke-width="4"/>
+              <rect x="140" y="107" width="29" height="126" rx="3" fill="#fff" stroke="#173681" stroke-width="3.5"/>
+              <rect x="147" y="121" width="15" height="9" rx="2" fill="#173681" stroke="none" stroke-width="0"/>
+              <rect x="147" y="147" width="15" height="9" rx="2" fill="#9ca3af" stroke="none" stroke-width="0"/>
+              <rect x="147" y="173" width="15" height="9" rx="2" fill="#173681" stroke="none" stroke-width="0"/>
+              <rect x="147" y="199" width="15" height="9" rx="2" fill="#9ca3af" stroke="none" stroke-width="0"/>
+              <rect x="174" y="107" width="29" height="126" rx="3" fill="#fff" stroke="#173681" stroke-width="3.5"/>
+              <rect x="181" y="121" width="15" height="9" rx="2" fill="#173681" stroke="none" stroke-width="0"/>
+              <rect x="181" y="147" width="15" height="9" rx="2" fill="#9ca3af" stroke="none" stroke-width="0"/>
+              <rect x="181" y="173" width="15" height="9" rx="2" fill="#173681" stroke="none" stroke-width="0"/>
+              <rect x="181" y="199" width="15" height="9" rx="2" fill="#9ca3af" stroke="none" stroke-width="0"/>
+              <rect x="208" y="107" width="29" height="126" rx="3" fill="#fff" stroke="#173681" stroke-width="3.5"/>
+              <rect x="215" y="121" width="15" height="9" rx="2" fill="#173681" stroke="none" stroke-width="0"/>
+              <rect x="215" y="147" width="15" height="9" rx="2" fill="#9ca3af" stroke="none" stroke-width="0"/>
+              <rect x="215" y="173" width="15" height="9" rx="2" fill="#173681" stroke="none" stroke-width="0"/>
+              <rect x="215" y="199" width="15" height="9" rx="2" fill="#9ca3af" stroke="none" stroke-width="0"/>
+              <rect x="242" y="107" width="29" height="126" rx="3" fill="#e1ac3d" stroke="#173681" stroke-width="3.5"/>
+              <rect x="249" y="121" width="15" height="9" rx="2" fill="#173681" stroke="none" stroke-width="0"/>
+              <rect x="249" y="147" width="15" height="9" rx="2" fill="#9ca3af" stroke="none" stroke-width="0"/>
+              <rect x="249" y="173" width="15" height="9" rx="2" fill="#173681" stroke="none" stroke-width="0"/>
+              <rect x="249" y="199" width="15" height="9" rx="2" fill="#9ca3af" stroke="none" stroke-width="0"/>
+              <rect x="400" y="18" width="200" height="56" rx="12" fill="#173681" stroke="none" stroke-width="0"/>
+              <text x="500" y="57" font-size="34" font-weight="700" fill="#fff" text-anchor="middle">PLC B</text>
+              <rect x="375" y="95" width="250" height="150" rx="10" fill="#f3f4f6" stroke="#173681" stroke-width="5"/>
+              <rect x="387" y="107" width="70" height="126" rx="6" fill="#173681" stroke="none" stroke-width="0"/>
+              <rect x="397" y="119" width="50" height="30" rx="3" fill="#dbe5f7" stroke="none" stroke-width="0"/>
+              <circle cx="402" cy="179" r="6" fill="#e1ac3d" stroke="#222" stroke-width="4"/>
+              <circle cx="422" cy="179" r="6" fill="#e1ac3d" stroke="#222" stroke-width="4"/>
+              <circle cx="442" cy="179" r="6" fill="#e1ac3d" stroke="#222" stroke-width="4"/>
+              <rect x="470" y="107" width="29" height="126" rx="3" fill="#fff" stroke="#173681" stroke-width="3.5"/>
+              <rect x="477" y="121" width="15" height="9" rx="2" fill="#173681" stroke="none" stroke-width="0"/>
+              <rect x="477" y="147" width="15" height="9" rx="2" fill="#9ca3af" stroke="none" stroke-width="0"/>
+              <rect x="477" y="173" width="15" height="9" rx="2" fill="#173681" stroke="none" stroke-width="0"/>
+              <rect x="477" y="199" width="15" height="9" rx="2" fill="#9ca3af" stroke="none" stroke-width="0"/>
+              <rect x="504" y="107" width="29" height="126" rx="3" fill="#fff" stroke="#173681" stroke-width="3.5"/>
+              <rect x="511" y="121" width="15" height="9" rx="2" fill="#173681" stroke="none" stroke-width="0"/>
+              <rect x="511" y="147" width="15" height="9" rx="2" fill="#9ca3af" stroke="none" stroke-width="0"/>
+              <rect x="511" y="173" width="15" height="9" rx="2" fill="#173681" stroke="none" stroke-width="0"/>
+              <rect x="511" y="199" width="15" height="9" rx="2" fill="#9ca3af" stroke="none" stroke-width="0"/>
+              <rect x="538" y="107" width="29" height="126" rx="3" fill="#fff" stroke="#173681" stroke-width="3.5"/>
+              <rect x="545" y="121" width="15" height="9" rx="2" fill="#173681" stroke="none" stroke-width="0"/>
+              <rect x="545" y="147" width="15" height="9" rx="2" fill="#9ca3af" stroke="none" stroke-width="0"/>
+              <rect x="545" y="173" width="15" height="9" rx="2" fill="#173681" stroke="none" stroke-width="0"/>
+              <rect x="545" y="199" width="15" height="9" rx="2" fill="#9ca3af" stroke="none" stroke-width="0"/>
+              <rect x="572" y="107" width="29" height="126" rx="3" fill="#fff" stroke="#173681" stroke-width="3.5"/>
+              <rect x="579" y="121" width="15" height="9" rx="2" fill="#173681" stroke="none" stroke-width="0"/>
+              <rect x="579" y="147" width="15" height="9" rx="2" fill="#9ca3af" stroke="none" stroke-width="0"/>
+              <rect x="579" y="173" width="15" height="9" rx="2" fill="#173681" stroke="none" stroke-width="0"/>
+              <rect x="579" y="199" width="15" height="9" rx="2" fill="#9ca3af" stroke="none" stroke-width="0"/>
+              <rect x="730" y="18" width="200" height="56" rx="12" fill="#173681" stroke="none" stroke-width="0"/>
+              <text x="830" y="57" font-size="34" font-weight="700" fill="#fff" text-anchor="middle">PLC C</text>
+              <rect x="705" y="95" width="250" height="150" rx="10" fill="#f3f4f6" stroke="#173681" stroke-width="5"/>
+              <rect x="717" y="107" width="70" height="126" rx="6" fill="#173681" stroke="none" stroke-width="0"/>
+              <rect x="727" y="119" width="50" height="30" rx="3" fill="#dbe5f7" stroke="none" stroke-width="0"/>
+              <circle cx="732" cy="179" r="6" fill="#e1ac3d" stroke="#222" stroke-width="4"/>
+              <circle cx="752" cy="179" r="6" fill="#e1ac3d" stroke="#222" stroke-width="4"/>
+              <circle cx="772" cy="179" r="6" fill="#e1ac3d" stroke="#222" stroke-width="4"/>
+              <rect x="800" y="107" width="29" height="126" rx="3" fill="#fff" stroke="#173681" stroke-width="3.5"/>
+              <rect x="807" y="121" width="15" height="9" rx="2" fill="#173681" stroke="none" stroke-width="0"/>
+              <rect x="807" y="147" width="15" height="9" rx="2" fill="#9ca3af" stroke="none" stroke-width="0"/>
+              <rect x="807" y="173" width="15" height="9" rx="2" fill="#173681" stroke="none" stroke-width="0"/>
+              <rect x="807" y="199" width="15" height="9" rx="2" fill="#9ca3af" stroke="none" stroke-width="0"/>
+              <rect x="834" y="107" width="29" height="126" rx="3" fill="#fff" stroke="#173681" stroke-width="3.5"/>
+              <rect x="841" y="121" width="15" height="9" rx="2" fill="#173681" stroke="none" stroke-width="0"/>
+              <rect x="841" y="147" width="15" height="9" rx="2" fill="#9ca3af" stroke="none" stroke-width="0"/>
+              <rect x="841" y="173" width="15" height="9" rx="2" fill="#173681" stroke="none" stroke-width="0"/>
+              <rect x="841" y="199" width="15" height="9" rx="2" fill="#9ca3af" stroke="none" stroke-width="0"/>
+              <rect x="868" y="107" width="29" height="126" rx="3" fill="#fff" stroke="#173681" stroke-width="3.5"/>
+              <rect x="875" y="121" width="15" height="9" rx="2" fill="#173681" stroke="none" stroke-width="0"/>
+              <rect x="875" y="147" width="15" height="9" rx="2" fill="#9ca3af" stroke="none" stroke-width="0"/>
+              <rect x="875" y="173" width="15" height="9" rx="2" fill="#173681" stroke="none" stroke-width="0"/>
+              <rect x="875" y="199" width="15" height="9" rx="2" fill="#9ca3af" stroke="none" stroke-width="0"/>
+              <rect x="902" y="107" width="29" height="126" rx="3" fill="#fff" stroke="#173681" stroke-width="3.5"/>
+              <rect x="909" y="121" width="15" height="9" rx="2" fill="#173681" stroke="none" stroke-width="0"/>
+              <rect x="909" y="147" width="15" height="9" rx="2" fill="#9ca3af" stroke="none" stroke-width="0"/>
+              <rect x="909" y="173" width="15" height="9" rx="2" fill="#173681" stroke="none" stroke-width="0"/>
+              <rect x="909" y="199" width="15" height="9" rx="2" fill="#9ca3af" stroke="none" stroke-width="0"/>
+              <path d="M170,245 V590" fill="none" stroke="#173681" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+              <path d="M215,245 V305 H410 V345" fill="none" stroke="#e1ac3d" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+              <path d="M470,245 V345" fill="none" stroke="#e1ac3d" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+              <path d="M785,245 V305 H530 V345" fill="none" stroke="#e1ac3d" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+              <path d="M590,440 V590" fill="none" stroke="#e1ac3d" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+              <g class="pbA1"><rect x="368" y="332" width="264" height="126" rx="24" fill="none" stroke="#e1ac3d" stroke-width="8"/></g>
+              <rect x="380" y="345" width="240" height="95" rx="14" fill="#374151" stroke="#173681" stroke-width="4"/>
+              <rect x="390" y="362" width="40" height="50" rx="5" fill="#d1d5db" stroke="#111827" stroke-width="3"/>
+              <circle cx="401" cy="374" r="3.5" fill="#111827" stroke="#222" stroke-width="4"/>
+              <circle cx="419" cy="374" r="3.5" fill="#111827" stroke="#222" stroke-width="4"/>
+              <circle cx="401" cy="388" r="3.5" fill="#111827" stroke="#222" stroke-width="4"/>
+              <circle cx="419" cy="388" r="3.5" fill="#111827" stroke="#222" stroke-width="4"/>
+              <rect x="450" y="362" width="40" height="50" rx="5" fill="#d1d5db" stroke="#111827" stroke-width="3"/>
+              <circle cx="461" cy="374" r="3.5" fill="#111827" stroke="#222" stroke-width="4"/>
+              <circle cx="479" cy="374" r="3.5" fill="#111827" stroke="#222" stroke-width="4"/>
+              <circle cx="461" cy="388" r="3.5" fill="#111827" stroke="#222" stroke-width="4"/>
+              <circle cx="479" cy="388" r="3.5" fill="#111827" stroke="#222" stroke-width="4"/>
+              <rect x="510" y="362" width="40" height="50" rx="5" fill="#d1d5db" stroke="#111827" stroke-width="3"/>
+              <circle cx="521" cy="374" r="3.5" fill="#111827" stroke="#222" stroke-width="4"/>
+              <circle cx="539" cy="374" r="3.5" fill="#111827" stroke="#222" stroke-width="4"/>
+              <circle cx="521" cy="388" r="3.5" fill="#111827" stroke="#222" stroke-width="4"/>
+              <circle cx="539" cy="388" r="3.5" fill="#111827" stroke="#222" stroke-width="4"/>
+              <rect x="570" y="362" width="40" height="50" rx="5" fill="#d1d5db" stroke="#111827" stroke-width="3"/>
+              <circle cx="581" cy="374" r="3.5" fill="#111827" stroke="#222" stroke-width="4"/>
+              <circle cx="599" cy="374" r="3.5" fill="#111827" stroke="#222" stroke-width="4"/>
+              <circle cx="581" cy="388" r="3.5" fill="#111827" stroke="#222" stroke-width="4"/>
+              <circle cx="599" cy="388" r="3.5" fill="#111827" stroke="#222" stroke-width="4"/>
+              <rect x="655" y="355" width="170" height="56" rx="12" fill="#173681" stroke="none" stroke-width="0"/>
+              <text x="740" y="394" font-size="34" font-weight="700" fill="#fff" text-anchor="middle">ProfiHub</text>
+              <line x1="625" y1="383" x2="655" y2="383" stroke="#173681" stroke-width="5" stroke-linecap="butt"/>
+              <rect x="40" y="590" width="360" height="16" rx="4" fill="#9ca3af" stroke="#6b7280" stroke-width="2"/>
+              <rect x="540" y="590" width="430" height="16" rx="4" fill="#9ca3af" stroke="#6b7280" stroke-width="2"/>
+              <rect x="205" y="520" width="200" height="56" rx="12" fill="#173681" stroke="none" stroke-width="0"/>
+              <text x="305" y="559" font-size="34" font-weight="700" fill="#fff" text-anchor="middle">ControlNet</text>
+              <rect x="770" y="520" width="190" height="56" rx="12" fill="#e1ac3d" stroke="none" stroke-width="0"/>
+              <text x="865" y="559" font-size="34" font-weight="700" fill="#173681" text-anchor="middle">Profibus</text>
+              <line x1="100" y1="614" x2="100" y2="650" stroke="#173681" stroke-width="7" stroke-linecap="butt"/>
+              <rect x="54" y="650" width="92" height="70" rx="14" fill="#173681" stroke="none" stroke-width="0"/>
+              <rect x="72" y="664" width="56" height="22" rx="4" fill="#dbe5f7" stroke="none" stroke-width="0"/>
+              <circle cx="100" cy="703" r="6" fill="#e1ac3d" stroke="#222" stroke-width="4"/>
+              <line x1="230" y1="614" x2="230" y2="650" stroke="#173681" stroke-width="7" stroke-linecap="butt"/>
+              <rect x="184" y="650" width="92" height="70" rx="14" fill="#173681" stroke="none" stroke-width="0"/>
+              <rect x="202" y="664" width="56" height="22" rx="4" fill="#dbe5f7" stroke="none" stroke-width="0"/>
+              <circle cx="230" cy="703" r="6" fill="#e1ac3d" stroke="#222" stroke-width="4"/>
+              <line x1="360" y1="614" x2="360" y2="650" stroke="#173681" stroke-width="7" stroke-linecap="butt"/>
+              <rect x="314" y="650" width="92" height="70" rx="14" fill="#173681" stroke="none" stroke-width="0"/>
+              <rect x="332" y="664" width="56" height="22" rx="4" fill="#dbe5f7" stroke="none" stroke-width="0"/>
+              <circle cx="360" cy="703" r="6" fill="#e1ac3d" stroke="#222" stroke-width="4"/>
+              <line x1="640" y1="614" x2="640" y2="650" stroke="#173681" stroke-width="7" stroke-linecap="butt"/>
+              <rect x="594" y="650" width="92" height="70" rx="14" fill="#173681" stroke="none" stroke-width="0"/>
+              <rect x="612" y="664" width="56" height="22" rx="4" fill="#dbe5f7" stroke="none" stroke-width="0"/>
+              <circle cx="640" cy="703" r="6" fill="#e1ac3d" stroke="#222" stroke-width="4"/>
+              <line x1="760" y1="614" x2="760" y2="650" stroke="#173681" stroke-width="7" stroke-linecap="butt"/>
+              <rect x="714" y="650" width="92" height="70" rx="14" fill="#173681" stroke="none" stroke-width="0"/>
+              <rect x="732" y="664" width="56" height="22" rx="4" fill="#dbe5f7" stroke="none" stroke-width="0"/>
+              <circle cx="760" cy="703" r="6" fill="#e1ac3d" stroke="#222" stroke-width="4"/>
+              <line x1="880" y1="614" x2="880" y2="650" stroke="#173681" stroke-width="7" stroke-linecap="butt"/>
+              <rect x="834" y="650" width="92" height="70" rx="14" fill="#173681" stroke="none" stroke-width="0"/>
+              <rect x="852" y="664" width="56" height="22" rx="4" fill="#dbe5f7" stroke="none" stroke-width="0"/>
+              <circle cx="880" cy="703" r="6" fill="#e1ac3d" stroke="#222" stroke-width="4"/>
+              <g class="pbA2"><circle r="12" fill="#173681" stroke="#fff" stroke-width="3.5"/></g>
+              <g class="pbA3"><circle r="12" fill="#173681" stroke="#fff" stroke-width="3.5"/></g>
+              <g class="pbA4"><circle r="12" fill="#173681" stroke="#fff" stroke-width="3.5"/></g>
+              <g class="pbA5"><circle r="12" fill="#173681" stroke="#fff" stroke-width="3.5"/></g>
+              <g class="pbA6"><circle r="12" fill="#173681" stroke="#fff" stroke-width="3.5"/></g>
+              <g class="pbA7"><circle r="12" fill="#173681" stroke="#fff" stroke-width="3.5"/></g>
+              <g class="pbA8"><circle r="12" fill="#e1ac3d" stroke="#fff" stroke-width="3.5"/></g>
+              <g class="pbA9"><circle r="12" fill="#e1ac3d" stroke="#fff" stroke-width="3.5"/></g>
+              <g class="pbA10"><circle r="12" fill="#e1ac3d" stroke="#fff" stroke-width="3.5"/></g>
+              <g class="pbA11"><circle r="12" fill="#e1ac3d" stroke="#fff" stroke-width="3.5"/></g>
+            </svg>
 
             <p>
               It is designed for <b>deterministic communication,</b> ensuring
               predictable and real-time data transfer.
             </p>
 
-            <img
-              style="
-                margin-left: 2px;
-                margin-bottom: 30px;
-                border: 2px solid black;
-                align-self: center;
-                height: auto;
-                width: auto;
-                border-radius: 20px;
-              "
-              src="../../assets/Profibus_4.png"
-              alt="Profibus_4"
-                />
+            <svg class="sw wide" viewBox="0 0 1100 560" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Fieldbus network topologies: ring, branch, star and daisy chain">
+              <defs><linearGradient id="tkg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#cbd5e1"/><stop offset=".45" stop-color="#f1f5f9"/><stop offset="1" stop-color="#94a3b8"/></linearGradient></defs>
+              <rect x="0" y="0" width="1100" height="560" rx="0" fill="#fff" stroke="none" stroke-width="0"/>
+              <rect x="160" y="20" width="780" height="84" rx="14" fill="#173681" stroke="none" stroke-width="0"/>
+              <text x="550" y="79" font-size="42" font-weight="700" fill="#fff" text-anchor="middle">Fieldbus Networks' Topologies</text>
+              <circle cx="147" cy="275" r="88" fill="none" stroke="#6b7280" stroke-width="6"/>
+              <rect x="112" y="169" width="70" height="36" rx="6" fill="#173681" stroke="none" stroke-width="0"/>
+              <rect x="112" y="345" width="70" height="36" rx="6" fill="#173681" stroke="none" stroke-width="0"/>
+              <rect x="24" y="257" width="70" height="36" rx="6" fill="#173681" stroke="none" stroke-width="0"/>
+              <rect x="200" y="257" width="70" height="36" rx="6" fill="#173681" stroke="none" stroke-width="0"/>
+              <line x1="412" y1="185" x2="412" y2="360" stroke="#6b7280" stroke-width="6" stroke-linecap="butt"/>
+              <line x1="342" y1="258" x2="412" y2="258" stroke="#6b7280" stroke-width="6" stroke-linecap="butt"/>
+              <line x1="342" y1="345" x2="412" y2="345" stroke="#6b7280" stroke-width="6" stroke-linecap="butt"/>
+              <line x1="412" y1="300" x2="472" y2="300" stroke="#6b7280" stroke-width="6" stroke-linecap="butt"/>
+              <rect x="377" y="167" width="70" height="36" rx="6" fill="#173681" stroke="none" stroke-width="0"/>
+              <rect x="307" y="240" width="70" height="36" rx="6" fill="#173681" stroke="none" stroke-width="0"/>
+              <rect x="307" y="327" width="70" height="36" rx="6" fill="#173681" stroke="none" stroke-width="0"/>
+              <rect x="437" y="282" width="70" height="36" rx="6" fill="#173681" stroke="none" stroke-width="0"/>
+              <line x1="687" y1="215" x2="587" y2="300" stroke="#6b7280" stroke-width="6" stroke-linecap="butt"/>
+              <line x1="687" y1="215" x2="637" y2="380" stroke="#6b7280" stroke-width="6" stroke-linecap="butt"/>
+              <line x1="687" y1="215" x2="732" y2="365" stroke="#6b7280" stroke-width="6" stroke-linecap="butt"/>
+              <line x1="687" y1="215" x2="792" y2="300" stroke="#6b7280" stroke-width="6" stroke-linecap="butt"/>
+              <rect x="632" y="185" width="110" height="40" rx="6" fill="#173681" stroke="none" stroke-width="0"/>
+              <rect x="552" y="282" width="70" height="36" rx="6" fill="#173681" stroke="none" stroke-width="0"/>
+              <rect x="602" y="362" width="70" height="36" rx="6" fill="#173681" stroke="none" stroke-width="0"/>
+              <rect x="697" y="347" width="70" height="36" rx="6" fill="#173681" stroke="none" stroke-width="0"/>
+              <rect x="757" y="282" width="70" height="36" rx="6" fill="#173681" stroke="none" stroke-width="0"/>
+              <path d="M881,253 V330 H948 V253" fill="none" stroke="#6b7280" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+              <path d="M976,253 V330 H1043 V253" fill="none" stroke="#6b7280" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+              <rect x="837" y="217" width="60" height="36" rx="6" fill="#173681" stroke="none" stroke-width="0"/>
+              <rect x="932" y="217" width="60" height="36" rx="6" fill="#173681" stroke="none" stroke-width="0"/>
+              <rect x="1027" y="217" width="60" height="36" rx="6" fill="#173681" stroke="none" stroke-width="0"/>
+              <rect x="22" y="455" width="250" height="66" rx="14" fill="#173681" stroke="none" stroke-width="0"/>
+              <text x="147" y="500" font-size="36" font-weight="700" fill="#fff" text-anchor="middle">Ring</text>
+              <rect x="287" y="455" width="250" height="66" rx="14" fill="#173681" stroke="none" stroke-width="0"/>
+              <text x="412" y="500" font-size="36" font-weight="700" fill="#fff" text-anchor="middle">Branch</text>
+              <rect x="562" y="455" width="250" height="66" rx="14" fill="#173681" stroke="none" stroke-width="0"/>
+              <text x="687" y="500" font-size="36" font-weight="700" fill="#fff" text-anchor="middle">Star</text>
+              <rect x="837" y="455" width="250" height="66" rx="14" fill="#173681" stroke="none" stroke-width="0"/>
+              <text x="962" y="500" font-size="36" font-weight="700" fill="#fff" text-anchor="middle">Daisy Chain</text>
+            </svg>
 
             <h2>Features of Profibus</h2>
             <ul>
@@ -109,19 +330,25 @@
 
             <h2>Types of Profibus</h2>
 
-            <img
-              style="
-                margin-left: 2px;
-                margin-bottom: 30px;
-                border: 2px solid black;
-                align-self: center;
-                height: auto;
-                width: auto;
-                border-radius: 20px;
-              "
-              src="../../assets/Types of Profibus.png"
-              alt="Types of Profibus"
-                />
+            <svg class="sw wide" viewBox="0 0 1000 540" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Profibus has three variants: Profibus DP, Profibus FMS and Profibus PA">
+              <defs><linearGradient id="tkg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#cbd5e1"/><stop offset=".45" stop-color="#f1f5f9"/><stop offset="1" stop-color="#94a3b8"/></linearGradient></defs>
+              <rect x="0" y="0" width="1000" height="540" rx="0" fill="#fff" stroke="none" stroke-width="0"/>
+              <text x="500" y="78" font-size="60" font-weight="700" fill="#173681" text-anchor="middle">Profibus</text>
+              <rect x="40" y="112" width="920" height="120" rx="24" fill="#dbe5f7" stroke="#173681" stroke-width="5"/>
+              <text x="500" y="192" font-size="52" font-weight="700" fill="#173681" text-anchor="middle">Profibus has three variants</text>
+              <line x1="500" y1="238" x2="190" y2="380.8" stroke="#173681" stroke-width="6" stroke-linecap="butt"/>
+              <polygon points="170,390 188.4,363 202.5,393.5" fill="#173681"/>
+              <line x1="500" y1="238" x2="500" y2="368" stroke="#173681" stroke-width="6" stroke-linecap="butt"/>
+              <polygon points="500,390 483.2,362 516.8,362" fill="#173681"/>
+              <line x1="500" y1="238" x2="810" y2="380.8" stroke="#173681" stroke-width="6" stroke-linecap="butt"/>
+              <polygon points="830,390 797.5,393.5 811.6,363" fill="#173681"/>
+              <rect x="25" y="395" width="290" height="100" rx="22" fill="#fff" stroke="#173681" stroke-width="5"/>
+              <text x="170" y="457" font-size="38" font-weight="700" fill="#173681" text-anchor="middle">Profibus DP</text>
+              <rect x="355" y="395" width="290" height="100" rx="22" fill="#fff" stroke="#173681" stroke-width="5"/>
+              <text x="500" y="457" font-size="38" font-weight="700" fill="#173681" text-anchor="middle">Profibus FMS</text>
+              <rect x="685" y="395" width="290" height="100" rx="22" fill="#fff" stroke="#173681" stroke-width="5"/>
+              <text x="830" y="457" font-size="38" font-weight="700" fill="#173681" text-anchor="middle">Profibus PA</text>
+            </svg>
 
             <h3>1. Profibus-DP (Decentralized Peripherals)</h3>
             <ul>
@@ -150,19 +377,48 @@
               <li>Slower speed than DP (typically 31.25 kbps)</li>
             </ul>
 
-            <img
-              style="
-                margin-left: 2px;
-                margin-bottom: 30px;
-                border: 2px solid black;
-                align-self: center;
-                height: auto;
-                width: auto;
-                border-radius: 20px;
-              "
-              src="../../assets/Profibus-PA.png"
-              alt="Profibus-PA"
-                />
+            <svg class="sw" viewBox="0 0 1000 760" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Profibus-PA: a PLC connects over RS-485 to a segment coupler, which feeds a PA bus with four sensors">
+              <defs><linearGradient id="tkg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#cbd5e1"/><stop offset=".45" stop-color="#f1f5f9"/><stop offset="1" stop-color="#94a3b8"/></linearGradient></defs>
+              <rect x="0" y="0" width="1000" height="760" rx="0" fill="#fff" stroke="none" stroke-width="0"/>
+              <rect x="40" y="22" width="260" height="72" rx="12" fill="#173681" stroke="none" stroke-width="0"/>
+              <text x="170" y="70" font-size="34" font-weight="700" fill="#fff" text-anchor="middle">Profibus-PA</text>
+              <rect x="300" y="22" width="420" height="72" rx="12" fill="#fff" stroke="#173681" stroke-width="4"/>
+              <text x="510" y="70" font-size="32" font-weight="700" fill="#173681" text-anchor="middle">Process Automation</text>
+              <rect x="380" y="150" width="240" height="110" rx="12" fill="#fff" stroke="#173681" stroke-width="6"/>
+              <text x="500" y="222" font-size="46" font-weight="700" fill="#173681" text-anchor="middle">PLC</text>
+              <path d="M500,260 V400" fill="none" stroke="#173681" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+              <text x="530" y="340" font-size="36" font-weight="700" fill="#173681" text-anchor="start">RS-485</text>
+              <rect x="425" y="400" width="150" height="90" rx="12" fill="#dbe5f7" stroke="#173681" stroke-width="6"/>
+              <text x="398" y="456" font-size="36" font-weight="700" fill="#173681" text-anchor="end">Segment Coupler</text>
+              <path d="M500,490 V560" fill="none" stroke="#173681" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+              <line x1="200" y1="560" x2="800" y2="560" stroke="#173681" stroke-width="8" stroke-linecap="butt"/>
+              <line x1="260" y1="560" x2="260" y2="646" stroke="#173681" stroke-width="7" stroke-linecap="butt"/>
+              <circle cx="260" cy="680" r="34" fill="#fff" stroke="#173681" stroke-width="6"/>
+              <line x1="420" y1="560" x2="420" y2="646" stroke="#173681" stroke-width="7" stroke-linecap="butt"/>
+              <circle cx="420" cy="680" r="34" fill="#fff" stroke="#173681" stroke-width="6"/>
+              <line x1="580" y1="560" x2="580" y2="646" stroke="#173681" stroke-width="7" stroke-linecap="butt"/>
+              <circle cx="580" cy="680" r="34" fill="#fff" stroke="#173681" stroke-width="6"/>
+              <line x1="740" y1="560" x2="740" y2="646" stroke="#173681" stroke-width="7" stroke-linecap="butt"/>
+              <circle cx="740" cy="680" r="34" fill="#fff" stroke="#173681" stroke-width="6"/>
+              <text x="190" y="694" font-size="36" font-weight="700" fill="#173681" text-anchor="end">Sensors</text>
+              <rect x="625" y="405" width="335" height="100" rx="16" fill="#fdf3da" stroke="#e1ac3d" stroke-width="4"/>
+              <text x="792" y="451" font-size="32" font-weight="700" fill="#173681" text-anchor="middle">31.25 kbps</text>
+              <text x="792" y="490" font-size="32" font-weight="700" fill="#173681" text-anchor="middle">Data + Power</text>
+              <g class="pbB12"><circle cx="260" cy="680" r="46" fill="none" stroke="#e1ac3d" stroke-width="7"/></g>
+              <g class="pbB13"><circle cx="420" cy="680" r="46" fill="none" stroke="#e1ac3d" stroke-width="7"/></g>
+              <g class="pbB14"><circle cx="580" cy="680" r="46" fill="none" stroke="#e1ac3d" stroke-width="7"/></g>
+              <g class="pbB15"><circle cx="740" cy="680" r="46" fill="none" stroke="#e1ac3d" stroke-width="7"/></g>
+              <g class="pbB16"><circle r="12" fill="#e1ac3d" stroke="#fff" stroke-width="3.5"/></g>
+              <g class="pbB17"><circle r="12" fill="#e1ac3d" stroke="#fff" stroke-width="3.5"/></g>
+              <g class="pbB18"><circle r="12" fill="#e1ac3d" stroke="#fff" stroke-width="3.5"/></g>
+              <g class="pbB19"><circle r="12" fill="#e1ac3d" stroke="#fff" stroke-width="3.5"/></g>
+              <g class="pbB20"><circle r="12" fill="#e1ac3d" stroke="#fff" stroke-width="3.5"/></g>
+              <g class="pbB21"><circle r="12" fill="#173681" stroke="#fff" stroke-width="3.5"/></g>
+              <g class="pbB22"><circle r="12" fill="#173681" stroke="#fff" stroke-width="3.5"/></g>
+              <g class="pbB23"><circle r="12" fill="#173681" stroke="#fff" stroke-width="3.5"/></g>
+              <g class="pbB24"><circle r="12" fill="#173681" stroke="#fff" stroke-width="3.5"/></g>
+              <g class="pbB25"><circle r="12" fill="#173681" stroke="#fff" stroke-width="3.5"/></g>
+            </svg>
             <p><b>Applications:</b></p>
             <ul>
               <li>Temperature, pressure, flow sensors in hazardous areas</li>
