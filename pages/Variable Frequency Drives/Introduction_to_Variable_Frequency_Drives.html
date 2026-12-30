@@ -11,7 +11,26 @@
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
     />
-  </head>
+      <style>
+      .theory-section svg.sw{display:block;width:100%;max-width:min(100%,46rem);height:auto;margin:clamp(14px,2vw,26px) auto;background:#fff;border:1px solid var(--border-color);border-radius:var(--r-2);box-shadow:var(--shadow)}
+      .theory-section svg.sw.wide{max-width:min(100%,60rem)}
+      .theory-section svg.sw text{font-family:'Poppins',sans-serif}
+      @keyframes vfAspinK{to{transform:rotate(360deg)}}@keyframes vfAflowK{to{stroke-dashoffset:-76}}.theory-section svg.sw .vfAspin{animation:vfAspinK 1s linear infinite}.theory-section svg.sw .vfAflow{animation-name:vfAflowK;animation-timing-function:linear;animation-iteration-count:infinite}
+      @keyframes vfA1{0%{opacity:1}30%{opacity:1}32%{opacity:0}100%{opacity:0}}.theory-section svg.sw .vfA1{animation:vfA1 6s linear infinite}
+      @keyframes vfA2{0%{opacity:0}28%{opacity:0}30%{opacity:1}56.667%{opacity:1}58.667%{opacity:0}100%{opacity:0}}.theory-section svg.sw .vfA2{animation:vfA2 6s linear infinite}
+      @keyframes vfA3{0%{opacity:0}54.667%{opacity:0}56.667%{opacity:1}100%{opacity:1}}.theory-section svg.sw .vfA3{animation:vfA3 6s linear infinite}
+      @keyframes vfA4{0%{transform:translate(150px,400px);opacity:0}4.167%{transform:translate(150px,400px);opacity:0}5%{transform:translate(150px,400px);opacity:1}11.667%{transform:translate(150px,520px);opacity:1}20%{transform:translate(450px,520px);opacity:1}28.333%{transform:translate(450px,386px);opacity:1}29.167%{transform:translate(450px,386px);opacity:0}100%{transform:translate(450px,386px);opacity:0}}.theory-section svg.sw .vfA4{animation:vfA4 6s linear infinite}
+      @keyframes vfA5{0%{transform:translate(450px,386px);opacity:0}32.5%{transform:translate(450px,386px);opacity:0}33.333%{transform:translate(450px,386px);opacity:1}38.333%{transform:translate(450px,520px);opacity:1}46.667%{transform:translate(150px,520px);opacity:1}47.5%{transform:translate(150px,520px);opacity:0}100%{transform:translate(150px,520px);opacity:0}}.theory-section svg.sw .vfA5{animation:vfA5 6s linear infinite}
+      @keyframes vfA6{0%{transform:translate(540px,400px);opacity:0}39.167%{transform:translate(540px,400px);opacity:0}40%{transform:translate(540px,400px);opacity:1}45%{transform:translate(540px,470px);opacity:1}53.333%{transform:translate(660px,470px);opacity:1}58.333%{transform:translate(660px,362px);opacity:1}59.167%{transform:translate(660px,362px);opacity:0}100%{transform:translate(660px,362px);opacity:0}}.theory-section svg.sw .vfA6{animation:vfA6 6s linear infinite}
+      @keyframes vfA7{0%{opacity:1}30%{opacity:1}32.5%{opacity:0}100%{opacity:0}}.theory-section svg.sw .vfA7{animation:vfA7 6s linear infinite}
+      @keyframes vfA8{0%{opacity:0}27.5%{opacity:0}30%{opacity:1}56.667%{opacity:1}59.167%{opacity:0}100%{opacity:0}}.theory-section svg.sw .vfA8{animation:vfA8 6s linear infinite}
+      @keyframes vfA9{0%{opacity:0}54.167%{opacity:0}56.667%{opacity:1}100%{opacity:1}}.theory-section svg.sw .vfA9{animation:vfA9 6s linear infinite}
+      @keyframes vfA10{0%{opacity:1}30%{opacity:1}32.5%{opacity:0}100%{opacity:0}}.theory-section svg.sw .vfA10{animation:vfA10 6s linear infinite}
+      @keyframes vfA11{0%{opacity:0}27.5%{opacity:0}30%{opacity:1}56.667%{opacity:1}59.167%{opacity:0}100%{opacity:0}}.theory-section svg.sw .vfA11{animation:vfA11 6s linear infinite}
+      @keyframes vfA12{0%{opacity:0}54.167%{opacity:0}56.667%{opacity:1}100%{opacity:1}}.theory-section svg.sw .vfA12{animation:vfA12 6s linear infinite}
+      @media (prefers-reduced-motion:reduce){.theory-section svg.sw [class^="vfA"]{animation-play-state:paused!important;animation-delay:-2.5s!important}}
+    </style>
+</head>
 
   <body>
     <div class="container">
@@ -101,21 +120,90 @@
               </span>
             </p>
 
-            <img
-              style="
-                margin-left: 73px;
-                border: 2px solid black;
-                align-self: center;
-                height: auto;
-                width: 528px;
-                border-radius: 20px;
-                margin-bottom: 30px;
-              "
-              src="../../assets/Introduction to Variable Frequency Drives_2.png"
-              alt="Introduction to Variable Frequency Drives_2"
-            />
+            <svg class="sw wide" viewBox="0 0 1280 640" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A PLC sends a speed command over RS-485 to a VFD, which drives a motor and pump that fills a tank with water">
+              <defs><linearGradient id="tkg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#cbd5e1"/><stop offset=".45" stop-color="#f1f5f9"/><stop offset="1" stop-color="#94a3b8"/></linearGradient></defs>
+              <rect x="0" y="0" width="1280" height="640" rx="0" fill="#fff" stroke="none" stroke-width="0"/>
+              <path d="M600,90 H800 V250" fill="none" stroke="#9ca3af" stroke-width="34" stroke-linejoin="round"/><path d="M600,90 H800 V250" fill="none" stroke="#38a3d8" stroke-width="26" stroke-linejoin="round"/>
+              <path class="vfAflow" d="M600,90 H800 V250" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="6" stroke-dasharray="16 22" stroke-linecap="round" style="animation-duration:1.2s"/>
+              <rect x="668" y="64" width="24" height="52" rx="4" fill="#6b7280" stroke="none" stroke-width="0"/>
+              <rect x="654" y="42" width="52" height="22" rx="5" fill="#374151" stroke="none" stroke-width="0"/>
+              <rect x="676" y="36" width="8" height="10" rx="0" fill="#374151" stroke="none" stroke-width="0"/>
+              <path d="M938,420 q40,-14 70,0 t70,0 t64,0 V470 H938z" fill="#38a3d8"/>
+              <path d="M938,420 q40,-14 70,0 t70,0 t64,0" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="4"/>
+              <path d="M930,230 V470 H1150 V230" fill="none" stroke="#6b7280" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M1150,440 H1270" fill="none" stroke="#9ca3af" stroke-width="30" stroke-linejoin="round"/><path d="M1150,440 H1270" fill="none" stroke="#38a3d8" stroke-width="22" stroke-linejoin="round"/>
+              <path class="vfAflow" d="M1150,440 H1270" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="6" stroke-dasharray="16 22" stroke-linecap="round" style="animation-duration:1.4s"/>
+              <rect x="1194" y="396" width="22" height="44" rx="4" fill="#6b7280" stroke="none" stroke-width="0"/>
+              <rect x="1182" y="376" width="46" height="20" rx="5" fill="#374151" stroke="none" stroke-width="0"/>
+              <rect x="1202" y="370" width="8" height="8" rx="0" fill="#374151" stroke="none" stroke-width="0"/>
+              <rect x="640" y="262" width="130" height="100" rx="14" fill="#1f2937" stroke="#0f172a" stroke-width="3"/>
+              <line x1="660" y1="270" x2="660" y2="354" stroke="#374151" stroke-width="4" stroke-linecap="round"/>
+              <line x1="674" y1="270" x2="674" y2="354" stroke="#374151" stroke-width="4" stroke-linecap="round"/>
+              <line x1="688" y1="270" x2="688" y2="354" stroke="#374151" stroke-width="4" stroke-linecap="round"/>
+              <line x1="702" y1="270" x2="702" y2="354" stroke="#374151" stroke-width="4" stroke-linecap="round"/>
+              <line x1="716" y1="270" x2="716" y2="354" stroke="#374151" stroke-width="4" stroke-linecap="round"/>
+              <line x1="730" y1="270" x2="730" y2="354" stroke="#374151" stroke-width="4" stroke-linecap="round"/>
+              <line x1="744" y1="270" x2="744" y2="354" stroke="#374151" stroke-width="4" stroke-linecap="round"/>
+              <line x1="758" y1="270" x2="758" y2="354" stroke="#374151" stroke-width="4" stroke-linecap="round"/>
+              <rect x="612" y="300" width="30" height="24" rx="4" fill="#6b7280" stroke="none" stroke-width="0"/>
+              <rect x="770" y="246" width="70" height="128" rx="12" fill="#374151" stroke="#0f172a" stroke-width="3"/>
+              <circle cx="805" cy="310" r="40" fill="#4b5563" stroke="#0f172a" stroke-width="3"/>
+              <g class="vfAspin" style="transform-origin:805px 310px"><path d="M805,310 L835.0,310.0" stroke="#e5e7eb" stroke-width="8" stroke-linecap="round"/><path d="M805,310 L820.0,335.98076211353316" stroke="#e5e7eb" stroke-width="8" stroke-linecap="round"/><path d="M805,310 L790.0,335.98076211353316" stroke="#e5e7eb" stroke-width="8" stroke-linecap="round"/><path d="M805,310 L775.0,310.0" stroke="#e5e7eb" stroke-width="8" stroke-linecap="round"/><path d="M805,310 L790.0,284.01923788646684" stroke="#e5e7eb" stroke-width="8" stroke-linecap="round"/><path d="M805,310 L820.0,284.01923788646684" stroke="#e5e7eb" stroke-width="8" stroke-linecap="round"/><circle cx="805" cy="310" r="7" fill="#e5e7eb" stroke="#222" stroke-width="4"/></g>
+              <path d="M840,320 H930" fill="none" stroke="#9ca3af" stroke-width="34" stroke-linejoin="round"/><path d="M840,320 H930" fill="none" stroke="#38a3d8" stroke-width="26" stroke-linejoin="round"/>
+              <path class="vfAflow" d="M840,320 H930" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="6" stroke-dasharray="16 22" stroke-linecap="round" style="animation-duration:0.8s"/>
+              <path d="M930,320 Q990,320 1010,420" fill="none" stroke="#38a3d8" stroke-width="22" stroke-linecap="round"/>
+              <path class="vfAflow" d="M930,320 Q990,320 1010,420" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="6" stroke-dasharray="16 22" stroke-linecap="round" style="animation-duration:0.7s"/>
+              <text x="725" y="410" font-size="28" font-weight="700" fill="#173681" text-anchor="middle">Motor</text>
+              <text x="818" y="410" font-size="28" font-weight="700" fill="#173681" text-anchor="middle">Pump</text>
+              <text x="1040" y="515" font-size="28" font-weight="700" fill="#173681" text-anchor="middle">Tank</text>
+              <rect x="40" y="130" width="215" height="270" rx="8" fill="#e5e7eb" stroke="#9ca3af" stroke-width="3"/>
+              <rect x="50" y="140" width="80" height="250" rx="4" fill="#374151" stroke="none" stroke-width="0"/>
+              <rect x="134" y="140" width="114" height="250" rx="4" fill="#9ca3af" stroke="none" stroke-width="0"/>
+              <rect x="142" y="150" width="98" height="20" rx="2" fill="#e5e7eb" stroke="#6b7280" stroke-width="2"/>
+              <rect x="142" y="180" width="98" height="20" rx="2" fill="#e5e7eb" stroke="#6b7280" stroke-width="2"/>
+              <rect x="142" y="210" width="98" height="20" rx="2" fill="#e5e7eb" stroke="#6b7280" stroke-width="2"/>
+              <rect x="142" y="240" width="98" height="20" rx="2" fill="#e5e7eb" stroke="#6b7280" stroke-width="2"/>
+              <rect x="142" y="270" width="98" height="20" rx="2" fill="#e5e7eb" stroke="#6b7280" stroke-width="2"/>
+              <rect x="142" y="300" width="98" height="20" rx="2" fill="#e5e7eb" stroke="#6b7280" stroke-width="2"/>
+              <rect x="142" y="330" width="98" height="20" rx="2" fill="#e5e7eb" stroke="#6b7280" stroke-width="2"/>
+              <rect x="142" y="360" width="98" height="20" rx="2" fill="#e5e7eb" stroke="#6b7280" stroke-width="2"/>
+              <rect x="60" y="150" width="60" height="40" rx="0" fill="#1f2937" stroke="none" stroke-width="0"/>
+              <circle cx="72" cy="166" r="6" fill="#22c55e" stroke="#222" stroke-width="4"/>
+              <circle cx="72" cy="182" r="6" fill="#e1ac3d" stroke="#222" stroke-width="4"/>
+              <rect x="60" y="300" width="60" height="60" rx="4" fill="#111827" stroke="none" stroke-width="0"/>
+              <rect x="70" y="330" width="40" height="20" rx="3" fill="#e1ac3d" stroke="none" stroke-width="0"/>
+              <rect x="60" y="70" width="150" height="48" rx="24" fill="#6b7280" stroke="none" stroke-width="0"/>
+              <text x="135" y="104.5" font-size="30" font-weight="700" fill="#fff" text-anchor="middle">PLC</text>
+              <path d="M360,150 h180 l20,20 v230 h-200 z" fill="#1f2937" stroke="#0f172a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+              <rect x="372" y="162" width="150" height="100" rx="6" fill="#374151" stroke="none" stroke-width="0"/>
+              <rect x="392" y="286" width="100" height="40" rx="6" fill="#111827" stroke="none" stroke-width="0"/>
+              <circle cx="400" cy="230" r="7" fill="#22c55e" stroke="#222" stroke-width="4"/>
+              <circle cx="420" cy="230" r="7" fill="#e1ac3d" stroke="#222" stroke-width="4"/>
+              <circle cx="440" cy="230" r="7" fill="#7fb2ee" stroke="#222" stroke-width="4"/>
+              <rect x="420" y="362" width="60" height="24" rx="4" fill="#e1ac3d" stroke="none" stroke-width="0"/>
+              <rect x="385" y="70" width="130" height="48" rx="24" fill="#6b7280" stroke="none" stroke-width="0"/>
+              <text x="450" y="104.5" font-size="30" font-weight="700" fill="#fff" text-anchor="middle">VFD</text>
+              <path d="M150,400 V520 H450 V386" fill="none" stroke="#e1ac3d" stroke-width="9" stroke-linejoin="round"/>
+              <rect x="245" y="540" width="150" height="56" rx="28" fill="#e1ac3d" stroke="none" stroke-width="0"/>
+              <text x="320" y="580" font-size="32" font-weight="700" fill="#173681" text-anchor="middle">RS-485</text>
+              <path d="M540,400 V470 H660 V362" fill="none" stroke="#6b7280" stroke-width="8" stroke-linejoin="round"/>
+              <g class="vfA1"><rect x="30" y="120" width="235" height="290" rx="16" fill="none" stroke="#e1ac3d" stroke-width="6"/></g>
+              <g class="vfA2"><rect x="350" y="140" width="220" height="270" rx="18" fill="none" stroke="#e1ac3d" stroke-width="6"/></g>
+              <g class="vfA3"><rect x="630" y="236" width="225" height="150" rx="20" fill="none" stroke="#e1ac3d" stroke-width="6"/></g>
+              <g class="vfA4"><circle r="12" fill="#e1ac3d" stroke="#fff" stroke-width="3.5"/></g>
+              <g class="vfA5"><circle r="12" fill="#173681" stroke="#fff" stroke-width="3.5"/></g>
+              <g class="vfA6"><circle r="12" fill="#e1ac3d" stroke="#fff" stroke-width="3.5"/></g>
+              <g class="vfA10"><rect x="430" y="548" width="830" height="62" rx="14" fill="#fff" stroke="#173681" stroke-width="3.5"/><text x="845" y="589" font-size="25" font-weight="700" fill="#173681" text-anchor="middle">The PLC sends the speed command to the VFD over RS-485</text></g>
+              <g class="vfA11"><rect x="430" y="548" width="830" height="62" rx="14" fill="#fff" stroke="#173681" stroke-width="3.5"/><text x="845" y="589" font-size="25" font-weight="700" fill="#173681" text-anchor="middle">The VFD sets the motor frequency and voltage</text></g>
+              <g class="vfA12"><rect x="430" y="548" width="830" height="62" rx="14" fill="#fff" stroke="#173681" stroke-width="3.5"/><text x="845" y="589" font-size="25" font-weight="700" fill="#173681" text-anchor="middle">The motor turns the pump and water flows into the tank</text></g>
+            </svg>
 
             <h2>Five Main Types of Variable Frequency Drives (VFDs)</h2>
+
+            <img
+              src="../../assets/Five Main Types of Variable Frequency Drives (VFDs).webp"
+              alt="Five Main Types of Variable Frequency Drives (VFDs)"
+            />
 
             <h3>1. Voltage Source Inverter (VSI) Drives</h3>
             <p>
